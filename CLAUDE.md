@@ -91,8 +91,10 @@ Les données d'armes, le mouvement et les comportements des bots sont dans `BiMs
 
 - Le gameplay est du **JS minifié tiers patché en place**. Les patches sont marqués `/* nom-vN (date) */` et appliqués par
   `tools/patch-*.cjs` (remplacement de chaîne + `assert` sur le nombre d'occurrences). Il faut garder cette convention.
-- Chaque bundle existe **en double** (`app/site/next/js/` et `app/site/_assets/r20261021-1/next/js/`), et les deux copies divergent
-  déjà (`ChJ6FlD4.js`, patch adsMode). La page charge la copie `_assets/…`. Un patch doit viser les deux copies, ou au moins celle qui est servie.
+- Chaque bundle existe **en double** (`app/site/next/js/` et `app/site/_assets/r20261021-1/next/js/`). Seule la copie `_assets/…` est
+  exécutée. Un patch doit viser les deux copies : `scripts/test-bundle-copies.cjs` fait échouer `npm test` si elles divergent.
+  Les listes de préchargement Vite pointent vers `_assets/…` (`tools/patch-preload-paths.cjs`). Ne pas les remettre en `/next/js/`,
+  sinon une seconde copie inutile est téléchargée et compilée à chaque chargement.
 - La version installée passe par `worker-test-main.cjs`, qui applique des patches supplémentaires au chargement. `npm start` ne les applique pas.
   Il faut tester les changements de gameplay avec les deux lancements.
 - Les noms minifiés (`Lg`, `gf`, `D5`…) changent à chaque rebuild upstream : il faut chercher par contenu (`vandal:[{startMeters`) plutôt que par nom.
