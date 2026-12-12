@@ -70,9 +70,10 @@ Les données d'armes, le mouvement et les comportements des bots sont dans `BiMs
 | Sujet | Où |
 | --- | --- |
 | Table des armes | `BiMsX6Xn.js` : `Mr = {vandal:{label, baseRunSpeedMetersPerSecond, stability, hasAdsPose, canFire}, …}` ; `Ug(id)` → `Fg[id]` (stats) |
-| Stabilité / recul (mode par défaut) | Objets `Lg` (vandal), `gx` (classic), `mx` (sheriff)… : `firingRatePerSecond, magazineSize, errorCurve, recoveryCurve, pitchCurve, yawCurve, yawSwitch, ads{…multipliers, movementRatio}` |
-| Recul mode `game`/`game2` | `hN` (`pN(id)`) : `rate`, `error/pitch/yaw/recovery` en courbes `[t, v, interp, …]`, `state:[7 multiplicateurs]`, `yawDir` ; `AM="game"`, `hM="game2"` ; évaluation `yn(curve,t)` |
-| Erreur en mouvement | `oM` (`fM(id)`) : `{move:[courbes…]}` par arme |
+| Recul et dispersion (sans lunette) | `hN` (`pN(id)`), pour toutes les armes : `rate`, `adsRate`, `error` (dispersion), `pitch`/`yaw` (recul), `recovery`, en courbes Unreal `[x, v, interp, arrive, leave]` où x = nombre de balles ; `state:[7 multiplicateurs]` (index 3 = accroupi), `adsMult`/`adsAdd`, `yawDir` (changement de côté), `cam` (part du recul suivie par la caméra). Évaluation `yn(curve,x)`, état `qg()` |
+| Recul et dispersion en lunette | `dN` (`gN(id)`), lue seulement si `zoomed` (`vN()` : `zoomed ? gN : pN`) ; seulement Operator, Marshal, Outlaw, Tour de Force. Le mode `game2` (`hM`, le défaut passé par la page : `eU as tl` dans `OkAdunfX.js`) active `dN` en plus de `hN` (`game`, `AM`) |
+| Anciennes courbes « stability » | `Lg` (vandal), `gx` (classic), `mx` (sheriff)… → `Fg` / `Ug(id)`. **Ne pilotent plus le recul du joueur** (la validation `dM` n'accepte que `game`/`game2`) ; seuls `magazineSize`, `reloadSeconds` et `ads.levels` servent encore. Ne pas les modifier pour changer le recul |
+| Précision en mouvement | `oM` (`fM(id)`) : `move` = 7 courbes par état (x = fraction de la vitesse max ; Vandal : 0 sous 0,275, marche 3°, course 6°, saut 10°, accroupi 0,8°), `land`, `decay` |
 | Visée → direction | `CnrSARj_.js` : `CC(A)` (yaw+recoilYaw, pitch+recoilPitch) |
 | Dégâts | `BiMsX6Xn.js` : `gf = {vandal:[{startMeters,endMeters,head,body,legs}], …}`, `D5(arme, zone, distance)` (importé comme `_g`) |
 | Hitboxes | `BiMsX6Xn.js` : `wA = [{zone:"legs"|"body"|"head", bone, kind:capsule|sphere|box, radius, length}]` ; `app/site/local/native-hitbox-attachments.mjs` ; `presented-hitboxes.mjs` (tir résolu sur la frame AFFICHÉE, ≤250 ms) ; aperçu : `app/studio/hitbox-preview.*` |
@@ -86,6 +87,18 @@ Les données d'armes, le mouvement et les comportements des bots sont dans `BiMs
 | Scénarios | `scenarios/*.json` (`item` + `scene.doc` en JSON string, `schemaVersion: 2`), voir `docs/scenario-format.md` |
 | Creator | `app/studio/` (`studio.js` UI, `drill.js` layout → drill jouable, `view3d.js`, `map-data.js`), `app/studio-store.js` (sauvegarde), `app/studio-launch.js` |
 | Workshop | `app/community-workshop.js` (UI) ; `main.js` : `workshopRequest()`, `downloadDrill()`, `finishWorkshopLogin()` (Discord, ports 8000/8137 seulement) ; serveur Cloudflare Worker externe |
+
+## Fidélité déjà vérifiée (wiki VALORANT Fandom, décembre 2026)
+
+- **Dégâts** (`gf`) : les 19 armes correspondent (le wiki arrondit les décimales). Couteau 50/75 de face, 100/150 de dos. Bucky en tir
+  secondaire avant 7,5 m : 40/20/15. Armure du joueur légère/régénérante/lourde conforme. Bots : 150 PV fixes, ce qui revient à
+  100 PV + armure lourde. Le Warden n'existe pas dans VALORANT.
+- **Cadence** (`hN.rate`, `adsRate`, `dN`) : 19/19 conformes.
+- **Dispersion et pénalités en mouvement** : conformes pour Vandal, Phantom, Sheriff, Guardian (valeurs d'après le patch 9.10).
+  Écarts minimes : dispersion max du Guardian 1,6 contre 1,58, Operator sans lunette 5,25 contre 5 (non corrigés, faute de seconde source).
+- **Non vérifiable avec le wiki** : forme des sprays (courbes `pitch`/`yaw`), perte de dégâts à travers les murs, portée des plombs au-delà de 50 m.
+
+Le wiki bloque les requêtes automatiques (WebFetch) : il faut le lire page par page dans le navigateur intégré.
 
 ## Pièges connus
 
