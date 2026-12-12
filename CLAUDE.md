@@ -20,7 +20,7 @@ Remotes : `origin` = fork, `upstream` = dépôt d'origine. Branche de travail : 
 cd app
 npm install            # Electron télécharge son binaire au premier lancement (CI : node node_modules/electron/install.js)
 npm start              # régénère app/training-set.json puis lance main.js (données dans ../test-data, port 8137)
-npx electron worker-test-main.cjs   # lance comme la version installée (jeu dans un Worker, patches au chargement)
+npm run start:worker   # lance comme la version installée (worker-test-main.cjs : jeu dans un Worker, patches au chargement)
 npm test               # check des scénarios + tests node:test (scripts/test-*.cjs) — c'est ce que la CI exécute
 npm run check          # valide seulement scenarios/*.json
 npm run build          # installeur NSIS + portable dans app/dist/
@@ -96,5 +96,9 @@ Les données d'armes, le mouvement et les comportements des bots sont dans `BiMs
   Les listes de préchargement Vite pointent vers `_assets/…` (`tools/patch-preload-paths.cjs`). Ne pas les remettre en `/next/js/`,
   sinon une seconde copie inutile est téléchargée et compilée à chaque chargement.
 - La version installée passe par `worker-test-main.cjs`, qui applique des patches supplémentaires au chargement. `npm start` ne les applique pas.
-  Il faut tester les changements de gameplay avec les deux lancements.
+  Il faut tester les changements de gameplay avec `npm start` ET `npm run start:worker`. `scripts/test-worker-patches.cjs` vérifie
+  dans `npm test` que chaque ancre de ces patches est toujours trouvée : si une modification de bundle le fait échouer, il faut adapter
+  l'ancre dans `worker-test-main.cjs`, dans le même commit.
+- Une seule copie par profil peut tourner (`requestSingleInstanceLock`) : si une instance tourne déjà, un second lancement s'arrête
+  sans message. Il faut fermer l'ancienne fenêtre avant de relancer.
 - Les noms minifiés (`Lg`, `gf`, `D5`…) changent à chaque rebuild upstream : il faut chercher par contenu (`vandal:[{startMeters`) plutôt que par nom.
