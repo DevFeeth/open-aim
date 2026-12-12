@@ -52,9 +52,18 @@ The game keeps history, bests, replays, scenes and settings in its own browser s
 (localStorage and IndexedDB), which Electron stores in `%APPDATA%\AimTrainer`.
 Backups go to `%APPDATA%\AimTrainer-Backups`.
 
-> **Careful:** running the app from this repository uses the same data folder as an installed
-> AimTrainer, and makes a backup at every start. Close the installed app before running
-> `npm start`, since only one copy can run at a time.
+Running from this repository never touches that folder: player data and backups go to `test-data/`
+in the repository, and the game is served on port 8137 instead of 8000.
+
+## Two ways to start from source
+
+| Command (in `app/`) | Runs | Use it for |
+| --- | --- | --- |
+| `npm start` | `main.js`: the game runs on the page | Quick checks of the UI, scenarios and Creator |
+| `npm run start:worker` | `worker-test-main.cjs`, the installed game's entry point: the game runs in a worker, and some game files are patched as they are served | Anything that touches the game files in `app/site/`, before a release |
+
+A change to the game files should be tried with both. `npm test` also checks that every load-time patch in
+`worker-test-main.cjs` still finds its place in the game files (`scripts/test-worker-patches.cjs`).
 
 ## Extra scenarios
 
