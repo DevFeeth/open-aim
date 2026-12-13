@@ -5,10 +5,28 @@
 //   app/site/aim-ui/collection/framed/<gun>--<skin>.webp + framed.json (path and width, read by app/collection.js).
 //   Runs in Electron (Chromium decodes and encodes WebP; no image library needed):
 //   cd app && npx electron ../tools/build-collection-pictures.cjs
+// collection-framed-pictures-v2 (13 Dec 2026): a third source, the official picture upscaled by Real-ESRGAN
+//   (realesrgan-x4plus, x4 then brought back to 1024 px wide). The tool is not part of the project: download
+//   realesrgan-ncnn-vulkan-20220424-windows.zip (xinntao/Real-ESRGAN, release v0.2.5.0, with its models folder), then
+//   cd app && npx electron ../tools/build-collection-pictures.cjs --esrgan=C:/path/to/realesrgan-ncnn-vulkan.exe
+//   Without --esrgan the pictures are built from the two other sources only (and lose the upscaled ones).
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const DIR = path.join(ROOT, 'app/site/aim-ui/collection');
 const MARGIN = 0.04; // of the gun's width, on every side
+const AI_WIDTH = 1024;
+const ESRGAN = process.argv.find(a => a.startsWith('--esrgan='))?.slice(9);
+const temp = [];
+
+// every official picture upscaled x4 in one run of Real-ESRGAN (GPU), in a temp folder: uuid.png -> path
+function upscaleOfficial(files) {
+  const os = require('os'), { execFileSync } = require('child_process');
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'aim-esrgan-')), input = path.join(work, 'in'), output = path.join(work, 'out');
+  temp.push(work); fs.mkdirSync(input); fs.mkdirSync(output);
+  for (const f of files) fs.copyFileSync(f, path.join(input, path.basename(f)));
+  execFileSync(ESRGAN, ['-i', input, '-o', output, '-n', 'realesrgan-x4plus', '-m', path.join(path.dirname(ESRGAN), 'models'), '-f', 'png'], { stdio: 'ignore' });
+  return Object.fromEntries(files.map(f => [f, path.join(output, path.basename(f))]).filter(([, out]) => fs.existsSync(out)));
+}
 
 function collection() {
   const src = fs.readFileSync(path.join(ROOT, 'app/collection.js'), 'utf8');
@@ -19,13 +37,15 @@ const dataUrl = file => `data:image/${file.endsWith('.png') ? 'png' : 'webp'};ba
 
 // in the page: gun box of each source, the widest one cropped with its margin, as WebP
 const FRAME = `async (sources, margin) => {
-  const box = async url => {
-    const image = await createImageBitmap(await (await fetch(url)).blob());
-    const c = new OffscreenCanvas(image.width, image.height), g = c.getContext('2d'); g.drawImage(image, 0, 0);
-    const d = g.getImageData(0, 0, image.width, image.height).data;
+  const box = async ({ url, width }) => {
+    let image = await createImageBitmap(await (await fetch(url)).blob());
+    const scale = width ? width / image.width : 1, w = Math.round(image.width * scale), h = Math.round(image.height * scale);
+    const c = new OffscreenCanvas(w, h), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(image, 0, 0, w, h);
+    if (scale !== 1) image = c;
+    const d = g.getImageData(0, 0, w, h).data;
     let x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
-    for (let y = 0; y < image.height; y++) for (let x = 0; x < image.width; x++)
-      if (d[(y * image.width + x) * 4 + 3] > 16) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++)
+      if (d[(y * w + x) * 4 + 3] > 16) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
     return { image, x0, y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
   };
   const boxes = []; for (const s of sources) boxes.push(await box(s));
@@ -45,20 +65,27 @@ async function main() {
   const { IMG, WEAPONS } = collection();
   const info = JSON.parse(fs.readFileSync(path.join(DIR, 'info.json'), 'utf8'));
   fs.mkdirSync(path.join(DIR, 'framed'), { recursive: true });
-  const manifest = {}, official = [];
+  const manifest = {}, from = { render: 0, official: 0, 'official-ai': 0 };
+  const officialFiles = [...new Set(Object.values(info.skins).map(s => s.image && local(s.image)).filter(f => f && fs.existsSync(f)))];
+  const upscaled = ESRGAN ? upscaleOfficial(officialFiles) : {};
+  if (ESRGAN) console.log(`Real-ESRGAN: ${Object.keys(upscaled).length}/${officialFiles.length} official pictures upscaled`);
   for (const w of WEAPONS) for (const s of w.skins) {
     const key = `${w.id}/${s.id}`, ours = local(IMG(w.id, s.id)), theirs = info.skins[key]?.image && local(info.skins[key].image);
-    const sources = [ours, theirs].filter(f => f && fs.existsSync(f));
+    const sources = [
+      { kind: 'render', file: ours }, { kind: 'official', file: theirs },
+      { kind: 'official-ai', file: theirs && upscaled[theirs], width: AI_WIDTH },
+    ].filter(x => x.file && fs.existsSync(x.file));
     if (!sources.length) throw new Error(`${key}: no picture`);
-    const r = await win.webContents.executeJavaScript(`(${FRAME})(${JSON.stringify(sources.map(dataUrl))}, ${MARGIN})`);
+    const r = await win.webContents.executeJavaScript(`(${FRAME})(${JSON.stringify(sources.map(x => ({ url: dataUrl(x.file), width: x.width })))}, ${MARGIN})`);
     const name = `framed/${w.id}--${s.id}.webp`;
     fs.writeFileSync(path.join(DIR, name), Buffer.from(r.webp, 'base64'));
-    manifest[key] = { src: `/aim-ui/collection/${name}`, width: r.width, height: r.height };
-    if (sources[r.from] === theirs) official.push(key);
+    manifest[key] = { src: `/aim-ui/collection/${name}`, width: r.width, height: r.height, from: sources[r.from].kind };
+    from[sources[r.from].kind]++;
   }
   fs.writeFileSync(path.join(DIR, 'framed.json'), JSON.stringify(manifest, null, 1) + '\n');
   const widths = Object.values(manifest).map(m => m.width).sort((a, b) => a - b);
-  console.log(`${widths.length} pictures, ${official.length} from the official set; width ${widths[0]}..${widths.at(-1)} px, median ${widths[widths.length >> 1]}`);
+  console.log(`${widths.length} pictures (${Object.entries(from).map(([k, n]) => k + ' ' + n).join(', ')}); width ${widths[0]}..${widths.at(-1)} px, median ${widths[widths.length >> 1]}`);
+  for (const t of temp) fs.rmSync(t, { recursive: true, force: true });
   app.exit(0);
 }
 main().catch(e => { console.error(e); require('electron').app.exit(1); });

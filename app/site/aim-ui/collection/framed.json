@@ -2,591 +2,709 @@
  "ghost/default": {
   "src": "/aim-ui/collection/framed/ghost--default.webp",
   "width": 1203,
-  "height": 450
+  "height": 450,
+  "from": "render"
  },
  "ghost/smite-ghost": {
   "src": "/aim-ui/collection/framed/ghost--smite-ghost.webp",
   "width": 1203,
-  "height": 450
+  "height": 450,
+  "from": "render"
  },
  "ghost/phaseguard-ghost": {
   "src": "/aim-ui/collection/framed/ghost--phaseguard-ghost.webp",
-  "width": 545,
-  "height": 211
+  "width": 1092,
+  "height": 423,
+  "from": "official-ai"
  },
  "sheriff/default": {
   "src": "/aim-ui/collection/framed/sheriff--default.webp",
   "width": 1133,
-  "height": 568
+  "height": 568,
+  "from": "render"
  },
  "sheriff/singularity-sheriff": {
   "src": "/aim-ui/collection/framed/sheriff--singularity-sheriff.webp",
   "width": 1182,
-  "height": 571
+  "height": 571,
+  "from": "render"
  },
  "sheriff/arcane-sheriff": {
   "src": "/aim-ui/collection/framed/sheriff--arcane-sheriff.webp",
-  "width": 1005,
-  "height": 556
+  "width": 1022,
+  "height": 556,
+  "from": "official-ai"
  },
  "sheriff/kuronami-sheriff-white": {
   "src": "/aim-ui/collection/framed/sheriff--kuronami-sheriff-white.webp",
-  "width": 518,
-  "height": 283
+  "width": 1037,
+  "height": 568,
+  "from": "official-ai"
  },
  "sheriff/kuronami-sheriff-black-red": {
   "src": "/aim-ui/collection/framed/sheriff--kuronami-sheriff-black-red.webp",
-  "width": 518,
-  "height": 283
+  "width": 1037,
+  "height": 568,
+  "from": "official-ai"
  },
  "vandal/default-vandal": {
   "src": "/aim-ui/collection/framed/vandal--default-vandal.webp",
-  "width": 842,
-  "height": 296
+  "width": 1070,
+  "height": 380,
+  "from": "official-ai"
  },
  "vandal/black-market-vandal": {
   "src": "/aim-ui/collection/framed/vandal--black-market-vandal.webp",
-  "width": 533,
-  "height": 189
+  "width": 1068,
+  "height": 380,
+  "from": "official-ai"
  },
  "vandal/holo-meridian": {
   "src": "/aim-ui/collection/framed/vandal--holo-meridian.webp",
-  "width": 525,
-  "height": 192
+  "width": 1054,
+  "height": 388,
+  "from": "official-ai"
  },
  "vandal/holo-meridian-level-2": {
   "src": "/aim-ui/collection/framed/vandal--holo-meridian-level-2.webp",
-  "width": 525,
-  "height": 192
+  "width": 1054,
+  "height": 388,
+  "from": "official-ai"
  },
  "vandal/holo-meridian-v1": {
   "src": "/aim-ui/collection/framed/vandal--holo-meridian-v1.webp",
-  "width": 525,
-  "height": 192
+  "width": 1054,
+  "height": 388,
+  "from": "official-ai"
  },
  "vandal/holo-meridian-level-2-v1": {
   "src": "/aim-ui/collection/framed/vandal--holo-meridian-level-2-v1.webp",
-  "width": 525,
-  "height": 192
+  "width": 1054,
+  "height": 388,
+  "from": "official-ai"
  },
  "vandal/holo-meridian-v2": {
   "src": "/aim-ui/collection/framed/vandal--holo-meridian-v2.webp",
-  "width": 525,
-  "height": 192
+  "width": 1054,
+  "height": 388,
+  "from": "official-ai"
  },
  "vandal/holo-meridian-level-2-v2": {
   "src": "/aim-ui/collection/framed/vandal--holo-meridian-level-2-v2.webp",
-  "width": 525,
-  "height": 192
+  "width": 1054,
+  "height": 388,
+  "from": "official-ai"
  },
  "vandal/holo-meridian-v3": {
   "src": "/aim-ui/collection/framed/vandal--holo-meridian-v3.webp",
-  "width": 525,
-  "height": 192
+  "width": 1054,
+  "height": 388,
+  "from": "official-ai"
  },
  "vandal/holo-meridian-level-2-v3": {
   "src": "/aim-ui/collection/framed/vandal--holo-meridian-level-2-v3.webp",
-  "width": 525,
-  "height": 192
+  "width": 1054,
+  "height": 388,
+  "from": "official-ai"
  },
  "vandal/champions-vandal": {
   "src": "/aim-ui/collection/framed/vandal--champions-vandal.webp",
   "width": 1203,
-  "height": 432
+  "height": 432,
+  "from": "render"
  },
  "vandal/champions-vandal-mvp": {
   "src": "/aim-ui/collection/framed/vandal--champions-vandal-mvp.webp",
   "width": 1208,
-  "height": 435
+  "height": 435,
+  "from": "render"
  },
  "vandal/vct-2025-vandal": {
   "src": "/aim-ui/collection/framed/vandal--vct-2025-vandal.webp",
   "width": 1205,
-  "height": 440
+  "height": 440,
+  "from": "render"
  },
  "vandal/rgx-vandal-yellow": {
   "src": "/aim-ui/collection/framed/vandal--rgx-vandal-yellow.webp",
   "width": 1204,
-  "height": 428
+  "height": 428,
+  "from": "render"
  },
  "vandal/rgx-vandal-blue": {
   "src": "/aim-ui/collection/framed/vandal--rgx-vandal-blue.webp",
   "width": 1204,
-  "height": 428
+  "height": 428,
+  "from": "render"
  },
  "vandal/gaia-vandal-orange": {
   "src": "/aim-ui/collection/framed/vandal--gaia-vandal-orange.webp",
   "width": 1200,
-  "height": 402
+  "height": 402,
+  "from": "render"
  },
  "vandal/gaia-vandal-white": {
   "src": "/aim-ui/collection/framed/vandal--gaia-vandal-white.webp",
   "width": 1200,
-  "height": 402
+  "height": 402,
+  "from": "render"
  },
  "vandal/gaia-vandal-blue": {
   "src": "/aim-ui/collection/framed/vandal--gaia-vandal-blue.webp",
   "width": 1200,
-  "height": 402
+  "height": 402,
+  "from": "render"
  },
  "vandal/primordium-vandal": {
   "src": "/aim-ui/collection/framed/vandal--primordium-vandal.webp",
   "width": 1200,
-  "height": 398
+  "height": 398,
+  "from": "render"
  },
  "vandal/primordium-vandal-cobalt": {
   "src": "/aim-ui/collection/framed/vandal--primordium-vandal-cobalt.webp",
   "width": 1200,
-  "height": 398
+  "height": 398,
+  "from": "render"
  },
  "vandal/kuronami-vandal-standard": {
   "src": "/aim-ui/collection/framed/vandal--kuronami-vandal-standard.webp",
-  "width": 941,
-  "height": 306
+  "width": 1050,
+  "height": 346,
+  "from": "official-ai"
  },
  "vandal/kuronami-vandal-black-red": {
   "src": "/aim-ui/collection/framed/vandal--kuronami-vandal-black-red.webp",
-  "width": 941,
-  "height": 306
+  "width": 1041,
+  "height": 342,
+  "from": "official-ai"
  },
  "vandal/prime-vandal": {
   "src": "/aim-ui/collection/framed/vandal--prime-vandal.webp",
   "width": 1203,
-  "height": 423
+  "height": 423,
+  "from": "render"
  },
  "vandal/prime-vandal-orange": {
   "src": "/aim-ui/collection/framed/vandal--prime-vandal-orange.webp",
   "width": 1203,
-  "height": 423
+  "height": 423,
+  "from": "render"
  },
  "vandal/prime-vandal-blue": {
   "src": "/aim-ui/collection/framed/vandal--prime-vandal-blue.webp",
   "width": 1203,
-  "height": 423
+  "height": 423,
+  "from": "render"
  },
  "vandal/prime-vandal-yellow": {
   "src": "/aim-ui/collection/framed/vandal--prime-vandal-yellow.webp",
   "width": 1203,
-  "height": 423
+  "height": 423,
+  "from": "render"
  },
  "vandal/singularity-vandal": {
   "src": "/aim-ui/collection/framed/vandal--singularity-vandal.webp",
   "width": 1204,
-  "height": 416
+  "height": 416,
+  "from": "render"
  },
  "vandal/rogue-vandal-white": {
   "src": "/aim-ui/collection/framed/vandal--rogue-vandal-white.webp",
   "width": 1203,
-  "height": 458
+  "height": 458,
+  "from": "render"
  },
  "vandal/rogue-vandal": {
   "src": "/aim-ui/collection/framed/vandal--rogue-vandal.webp",
   "width": 1204,
-  "height": 450
+  "height": 450,
+  "from": "render"
  },
  "vandal/evori-vandal-pink": {
   "src": "/aim-ui/collection/framed/vandal--evori-vandal-pink.webp",
   "width": 1207,
-  "height": 427
+  "height": 427,
+  "from": "render"
  },
  "vandal/solarstride-vandal-blue": {
   "src": "/aim-ui/collection/framed/vandal--solarstride-vandal-blue.webp",
   "width": 1204,
-  "height": 401
+  "height": 401,
+  "from": "render"
  },
  "vandal/solarstride-vandal-purple": {
   "src": "/aim-ui/collection/framed/vandal--solarstride-vandal-purple.webp",
   "width": 1204,
-  "height": 401
+  "height": 401,
+  "from": "render"
  },
  "vandal/legion-vandal": {
   "src": "/aim-ui/collection/framed/vandal--legion-vandal.webp",
-  "width": 811,
-  "height": 254
+  "width": 972,
+  "height": 290,
+  "from": "official-ai"
  },
  "vandal/legion-vandal-v1": {
   "src": "/aim-ui/collection/framed/vandal--legion-vandal-v1.webp",
-  "width": 811,
-  "height": 254
+  "width": 974,
+  "height": 310,
+  "from": "official-ai"
  },
  "vandal/legion-vandal-v2": {
   "src": "/aim-ui/collection/framed/vandal--legion-vandal-v2.webp",
-  "width": 811,
-  "height": 254
+  "width": 972,
+  "height": 310,
+  "from": "official-ai"
  },
  "vandal/legion-vandal-v3": {
   "src": "/aim-ui/collection/framed/vandal--legion-vandal-v3.webp",
-  "width": 811,
-  "height": 254
+  "width": 963,
+  "height": 310,
+  "from": "official-ai"
  },
  "vandal/prelude-vandal": {
   "src": "/aim-ui/collection/framed/vandal--prelude-vandal.webp",
   "width": 1205,
-  "height": 405
+  "height": 405,
+  "from": "render"
  },
  "phantom/default": {
   "src": "/aim-ui/collection/framed/phantom--default.webp",
   "width": 1203,
-  "height": 356
+  "height": 356,
+  "from": "render"
  },
  "phantom/blastx-phantom": {
   "src": "/aim-ui/collection/framed/phantom--blastx-phantom.webp",
   "width": 1205,
-  "height": 364
+  "height": 364,
+  "from": "render"
  },
  "phantom/oni-phantom": {
   "src": "/aim-ui/collection/framed/phantom--oni-phantom.webp",
   "width": 1206,
-  "height": 351
+  "height": 351,
+  "from": "render"
  },
  "phantom/mystbloom-phantom": {
   "src": "/aim-ui/collection/framed/phantom--mystbloom-phantom.webp",
   "width": 1198,
-  "height": 362
+  "height": 362,
+  "from": "render"
  },
  "phantom/mystbloom-phantom-blue": {
   "src": "/aim-ui/collection/framed/phantom--mystbloom-phantom-blue.webp",
   "width": 1198,
-  "height": 362
+  "height": 362,
+  "from": "render"
  },
  "phantom/mystbloom-phantom-orange": {
   "src": "/aim-ui/collection/framed/phantom--mystbloom-phantom-orange.webp",
   "width": 1198,
-  "height": 362
+  "height": 362,
+  "from": "render"
  },
  "phantom/mystbloom-phantom-purple": {
   "src": "/aim-ui/collection/framed/phantom--mystbloom-phantom-purple.webp",
   "width": 1198,
-  "height": 362
+  "height": 362,
+  "from": "render"
  },
  "phantom/ayakashi-phantom": {
   "src": "/aim-ui/collection/framed/phantom--ayakashi-phantom.webp",
   "width": 1198,
-  "height": 368
+  "height": 368,
+  "from": "render"
  },
  "phantom/ayakashi-phantom-red": {
   "src": "/aim-ui/collection/framed/phantom--ayakashi-phantom-red.webp",
   "width": 1198,
-  "height": 368
+  "height": 368,
+  "from": "render"
  },
  "phantom/ayakashi-phantom-pink": {
   "src": "/aim-ui/collection/framed/phantom--ayakashi-phantom-pink.webp",
   "width": 1198,
-  "height": 368
+  "height": 368,
+  "from": "render"
  },
  "phantom/ayakashi-phantom-blue": {
   "src": "/aim-ui/collection/framed/phantom--ayakashi-phantom-blue.webp",
   "width": 1198,
-  "height": 368
+  "height": 368,
+  "from": "render"
  },
  "phantom/recon-phantom": {
   "src": "/aim-ui/collection/framed/phantom--recon-phantom.webp",
   "width": 1204,
-  "height": 368
+  "height": 368,
+  "from": "render"
  },
  "phantom/recon-phantom-red": {
   "src": "/aim-ui/collection/framed/phantom--recon-phantom-red.webp",
   "width": 1204,
-  "height": 368
+  "height": 368,
+  "from": "render"
  },
  "phantom/helix-phantom-purple": {
   "src": "/aim-ui/collection/framed/phantom--helix-phantom-purple.webp",
   "width": 1204,
-  "height": 354
+  "height": 354,
+  "from": "render"
  },
  "guardian/default": {
   "src": "/aim-ui/collection/framed/guardian--default.webp",
   "width": 1205,
-  "height": 316
+  "height": 316,
+  "from": "render"
  },
  "guardian/prime-guardian": {
   "src": "/aim-ui/collection/framed/guardian--prime-guardian.webp",
   "width": 1204,
-  "height": 316
+  "height": 316,
+  "from": "render"
  },
  "operator/default": {
   "src": "/aim-ui/collection/framed/operator--default.webp",
   "width": 1204,
-  "height": 308
+  "height": 308,
+  "from": "render"
  },
  "operator/rogue-operator": {
   "src": "/aim-ui/collection/framed/operator--rogue-operator.webp",
   "width": 1204,
-  "height": 307
+  "height": 307,
+  "from": "render"
  },
  "melee/default": {
   "src": "/aim-ui/collection/framed/melee--default.webp",
   "width": 1200,
-  "height": 288
+  "height": 288,
+  "from": "render"
  },
  "melee/blackmarket-butterfly": {
   "src": "/aim-ui/collection/framed/melee--blackmarket-butterfly.webp",
   "width": 1205,
-  "height": 268
+  "height": 268,
+  "from": "render"
  },
  "melee/prime-axe": {
   "src": "/aim-ui/collection/framed/melee--prime-axe.webp",
-  "width": 917,
-  "height": 550
+  "width": 1102,
+  "height": 664,
+  "from": "official-ai"
  },
  "melee/soulstrife": {
   "src": "/aim-ui/collection/framed/melee--soulstrife.webp",
-  "width": 829,
-  "height": 544
+  "width": 1075,
+  "height": 686,
+  "from": "official-ai"
  },
  "melee/kuronami": {
   "src": "/aim-ui/collection/framed/melee--kuronami.webp",
-  "width": 890,
-  "height": 396
+  "width": 1046,
+  "height": 436,
+  "from": "official-ai"
  },
  "melee/xenohunter-knife": {
   "src": "/aim-ui/collection/framed/melee--xenohunter-knife.webp",
   "width": 1199,
-  "height": 306
+  "height": 306,
+  "from": "render"
  },
  "melee/holoflare": {
   "src": "/aim-ui/collection/framed/melee--holoflare.webp",
-  "width": 543,
-  "height": 257
+  "width": 1087,
+  "height": 516,
+  "from": "official-ai"
  },
  "melee/champions-2024-blade": {
   "src": "/aim-ui/collection/framed/melee--champions-2024-blade.webp",
   "width": 1200,
-  "height": 232
+  "height": 232,
+  "from": "render"
  },
  "melee/vct-2026-sigil-standard": {
   "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-standard.webp",
-  "width": 921,
-  "height": 251
+  "width": 1088,
+  "height": 472,
+  "from": "official-ai"
  },
  "melee/vct-2026-sigil-standard-mvp": {
   "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-standard-mvp.webp",
-  "width": 927,
-  "height": 269
+  "width": 1088,
+  "height": 472,
+  "from": "official-ai"
  },
  "melee/vct-2026-sigil-purple-red": {
   "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-purple-red.webp",
-  "width": 921,
-  "height": 251
+  "width": 1089,
+  "height": 477,
+  "from": "official-ai"
  },
  "melee/vct-2026-sigil-purple-red-mvp": {
   "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-purple-red-mvp.webp",
-  "width": 927,
-  "height": 269
+  "width": 1089,
+  "height": 477,
+  "from": "official-ai"
  },
  "melee/vct-2026-sigil-pacific": {
   "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-pacific.webp",
-  "width": 921,
-  "height": 251
+  "width": 1089,
+  "height": 477,
+  "from": "official-ai"
  },
  "melee/vct-2026-sigil-pacific-mvp": {
   "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-pacific-mvp.webp",
-  "width": 927,
-  "height": 269
+  "width": 1089,
+  "height": 477,
+  "from": "official-ai"
  },
  "melee/vct-2026-sigil-americas": {
   "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-americas.webp",
-  "width": 921,
-  "height": 251
+  "width": 1089,
+  "height": 477,
+  "from": "official-ai"
  },
  "melee/vct-2026-sigil-americas-mvp": {
   "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-americas-mvp.webp",
-  "width": 927,
-  "height": 269
+  "width": 1089,
+  "height": 477,
+  "from": "official-ai"
  },
  "melee/vct-2026-sigil-green": {
   "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-green.webp",
-  "width": 921,
-  "height": 251
+  "width": 1089,
+  "height": 477,
+  "from": "official-ai"
  },
  "melee/vct-2026-sigil-green-mvp": {
   "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-green-mvp.webp",
-  "width": 927,
-  "height": 269
+  "width": 1089,
+  "height": 477,
+  "from": "official-ai"
  },
  "melee/vct-2025-karambit-standard": {
   "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-standard.webp",
-  "width": 617,
-  "height": 391
+  "width": 1101,
+  "height": 1090,
+  "from": "official-ai"
  },
  "melee/vct-2025-karambit-standard-mvp": {
   "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-standard-mvp.webp",
-  "width": 640,
-  "height": 418
+  "width": 1101,
+  "height": 1090,
+  "from": "official-ai"
  },
  "melee/vct-2025-karambit-cn": {
   "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-cn.webp",
-  "width": 617,
-  "height": 391
+  "width": 1106,
+  "height": 1101,
+  "from": "official-ai"
  },
  "melee/vct-2025-karambit-cn-mvp": {
   "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-cn-mvp.webp",
-  "width": 640,
-  "height": 418
+  "width": 1106,
+  "height": 1101,
+  "from": "official-ai"
  },
  "melee/vct-2025-karambit-pacific": {
   "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-pacific.webp",
-  "width": 617,
-  "height": 391
+  "width": 1106,
+  "height": 1099,
+  "from": "official-ai"
  },
  "melee/vct-2025-karambit-pacific-mvp": {
   "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-pacific-mvp.webp",
-  "width": 640,
-  "height": 418
+  "width": 1106,
+  "height": 1099,
+  "from": "official-ai"
  },
  "melee/vct-2025-karambit-americas": {
   "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-americas.webp",
-  "width": 617,
-  "height": 391
+  "width": 1106,
+  "height": 1101,
+  "from": "official-ai"
  },
  "melee/vct-2025-karambit-americas-mvp": {
   "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-americas-mvp.webp",
-  "width": 640,
-  "height": 418
+  "width": 1106,
+  "height": 1101,
+  "from": "official-ai"
  },
  "melee/vct-2025-karambit-emea": {
   "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-emea.webp",
-  "width": 617,
-  "height": 391
+  "width": 1106,
+  "height": 1102,
+  "from": "official-ai"
  },
  "melee/vct-2025-karambit-emea-mvp": {
   "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-emea-mvp.webp",
-  "width": 640,
-  "height": 418
+  "width": 1106,
+  "height": 1102,
+  "from": "official-ai"
  },
  "melee/naru-kami": {
   "src": "/aim-ui/collection/framed/melee--naru-kami.webp",
-  "width": 839,
-  "height": 240
+  "width": 1087,
+  "height": 452,
+  "from": "official-ai"
  },
  "melee/naru-kami-purple": {
   "src": "/aim-ui/collection/framed/melee--naru-kami-purple.webp",
-  "width": 839,
-  "height": 240
+  "width": 1071,
+  "height": 293,
+  "from": "official-ai"
  },
  "melee/naru-kami-white": {
   "src": "/aim-ui/collection/framed/melee--naru-kami-white.webp",
-  "width": 839,
-  "height": 240
+  "width": 1071,
+  "height": 293,
+  "from": "official-ai"
  },
  "melee/naru-kami-black": {
   "src": "/aim-ui/collection/framed/melee--naru-kami-black.webp",
-  "width": 839,
-  "height": 240
+  "width": 1071,
+  "height": 293,
+  "from": "official-ai"
  },
  "melee/prime-kunai": {
   "src": "/aim-ui/collection/framed/melee--prime-kunai.webp",
-  "width": 668,
-  "height": 194
+  "width": 1092,
+  "height": 466,
+  "from": "official-ai"
  },
  "melee/prime-kunai-orange": {
   "src": "/aim-ui/collection/framed/melee--prime-kunai-orange.webp",
-  "width": 668,
-  "height": 194
+  "width": 1100,
+  "height": 470,
+  "from": "official-ai"
  },
  "melee/prime-kunai-cyan": {
   "src": "/aim-ui/collection/framed/melee--prime-kunai-cyan.webp",
-  "width": 668,
-  "height": 194
+  "width": 1101,
+  "height": 460,
+  "from": "official-ai"
  },
  "melee/prime-kunai-yellow": {
   "src": "/aim-ui/collection/framed/melee--prime-kunai-yellow.webp",
-  "width": 668,
-  "height": 194
+  "width": 1101,
+  "height": 458,
+  "from": "official-ai"
  },
  "melee/phaseguard-splitter": {
   "src": "/aim-ui/collection/framed/melee--phaseguard-splitter.webp",
-  "width": 702,
-  "height": 226
+  "width": 1071,
+  "height": 452,
+  "from": "official-ai"
  },
  "melee/phaseguard-splitter-blue": {
   "src": "/aim-ui/collection/framed/melee--phaseguard-splitter-blue.webp",
-  "width": 702,
-  "height": 226
+  "width": 1071,
+  "height": 452,
+  "from": "official-ai"
  },
  "melee/phaseguard-splitter-black": {
   "src": "/aim-ui/collection/framed/melee--phaseguard-splitter-black.webp",
-  "width": 702,
-  "height": 226
+  "width": 1071,
+  "height": 452,
+  "from": "official-ai"
  },
  "melee/phaseguard-splitter-gold": {
   "src": "/aim-ui/collection/framed/melee--phaseguard-splitter-gold.webp",
-  "width": 702,
-  "height": 226
+  "width": 1071,
+  "height": 452,
+  "from": "official-ai"
  },
  "melee/reaver-karambit": {
   "src": "/aim-ui/collection/framed/melee--reaver-karambit.webp",
-  "width": 543,
-  "height": 583
+  "width": 1088,
+  "height": 1167,
+  "from": "official-ai"
  },
  "melee/reaver-karambit-red": {
   "src": "/aim-ui/collection/framed/melee--reaver-karambit-red.webp",
-  "width": 537,
-  "height": 464
+  "width": 1075,
+  "height": 928,
+  "from": "official-ai"
  },
  "melee/reaver-karambit-black": {
   "src": "/aim-ui/collection/framed/melee--reaver-karambit-black.webp",
-  "width": 537,
-  "height": 466
+  "width": 1073,
+  "height": 934,
+  "from": "official-ai"
  },
  "melee/reaver-karambit-white": {
   "src": "/aim-ui/collection/framed/melee--reaver-karambit-white.webp",
-  "width": 536,
-  "height": 464
+  "width": 1072,
+  "height": 928,
+  "from": "official-ai"
  },
  "melee/reaver-karambit-lv1": {
   "src": "/aim-ui/collection/framed/melee--reaver-karambit-lv1.webp",
-  "width": 543,
-  "height": 583
+  "width": 1088,
+  "height": 1167,
+  "from": "official-ai"
  },
  "melee/prime-karambit": {
   "src": "/aim-ui/collection/framed/melee--prime-karambit.webp",
-  "width": 627,
-  "height": 382
+  "width": 1086,
+  "height": 630,
+  "from": "official-ai"
  },
  "melee/prime-karambit-lv1": {
   "src": "/aim-ui/collection/framed/melee--prime-karambit-lv1.webp",
-  "width": 627,
-  "height": 382
+  "width": 1086,
+  "height": 630,
+  "from": "official-ai"
  },
  "melee/kogitsune": {
   "src": "/aim-ui/collection/framed/melee--kogitsune.webp",
-  "width": 626,
-  "height": 168
+  "width": 1072,
+  "height": 442,
+  "from": "official-ai"
  },
  "melee/kogitsune-red": {
   "src": "/aim-ui/collection/framed/melee--kogitsune-red.webp",
-  "width": 626,
-  "height": 168
+  "width": 1106,
+  "height": 448,
+  "from": "official-ai"
  },
  "melee/kogitsune-pink": {
   "src": "/aim-ui/collection/framed/melee--kogitsune-pink.webp",
-  "width": 626,
-  "height": 168
+  "width": 1106,
+  "height": 454,
+  "from": "official-ai"
  },
  "melee/kogitsune-blue": {
   "src": "/aim-ui/collection/framed/melee--kogitsune-blue.webp",
-  "width": 626,
-  "height": 168
+  "width": 1106,
+  "height": 447,
+  "from": "official-ai"
  },
  "melee/kogitsune-red-lv1": {
   "src": "/aim-ui/collection/framed/melee--kogitsune-red-lv1.webp",
-  "width": 626,
-  "height": 168
+  "width": 1106,
+  "height": 448,
+  "from": "official-ai"
  },
  "melee/half-life-crowbar": {
   "src": "/aim-ui/collection/framed/melee--half-life-crowbar.webp",
   "width": 1204,
-  "height": 262
+  "height": 262,
+  "from": "render"
  },
  "melee/damascus-karambit": {
   "src": "/aim-ui/collection/framed/melee--damascus-karambit.webp",
-  "width": 1069,
-  "height": 562
+  "width": 1092,
+  "height": 1079,
+  "from": "official-ai"
  },
  "melee/champions-2021-karambit-mvp": {
   "src": "/aim-ui/collection/framed/melee--champions-2021-karambit-mvp.webp",
   "width": 1114,
-  "height": 591
+  "height": 591,
+  "from": "render"
  }
 }
