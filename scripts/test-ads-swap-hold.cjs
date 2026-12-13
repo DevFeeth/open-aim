@@ -45,6 +45,18 @@ test('gun change with right-click held: aiming comes back once the new gun is dr
   }
 });
 
+test('Toggle scope: aiming when the gun changes comes back without holding the button (v2)', () => {
+  let g = input(); g.mode('toggle'); g.aim();          // clicked once, button up
+  g.releaseZoom(true); g.setZoomBlocked(true); g.setZoomBlocked(false);
+  assert.equal(g.zoom, 1, 'was aiming');
+  g = input(); g.mode('toggle');                         // not aiming
+  g.releaseZoom(true); g.setZoomBlocked(true); g.setZoomBlocked(false);
+  assert.equal(g.zoom, 0, 'was not aiming');
+  g = input(); g.mode('hold'); g.aim();                  // Hold: only while held
+  g.releaseZoom(true); g.setZoomBlocked(true); g.setZoomBlocked(false);
+  assert.equal(g.zoom, 0, 'hold, button up');
+});
+
 test('released during the draw, or another reason for the lock: no zoom comes back', () => {
   let g = input(); g.hold(true); g.aim();
   g.releaseZoom(true); g.setZoomBlocked(true); g.hold(false); g.setZoomBlocked(false);

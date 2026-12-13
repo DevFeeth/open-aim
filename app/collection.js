@@ -156,6 +156,102 @@
     ] },
   ];
 
+  // collection-rarity-v1: rarity + collection from valorant-api.com (tools/import-skin-info.cjs); no file, no badges
+  let info = null;
+  fetch("/aim-ui/collection/info.json").then(r => r.ok ? r.json() : null).then(j => { info = j; render(); }).catch(() => {});
+  const tierOf = (w, id) => {
+    const s = info?.skins?.[w.id + "/" + id], t = s?.tier && info.tiers[s.tier];
+    return t ? { ...t, key: s.tier, collection: s.collection } : null;
+  };
+  // collection-framed-pictures-v1: the sharpest picture of each skin, all cropped the same way
+  // (tools/build-collection-pictures.cjs); else the official one, else our render
+  let framed = null;
+  fetch("/aim-ui/collection/framed.json").then(r => r.ok ? r.json() : null).then(j => { framed = j; render(); }).catch(() => {});
+  const pic = (w, id) => framed?.[w.id + "/" + id]?.src || info?.skins?.[w.id + "/" + id]?.image || IMG(w.id, id);
+  // the big picture is never shown wider than it is (no blur)
+  const heroWidth = (w, id) => framed?.[w.id + "/" + id]?.width;
+  // collection-sounds-v1: listen to a skin's sounds. Each skin's folder in /media/ (the same files the game plays,
+  // local-customization.js); the first prefix that matches wins. Skins not listed use the game's built-in sounds,
+  // which are not separate files: no buttons for them.
+  const SOUND_FOLDERS = {
+    ghost: [["phaseguard-ghost", "/media/phaseguard-ghost/"]],
+    sheriff: [["singularity-sheriff", "/media/singularity-sheriff/"], ["arcane-sheriff", "/media/arcane-sheriff-kills/"], ["kuronami-sheriff", "/media/kuronami-sheriff/"]],
+    vandal: [["default-vandal", "/media/default-vandal/"], ["champions-vandal", "/media/champions-vandal/"], ["vct-2025-vandal", "/media/vct-2025-vandal/"],
+      ["rgx-vandal", "/media/rgx-vandal-yellow/"], ["gaia-vandal", "/media/gaia-vandal-orange/"], ["primordium-vandal", "/media/primordium-vandal/"],
+      ["kuronami-vandal", "/media/kuronami-vandal-white/"], ["prime-vandal", "/media/prime-vandal/"], ["singularity-vandal", "/media/singularity-vandal/"],
+      ["rogue-vandal", "/media/rogue-vandal/"], ["evori-vandal", "/media/evori-vandal/"], ["solarstride-vandal", "/media/solarstride-vandal/"],
+      ["prelude-vandal", "/media/prelude-vandal/"], ["holo-meridian", "/media/holo-meridian/"], ["legion-vandal", "/media/legion-vandal/"]],
+    phantom: [["default", "/media/default-phantom/"], ["blastx-phantom", "/media/blastx-phantom/"], ["oni-phantom", "/media/oni-phantom/"],
+      ["mystbloom-phantom", "/media/mystbloom-phantom/"], ["ayakashi-phantom", "/media/ayakashi-phantom/"], ["recon-phantom", "/media/recon-phantom/"],
+      ["helix-phantom", "/media/helix-phantom-purple/"]],
+    guardian: [["prime-guardian", "/media/prime-guardian/"]],
+    operator: [["default", "/media/default-operator/"], ["rogue-operator", "/media/rogue-operator/"]],
+    melee: [["default", "/media/melee-tactical/"], ["blackmarket-butterfly", "/media/blackmarket-butterfly/"], ["prime-axe", "/media/melee-prime-axe/"],
+      ["soulstrife", "/media/melee-soulstrife/"], ["kuronami", "/media/melee-kuronami/"], ["xenohunter-knife", "/media/melee-xenohunter/"],
+      ["holoflare", "/media/melee-holoflare/"], ["champions-2024-blade", "/media/melee-champions-2024/"], ["vct-2026-sigil", "/media/melee-vct-2026/"],
+      ["vct-2025-karambit", "/media/melee-vct-2025/"], ["naru-kami", "/media/melee-naru-kami/"], ["prime-kunai", "/media/melee-prime-kunai/"],
+      ["phaseguard-splitter", "/media/melee-phaseguard-splitter/"], ["reaver-karambit-lv1", "/media/melee-reaver-karambit-lv1/"],
+      ["reaver-karambit", "/media/melee-reaver-karambit/"], ["prime-karambit-lv1", "/media/melee-prime-karambit-lv1/"],
+      ["prime-karambit", "/media/melee-prime-karambit/"], ["kogitsune", "/media/melee-kogitsune/"],
+      ["damascus-karambit", "/media/melee-champions-2021/"], ["champions-2021-karambit", "/media/melee-champions-2021/"]],
+  };
+  // button -> files tried in order (the first one there is played); kill plays kill1..kill5 in turn
+  const SOUNDS = [["fire", "Fire", ["fire1.wav", "fire.wav", "fire-1.wav"]], ["attack", "Attack", ["attack1.wav"]], ["heavy", "Heavy", ["heavy.wav"]],
+    ["kill", "Kills", ["kill1.mp3", "kill1.wav"]], ["equip", "Equip", ["equip.wav"]], ["reload", "Reload", ["reload.wav"]],
+    ["inspect", "Inspect", ["inspect.wav"]], ["finisher", "Finisher", ["finisher.wav"]]];
+  const soundFolder = (w, id) => SOUND_FOLDERS[w.id]?.find(([prefix]) => id === prefix || id.startsWith(prefix + "-"))?.[1];
+  const soundLists = new Map(); // folder -> Promise<[[key, label, url]]>
+  function soundsOf(folder) { // main.js lists the folder's files (/api/local/media-list/<name>)
+    if (!soundLists.has(folder)) soundLists.set(folder, fetch("/api/local/media-list/" + folder.split("/")[2]).then(r => r.ok ? r.json() : [], () => [])
+      .then(files => SOUNDS.map(([key, label, names]) => (n => n && [key, label, folder + n])(names.find(n => files.includes(n)))).filter(Boolean)));
+    return soundLists.get(folder);
+  }
+  let audio = null, voice = null, playing = 0, playingUrl = null;
+  const buffers = new Map();
+  // volume-buses-v1: Master volume x the slider of the sound (volume-mix.js), as in game; the skin's level is evened out
+  // when decoded (sound-levels.js)
+  const busOf = (url) => (/\/(kill\d|finisher)\.\w+$/.test(url) ? "kills" : "weapons");
+  const volumeOf = (url) => masterVolume() * (window.__aimVolumeLevel?.(busOf(url)) ?? 1);
+  function masterVolume() { // the game's Master volume (volume-mix.js reads it the same way)
+    try { const a = JSON.parse(localStorage.getItem("al-audio-settings-v1") || "{}"); return a.enabled === false ? 0 : typeof a.volume === "number" ? a.volume : 0.7; } catch { return 0.7; }
+  }
+  function stopSound() { playing++; playingUrl = null; try { voice?.stop(); } catch {} voice = null; page?.querySelector(".es-col-sound.is-on")?.classList.remove("is-on"); }
+  async function playSound(button) {
+    const again = button.classList.contains("is-on");
+    stopSound(); if (again) return; // a second click stops it
+    const run = playing, url = button.dataset.sound;
+    // kill1.mp3 -> kill1..kill5 in turn (ace last), the rest one file
+    const urls = /\/kill1\.(mp3|wav)$/.test(url) ? [1, 2, 3, 4, 5].map(n => url.replace(/kill1(?=\.\w+$)/, "kill" + n)) : [url];
+    audio ||= new AudioContext();
+    if (audio.state === "suspended") audio.resume();
+    button.classList.add("is-on"); playingUrl = url;
+    for (const u of urls) {
+      if (!buffers.has(u)) buffers.set(u, fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }).then(b => audio.decodeAudioData(b)));
+      let buffer; try { buffer = await buffers.get(u); } catch { buffers.delete(u); break; }
+      if (run !== playing) return;
+      const source = audio.createBufferSource(), gain = audio.createGain();
+      source.buffer = buffer; gain.gain.value = volumeOf(u);
+      source.connect(gain).connect(audio.destination);
+      voice = source; source.start();
+      await new Promise(done => source.onended = done);
+      if (run !== playing) return;
+      await new Promise(done => setTimeout(done, 250));
+      if (run !== playing) return;
+    }
+    voice = null; playingUrl = null; page?.querySelector(".es-col-sound.is-on")?.classList.remove("is-on");
+  }
+  let soundsShown = "";
+  function showSounds(w, id) {
+    const key = w.id + "/" + id, folder = soundFolder(w, id);
+    if (key !== soundsShown) { stopSound(); soundsShown = key; }
+    if (!folder) return;
+    soundsOf(folder).then(list => {
+      const box = page?.querySelector(".es-col-sounds");
+      if (!box || box.dataset.skin !== key || !list.length) return;
+      box.innerHTML = `<small>Listen</small>${list.map(([k, label, url]) => `<button type="button" class="es-col-sound${url === playingUrl ? " is-on" : ""}" data-sound="${url}" aria-label="Play ${label}">${label}</button>`).join("")}`;
+      box.hidden = false;
+    });
+  }
   const equipped = (w) => {
     let v = null;
     try { v = localStorage.getItem(w.key); } catch {}
@@ -169,7 +265,19 @@
   }
 
   let page = null, tabButton = null, deactivated = null;
-  const state = { weapon: "vandal", preview: null };
+  const state = { weapon: "vandal", preview: null, query: "", tiers: new Set(), equippedOnly: false };/* collection-search-v1 */
+  const filtering = () => !!(state.query.trim() || state.tiers.size || state.equippedOnly);
+  const clearFilters = () => { state.query = ""; state.tiers.clear(); state.equippedOnly = false; };
+  // a search or a filter looks through every gun: name, variant, gun, rarity, collection, in-game name (Aemondir…)
+  function matches(x, group) {
+    const tier = tierOf(x, group[0].id);
+    if (state.tiers.size && !state.tiers.has(tier?.key)) return false;
+    if (state.equippedOnly && !group.some(s => s.id === equipped(x))) return false;
+    const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return true;
+    const text = [x.label, tier?.name, tier?.collection, ...group.flatMap(s => [s.name, s.variant, info?.skins?.[x.id + "/" + s.id]?.name])].filter(Boolean).join(" ").toLowerCase();
+    return words.every(word => text.includes(word));
+  }
 
   let pauseDialog = null, pauseButton = null, busy = false;
   const engine = () => window.__aimDrillPreparation?.engine;
@@ -306,38 +414,50 @@
     const levelVariants = cur.level ? fam.filter(s => s.chroma === cur.chroma) : [];
     const swatches = cur.level ? fam.filter(s => s.level === cur.level) : fam;
     const isOn = cur.id === on;
+    const items = filtering() ? WEAPONS.flatMap(x => tiles(x).filter(g => matches(x, g)).map(group => ({ x, group }))) : tiles(w).map(group => ({ x: w, group }));
+    const tierButtons = info ? Object.entries(info.tiers).map(([key, t]) => `<button type="button" class="es-col-chip${state.tiers.has(key) ? " is-on" : ""}" data-tier="${key}" aria-pressed="${state.tiers.has(key)}" title="${t.name}" style="--es-tier:${t.color}"><img alt="${t.name}" src="${t.icon}"></button>`).join("") : "";
     page.innerHTML = `
       ${pauseDialog ? '<button type="button" class="es-round-back">Back to pause <kbd>Esc</kbd></button>' : ""}<div class="es-col-head"><span class="es-col-kicker">Collection</span><h1>${w.label}</h1>
         <p>${w.skins.length} skin${w.skins.length === 1 ? "" : "s"} · ${pauseDialog ? "Equip now without restarting your round" : "applied the next time you start a round"}</p></div>
-      <div class="es-col-stage"><img class="es-col-hero" alt="" src="${IMG(w.id, cur.id)}" decoding="async"></div>
+      <div class="es-col-stage"><img class="es-col-hero" alt="" src="${pic(w, cur.id)}"${heroWidth(w, cur.id) ? ` style="max-width:min(780px,${heroWidth(w, cur.id)}px)"` : ""} decoding="async"></div>
       <div class="es-col-info">
         <b>${cur.name}</b>
+        ${(t => t ? `<span class="es-col-meta" style="--es-tier:${t.color}"><img alt="" src="${t.icon}">${t.name}${t.collection ? ` · ${t.collection} collection` : ""}</span>` : "")(tierOf(w, cur.id))}
         ${levelVariants.length ? `<div class="es-col-swatches" role="radiogroup" aria-label="Level">${levelVariants.map(s => `<button type="button" role="radio" aria-checked="${s.id === cur.id}" class="es-col-variant-text${s.id === cur.id ? ' is-on' : ''}" data-skin="${s.id}">Level ${s.level}</button>`).join('')}</div>` : ''}
         ${fam.length ? `<small>Variant · ${cur.variant}</small><div class="es-col-swatches" role="radiogroup" aria-label="Variant">${swatches.map((s) => `<button type="button" role="radio" aria-label="${s.variant}" aria-checked="${s.id === cur.id}" class="${s.id === cur.id ? "is-on " : ""}${s.swatch ? "" : "es-col-variant-text"}" data-skin="${s.id}" title="${s.variant}"${s.swatch ? ` style="--sw:${s.swatch}"` : ""}>${s.swatchImage ? `<img alt="" src="/aim-ui/collection/${s.swatchImage}" width="14" height="14"> ` : ""}${s.swatch ? "" : s.variant}</button>`).join("")}</div>` : `<small>${isOn ? "Equipped" : "Not equipped"}</small>`}
+        <div class="es-col-sounds" data-skin="${w.id}/${cur.id}" hidden></div>
         <button type="button" class="es-col-equip${isOn ? " is-equipped" : ""}" ${isOn ? "disabled" : ""}>${isOn ? "Equipped" : "Equip"}</button>
       </div>
       <div class="es-col-strip">
-        <div class="es-col-tabs" role="tablist">${WEAPONS.map((x) => `<button type="button" role="tab" aria-selected="${x.id === w.id}" class="${x.id === w.id ? "is-on" : ""}" data-weapon="${x.id}">${x.label}</button>`).join("")}</div>
-        <div class="es-col-row" data-weapon="${w.id}">${tiles(w).map((group) => {
-          const show = group.find((s) => s.id === cur.id) || group.find((s) => s.id === on) || group[0];
-          const sel = group.some((s) => s.id === cur.id), eq = group.some((s) => s.id === on);
+        <div class="es-col-bar"><div class="es-col-tabs" role="tablist">${WEAPONS.map((x) => `<button type="button" role="tab" aria-selected="${x.id === w.id && !filtering()}" class="${x.id === w.id && !filtering() ? "is-on" : ""}" data-weapon="${x.id}">${x.label}</button>`).join("")}</div>
+          <div class="es-col-filters"><input type="search" class="es-col-search" placeholder="Search all skins" aria-label="Search all skins" value="${state.query.replace(/"/g, "&quot;")}" spellcheck="false">${tierButtons}<button type="button" class="es-col-chip es-col-chip-eq${state.equippedOnly ? " is-on" : ""}" data-equipped-only aria-pressed="${state.equippedOnly}">Equipped</button>${filtering() ? `<span class="es-col-count">${items.length} result${items.length === 1 ? "" : "s"}</span>` : ""}</div></div>
+        <div class="es-col-row" data-weapon="${filtering() ? "*" : w.id}">${items.length ? "" : `<p class="es-col-empty">No skin matches. <button type="button" data-clear-filters>Clear filters</button></p>`}${items.map(({ x, group }) => {
+          const on = equipped(x), here = x.id === w.id;
+          const show = (here && group.find((s) => s.id === cur.id)) || group.find((s) => s.id === on) || group[0];
+          const sel = here && group.some((s) => s.id === cur.id), eq = group.some((s) => s.id === on);
           const label = group[0].family ? group[0].name : show.name;
           const variants = show.level ? group.filter(s => s.level === show.level).length : group.length;
-          return `<button type="button" class="es-col-tile${sel ? " is-on" : ""}${eq ? " is-eq" : ""}" data-skin="${show.id}"><img alt="" draggable="false" loading="lazy" decoding="async" src="${IMG(w.id, show.id)}"><span>${label}</span>${variants > 1 ? `<i>${variants} variants</i>` : ""}</button>`;
+          const tier = tierOf(x, show.id);
+          return `<button type="button" class="es-col-tile${sel ? " is-on" : ""}${eq ? " is-eq" : ""}${tier ? " has-tier" : ""}" data-skin="${show.id}" data-in="${x.id}"${tier ? ` style="--es-tier:${tier.color}" title="${tier.name}"` : ""}><img alt="" draggable="false" loading="lazy" decoding="async" src="${pic(x, show.id)}"><span>${label}</span>${tier ? `<img class="es-col-tier" alt="${tier.name}" draggable="false" src="${tier.icon}">` : ""}${filtering() || variants > 1 ? `<i>${[filtering() ? x.label : "", variants > 1 ? variants + " variants" : ""].filter(Boolean).join(" · ")}</i>` : ""}</button>`;
         }).join("")}</div>
       </div>`;
     const row = page.querySelector(".es-col-row");
     row.scrollLeft = scrollLeft;
     enableDragScroll(row);
+    showSounds(w, cur.id);
   }
 
   function onPageClick(e) {
     const t = e.target.closest("button");
     if (!t || !page.contains(t) || busy) return;
     if (t.classList.contains("es-round-back")) { close(); return; }
+    if (t.dataset.sound) { playSound(t); return; }
     const w = WEAPONS.find((x) => x.id === state.weapon);
-    if (t.dataset.weapon) { state.weapon = t.dataset.weapon; state.preview = null; render(); return; }
-    if (t.dataset.skin) { state.preview = t.dataset.skin; render(); return; }
+    if (t.dataset.weapon) { clearFilters(); state.weapon = t.dataset.weapon; state.preview = null; render(); return; }
+    if (t.dataset.skin) { if (t.dataset.in) state.weapon = t.dataset.in; state.preview = t.dataset.skin; render(); return; }
+    if (t.dataset.tier) { state.tiers.has(t.dataset.tier) ? state.tiers.delete(t.dataset.tier) : state.tiers.add(t.dataset.tier); render(); return; }
+    if ("equippedOnly" in t.dataset) { state.equippedOnly = !state.equippedOnly; render(); return; }
+    if ("clearFilters" in t.dataset) { clearFilters(); render(); return; }
     if (t.classList.contains("es-col-equip") && !t.disabled) {
       if (pauseDialog) return applyInRound(w, state.preview);
       equip(w, state.preview); render();
@@ -351,6 +471,16 @@
     page.className = "es-col";
     page.setAttribute("aria-label", "Collection");
     page.addEventListener("click", onPageClick);
+    page.addEventListener("input", e => {
+      if (!e.target.classList.contains("es-col-search")) return;
+      state.query = e.target.value; const caret = e.target.selectionStart;
+      render();
+      const field = page.querySelector(".es-col-search"); field.focus(); field.setSelectionRange(caret, caret);
+    });
+    page.addEventListener("keydown", e => {
+      if (e.key !== "Escape" || !e.target.classList.contains("es-col-search") || !e.target.value) return;
+      e.preventDefault(); e.stopPropagation(); state.query = ""; render(); page.querySelector(".es-col-search").focus();
+    });
     if (pauseDialog) { pauseDialog.append(page); render(); return; }
     document.body.append(page);
     deactivated = [...document.querySelectorAll(".hall-tabs .hall-tab.is-active")].filter((b) => b !== tabButton);
@@ -360,6 +490,7 @@
   }
   function close() {
     if (!page) return;
+    stopSound(); soundsShown = "";
     page.remove(); page = null;
     if (pauseDialog) {
       pauseDialog.close(); pauseDialog.remove(); pauseDialog = null;

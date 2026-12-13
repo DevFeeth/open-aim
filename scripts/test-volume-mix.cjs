@@ -10,8 +10,8 @@ const read = () => fs.readFileSync(path.join(__dirname, '..', 'app/site/_assets/
 
 test(`${FILE}: volume-mix-v1 is applied, and re-running changes nothing`, () => {
   const s = read();
-  assert.ok(s.includes(MARK) && s.includes(MIX));
-  assert.equal(s.split('this.ensure("kills")').length - 1, 5); // hit confirm, character hits, knife hit, kill x2
+  // volume-buses-v1 (tools/patch-volume-buses.cjs) has since replaced the level helper and split the buses
+  assert.ok(s.includes(MARK) && s.includes('/* volume-buses-v1 */'));
   assert.equal(transform(s), s);
 });
 
