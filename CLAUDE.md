@@ -47,7 +47,7 @@ open-aim/
 │     ├─ local/          Modules ES ajoutés par le fork (thread du jeu, hitboxes, Raze/Iso/Reyna, Copycat…)
 │     └─ aim-maps/       Cartes : .glb + collision/pvs/lights/lightmaps/minimap .json
 ├─ base/                 Jeu web d'origine (repli si le fichier n'existe pas dans app/site/)
-├─ gameplay/*.json       Tables de gameplay lisibles (dégâts, armure, recul, précision en mouvement) → tools/sync-gameplay-data.cjs → BiMsX6Xn.js
+├─ gameplay/*.json       Tables de gameplay lisibles (dégâts, armure, recul, précision en mouvement, mouvement, vitesses de course) → tools/sync-gameplay-data.cjs → BiMsX6Xn.js
 ├─ scenarios/*.json      Scénarios intégrés → scripts/build-scenarios.mjs → app/training-set.json
 ├─ scripts/              build-scenarios, build-update-pack, tests (test-*.cjs)
 ├─ tools/                patch-*.cjs (patches par remplacement de chaîne dans les bundles), import-*, outils Python
@@ -79,7 +79,7 @@ Les données d'armes, le mouvement et les comportements des bots sont dans `BiMs
 | Dégâts | `BiMsX6Xn.js` : `gf = {vandal:[{startMeters,endMeters,head,body,legs}], …}`, `D5(arme, zone, distance)` (importé comme `_g`) |
 | Hitboxes | `BiMsX6Xn.js` : `wA = [{zone:"legs"|"body"|"head", bone, kind:capsule|sphere|box, radius, length}]` ; `app/site/local/native-hitbox-attachments.mjs` ; `presented-hitboxes.mjs` (tir résolu sur la frame AFFICHÉE, ≤250 ms) ; aperçu : `app/studio/hitbox-preview.*` |
 | Tête / headshot-only | `CnrSARj_.js` : `V.part==="head"`, patch `headshot-only-v1` (`A.rules.headshotOnly`) |
-| Mouvement joueur | `BiMsX6Xn.js` : `ac = {base:{accel, friction, brakingFriction…}, states:{walk, air, crouch}, jump, eye, capsule}` ; `Ox(id)` ; `qa()`, `yM()` (air) |
+| Mouvement joueur | `BiMsX6Xn.js` : `nn = {base:{accel, friction, frictionMin, braking, maxSpeed}, state:[7 multiplicateurs], jump, tag}` (= `gameplay/movement.json`), vitesse `ga()`, `qa()`. **`ac` est l'ancien modèle** : seuls `ac.capsule` (et `ac.eye`) servent encore, ne pas modifier `ac.base`/`states`/`jump` pour changer le mouvement |
 | Contre-strafe | joueur : émerge de `ac` (friction/braking) + `oM` (erreur en fonction de la vitesse) ; bots : `counterStrafe` dans `RN` (strafe) / `wN()` |
 | Sensibilité | `BiMsX6Xn.js` : `e_=.07`, `BM = n => n*e_*PI/180` (0,07°/count comme VALORANT) ; zoom : `zoomSensitivity {ads, scoped}` |
 | Import VALORANT | `app/valorant-import.js` (parseur pur, `MouseSensitivity`, `…ADS`, `…Zoomed`, crosshair, binds), `valorant-import-ui.js`, `valorant-import-ipc.js` ; tests `scripts/test-valorant-import.cjs` ; doc `docs/valorant-settings-import.md` |
@@ -91,10 +91,10 @@ Les données d'armes, le mouvement et les comportements des bots sont dans `BiMs
 
 ## Modifier une valeur de gameplay
 
-Dégâts, armure, recul, recul en lunette et précision en mouvement : modifier `gameplay/*.json` (voir `gameplay/README.md`),
+Dégâts, armure, recul, recul en lunette, précision en mouvement, mouvement du joueur et vitesses de course : modifier `gameplay/*.json` (voir `gameplay/README.md`),
 puis `node tools/sync-gameplay-data.cjs`. Ne pas modifier ces tables directement dans `BiMsX6Xn.js` : `scripts/test-gameplay-data.cjs`
-fait échouer `npm test` si un JSON et le bundle divergent. Après une mise à jour upstream : `--extract`. Les vitesses (`Mr`, `nn`)
-sont encore dans le bundle (mêlées à du code).
+fait échouer `npm test` si un JSON et le bundle divergent. Après une mise à jour upstream : `--extract`. Pour la table des armes `Mr`,
+qui contient aussi du code, l'outil ne réécrit que le champ `baseRunSpeedMetersPerSecond`.
 
 ## Fidélité déjà vérifiée (wiki VALORANT Fandom, décembre 2026)
 
