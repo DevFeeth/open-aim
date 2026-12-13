@@ -38,7 +38,18 @@
 
   const mine = () => get(LISTS, []);
   const saveMine = (v) => put(LISTS, v);
-  const find = (id) => mine().find((p) => p.id === id);
+  // warmup-v1 (13 Dec 2026, user): the 5-min warm-up, five 1-minute drills always in this order so the scores compare from
+  // day to day. Pinned above your playlists but not one of them (playlist-v4: no ready-made lists): never saved in
+  // es-playlists-v1, nothing on it can be changed (ro), so edit() finds nothing to change. Its runs are kept under pid "warmup".
+  const WARMUP_ITEMS = [
+    { code: "fa57a1ef00000002", rounds: 1, secs: 60 }, // Aim Reflex — Rush: flicks
+    { code: "95db7dec27f4fb1c", rounds: 1, secs: 60 }, // Easy-Haven — A site hold vs. flashes
+    { code: "2049b5275021138e", rounds: 1, secs: 60 }, // Counter-strafe
+    { code: "8bc169307d5a99cd", rounds: 1, secs: 60 }, // Easy-Ascent — A Main attack, pre-aim
+    { code: "b840a9b06efea122", rounds: 1, secs: 60 }, // Easy-Ascent — Mid to A Short, pre-aim
+  ];
+  const WARMUP = { id: "warmup", name: "5-min warm-up", ro: true, items: WARMUP_ITEMS, opts: { auto: true, shuffle: false }, made: 0 };
+  const find = (id) => (id === WARMUP.id ? WARMUP : mine().find((p) => p.id === id));
   function edit(id, fn) { const all = mine(), p = all.find((x) => x.id === id); if (!p) return; fn(p); saveMine(all); }
   const runsOf = (pid) => get(RUNS, []).filter((x) => x.pid === pid);
   const optsOf = (p) => Object.assign({ auto: true, shuffle: false }, p.opts);
@@ -122,11 +133,11 @@
   // =========================================================== The Playlists map (match-lobby.js asks, we paint)
   let sel = get(SEL, ""), editing = false, picking = false, q = "", showRun = "";
   const all = () => mine(); // playlist-v4 (3 Dec, user): no ready-made lists, everyone starts empty
-  const current = () => find(sel) || all()[0] || null;
+  const current = () => find(sel) || all()[0] || WARMUP; // warmup-v1
   function choose(id) { if (id !== sel) { editing = picking = false; showRun = ""; } sel = id; put(SEL, id); }
   function rows(type, query) {
     const s = String(query || "").trim().toLowerCase();
-    const list = mine().filter((p) => !s || p.name.toLowerCase().includes(s));
+    const list = [WARMUP, ...mine()].filter((p) => !s || p.name.toLowerCase().includes(s)); // warmup-v1: pinned first
     return list.map((p) => {
       const runs = runsOf(p.id), best = runs.length ? Math.max(...runs.map((r) => r.total || 0)) : 0;
       return { id: p.id, name: p.name, sub: [plural(p.items.length, "drill"), `${minutes(p)} min`], right: best ? fmt(best) : "" };
@@ -201,11 +212,14 @@
     if (run) { results(p, run, box, foot); plan.replaceChildren(backdrop(p.name), box); return; }
 
     const list = el("div", "list");
+    if (p.ro) p.items.forEach((it, i) => list.append(row(p, it, i))); // warmup-v1: fixed list
+    else {
     if (!picking || !p.items.length) p.items.forEach((it, i) => list.append(row(p, it, i))); // map-first-v1: the picker takes the whole page
     // add-row-v1: "+ Add drill" under the list always, no need to press Edit first
     if (picking || !p.items.length) list.append(picker(p));
     else list.append(bt("addrow", p.items.length ? "+ Add drill" : "+ Add your first drill", () => { picking = true; pickMap = ""; repaint(); }));
     if (!p.items.length) list.append(importBox());
+    }
     box.append(list);
     const back = backdrop(p.name);
     plan.replaceChildren(back, box);
@@ -214,7 +228,8 @@
     // bottom row, the same parts as a drill's
     const who = el("div", "es-ml-who"), facts = el("div", "es-ml-facts");
     const rounds = p.items.reduce((a, i) => a + i.rounds, 0), runs = runsOf(p.id), best = runs.length ? Math.max(...runs.map((r) => r.total || 0)) : 0;
-    if (editing) {
+    if (p.ro) who.append(el("h1", "", p.name)); // warmup-v1
+    else if (editing) {
       const name = el("input", "es-ml-name es-pl-name");
       name.value = p.name; name.maxLength = 40; name.spellcheck = false;
       // no-edit-v1: Enter or a click elsewhere saves, Esc cancels; the page is redrawn only after the click has landed
@@ -229,9 +244,7 @@
     facts.append(el("span", "", plural(p.items.length, "drill")), el("span", "", plural(rounds, "round")), el("span", "", `about ${minutes(p)} min`));
     if (best) { const b = el("span", "best"); b.append(el("span", "", "Best"), el("b", "", fmt(best))); facts.append(b); }
     const tools = el("span", "es-ml-tools");
-    tools.append(tool("share", "Copy share code"));
-    tools.append(tool("del", "Delete playlist"));
-    facts.append(tools);
+    if (!p.ro) { tools.append(tool("share", "Copy share code")); tools.append(tool("del", "Delete playlist")); facts.append(tools); }
     who.append(facts);
     const act = el("div", "es-ml-act");
     const o = optsOf(p);
@@ -242,8 +255,8 @@
       act.append(txt, lb("es-pl-ghost", "Stop", "pstop"), lb("es-pl-ghost", "Skip drill", "pskip"), lb("es-pl-ghost", "Finish", "pfinish"), lb("es-ml-go", "Resume", "presume"));
       foot.replaceChildren(who, act); return;
     }
-    act.append(flag("auto", "Auto next", o.auto, "The next drill starts 5 s after each round"), flag("shuffle", "Shuffle", o.shuffle, "Play the drills in a random order"));
-    { const go = el("button", "es-ml-go", "Start playlist"); go.dataset.act = "start"; go.disabled = !p.items.some((it) => drillOf(it.code)); act.append(go); }
+    if (!p.ro) act.append(flag("auto", "Auto next", o.auto, "The next drill starts 5 s after each round"), flag("shuffle", "Shuffle", o.shuffle, "Play the drills in a random order"));
+    { const go = el("button", "es-ml-go", p.ro ? "Start warm-up" : "Start playlist"); go.dataset.act = "start"; go.disabled = !p.items.some((it) => drillOf(it.code)); act.append(go); }
     foot.replaceChildren(who, act);
   }
 
@@ -254,6 +267,7 @@
     if (val === "pfinish") { paused(false); finish(); return; }
     if (val === "pstop") { stop(); repaint(); return; }
     const p = current(); if (!p) return;
+    if (p.ro && val !== "start") return; // warmup-v1: nothing on it can be changed
     if (val === "edit") { editing = true; repaint(); const n = document.querySelector(".es-pl-name"); n?.focus(); n?.select(); return; } // no-edit-v1: "edit" = rename the playlist
     if (val === "done") { document.querySelector(".es-pl-name")?.dispatchEvent(new Event("change")); editing = picking = false; repaint(); return; }
     if (val === "auto" || val === "shuffle") { setOpt(p, val, !optsOf(p)[val]); repaint(); return; }
@@ -303,7 +317,13 @@
     const code = d ? (d.codes.includes(it.code) ? it.code : d.code) : "";
     const go = d ? bt("play1", "▶ Play", () => playOne(d.code, it.secs)) : el("span"); // play-one-v1
     if (d) { go.title = "Play only this drill"; go.setAttribute("aria-label", `Play only ${d.name}`); }
-    r.append(rankCell(code), lenCell(p, i, d ? d.code : ""), stepper, go, rm); // rank-v2, playlist-length-v1
+    const len = lenCell(p, i, d ? d.code : "");
+    r.append(rankCell(code), len, stepper, go, rm); // rank-v2, playlist-length-v1
+    if (p.ro) { // warmup-v1: shown, not changeable
+      grip.style.visibility = rm.style.visibility = "hidden";
+      for (const b of [less, more, ...len.querySelectorAll("button")]) b.disabled = true;
+      return r;
+    }
     r.draggable = true;
     r.addEventListener("dragstart", (e) => { dragFrom = i; r.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; });
     r.addEventListener("dragend", () => { r.classList.remove("dragging"); dragFrom = -1; });
@@ -455,6 +475,14 @@
   }
 
   // The run's results, in the stage.
+  // warmup-v1: one drill's best score of a run, and "+12 vs last warm-up" against the same drill in the run before
+  const bestScore = (it) => { const v = it.scores.filter((x) => x != null); return v.length ? (it.timed ? Math.min(...v) : Math.max(...v)) : null; };
+  function lastDelta(prev, it, now) {
+    const was = prev && prev.items.find((x) => x.code === it.code), then = was ? bestScore(was) : null;
+    if (now == null || then == null) return "";
+    const d = it.timed ? then - now : now - then;
+    return `${d > 0 ? "+" : d < 0 ? "−" : "±"}${it.timed ? Math.abs(d).toFixed(2) + "s" : fmt(Math.abs(d))} vs last warm-up`;
+  }
   function results(p, run, box, foot) {
     const before = runsOf(p.id).filter((r) => r.at < run.at), prev = before[0];
     const list = el("div", "list");
@@ -463,7 +491,8 @@
       const top1 = vals.length ? (it.timed ? Math.min(...vals) : Math.max(...vals)) : null;
       const dv = top1 != null && it.prior != null ? (it.timed ? it.prior - top1 : top1 - it.prior) : null;
       const r = el("div", "row is-res");
-      const nm = el("div"); nm.append(el("b", "", it.name), el("small", "", it.skipped ? "skipped" : [it.sub, vals.length > 1 ? `best of ${vals.length}` : "", it.acc != null ? `${Math.round(it.acc)}% accuracy` : ""].filter(Boolean).join(" · ")));
+      const vsLast = p.ro ? lastDelta(prev, it, top1) : ""; // warmup-v1
+      const nm = el("div"); nm.append(el("b", "", it.name), el("small", "", it.skipped ? "skipped" : [it.sub, vals.length > 1 ? `best of ${vals.length}` : "", it.acc != null ? `${Math.round(it.acc)}% accuracy` : "", vsLast].filter(Boolean).join(" · ")));
       r.append(el("span", "n", String(i + 1)), pic("th", it.src), nm, el("span", "s", fmt(top1, it.timed)),
         el("span", `d ${dv == null ? "" : dv > 0 ? "up" : dv < 0 ? "dn" : ""}`, dv == null ? (it.prior == null && top1 != null ? "first score" : "") : dv > 0 ? "new best" : dv === 0 ? "= best" : "−" + (it.timed ? Math.abs(dv).toFixed(2) + "s" : fmt(Math.abs(dv))) + " off best"));
       list.append(r);
@@ -472,9 +501,14 @@
     const who = el("div", "es-ml-who"), facts = el("div", "es-ml-facts");
     const diff = prev ? run.total - prev.total : null;
     who.append(el("h1", "", `${run.name} done`));
+    if (p.ro) { // warmup-v1: how many drills went better than last time
+      const better = run.items.filter((it) => /^\+/.test(lastDelta(prev, it, bestScore(it)))).length;
+      facts.append(el("span", prev && better * 2 >= run.items.length ? "up" : prev ? "dn" : "", prev ? `${better} of ${run.items.length} better than last warm-up` : "First warm-up"));
+    } else {
     const tot = el("span", "best"); tot.append(el("span", "", "Total"), el("b", "", fmt(run.total)));
     facts.append(tot);
     if (diff != null) facts.append(el("span", diff >= 0 ? "up" : "dn", `${diff >= 0 ? "+" : "−"}${fmt(Math.abs(diff))} vs last time`));
+    }
     facts.append(el("span", "", `${Math.floor(run.secs / 60)}:${String(run.secs % 60).padStart(2, "0")} played`));
     who.append(facts);
     const act = el("div", "es-ml-act");
