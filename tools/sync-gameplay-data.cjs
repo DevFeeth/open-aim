@@ -1,0 +1,55 @@
+// gameplay-data-v1 (13 Dec 2026): the gameplay tables of BiMsX6Xn.js live in readable JSON files in gameplay/.
+// This tool writes them into both copies of the bundle, in place of the table each one replaces. The game itself
+// is unchanged: it still reads the tables from its own code, so nothing new loads at startup.
+// Tables are found by their first keys, not by their minified names, which change with every upstream rebuild.
+//   node tools/sync-gameplay-data.cjs             gameplay/*.json -> both bundle copies
+//   node tools/sync-gameplay-data.cjs --extract   bundle -> gameplay/*.json (first time, or after an upstream update)
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..');
+const BUNDLE = 'BiMsX6Xn.js';
+const COPIES = ['app/site/_assets/r20261021-1/next/js', 'app/site/next/js'].map(dir => path.join(ROOT, dir, BUNDLE));
+// file in gameplay/ -> start of the table literal (keys may or may not be quoted)
+const TABLES = {
+  'damage.json': /"?vandal"?:\[\{"?startMeters"?:/,
+  'armor.json': /"?light"?:\{"?points"?:/,
+};
+const dataPath = file => path.join(ROOT, 'gameplay', file);
+
+// [start, end) of the one `name={...}` literal whose content starts like `head`
+function locate(file, s) {
+  const re = new RegExp(String.raw`(?<![\w$.])[A-Za-z_$][\w$]*=\{(?=${TABLES[file].source})`, 'g');
+  const hits = [...s.matchAll(re)];
+  if (hits.length !== 1) throw new Error(`${BUNDLE}: expected 1 table for ${file}, got ${hits.length}`);
+  const start = hits[0].index + hits[0][0].length - 1;
+  let depth = 0, quote = null;
+  for (let i = start; i < s.length; i++) {
+    const c = s[i];
+    if (quote) { if (c === '\\') i++; else if (c === quote) quote = null; continue; }
+    if (c === '"' || c === "'") quote = c;
+    else if (c === '{' || c === '[') depth++;
+    else if ((c === '}' || c === ']') && --depth === 0) return [start, i + 1];
+  }
+  throw new Error(`${BUNDLE}: unterminated table for ${file}`);
+}
+// The bundle's table as a value (the tables are plain data literals in our own bundle).
+const readTable = (file, s) => { const [a, b] = locate(file, s); return Function(`return ${s.slice(a, b)}`)(); };
+function writeTables(s, tables) {
+  for (const [file, value] of Object.entries(tables)) { const [a, b] = locate(file, s); s = s.slice(0, a) + JSON.stringify(value) + s.slice(b); }
+  return s;
+}
+// JSON with 2-space indent, but every array or object of plain values (a curve point, a damage band) on one line.
+const oneLine = m => m.replace(/\s+/g, ' ').replace(/([[{]) /, '$1').replace(/ ([\]}])$/, '$1');
+const pretty = value => JSON.stringify(value, null, 2).replace(/\[[^[\]{}]*\]/g, oneLine).replace(/\{[^[\]{}]*\}/g, oneLine) + '\n';
+const loadData = () => Object.fromEntries(Object.keys(TABLES).map(f => [f, JSON.parse(fs.readFileSync(dataPath(f), 'utf8'))]));
+
+module.exports = { TABLES, COPIES, locate, readTable, writeTables, pretty, loadData, dataPath };
+if (require.main === module) {
+  if (process.argv.includes('--extract')) {
+    const s = fs.readFileSync(COPIES[0], 'utf8');
+    fs.mkdirSync(path.join(ROOT, 'gameplay'), { recursive: true });
+    for (const file of Object.keys(TABLES)) { fs.writeFileSync(dataPath(file), pretty(readTable(file, s))); console.log('extracted', dataPath(file)); }
+  } else {
+    const data = loadData();
+    for (const p of COPIES) { fs.writeFileSync(p, writeTables(fs.readFileSync(p, 'utf8'), data)); console.log('synced', p); }
+  }
+}

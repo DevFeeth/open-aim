@@ -1,0 +1,90 @@
+{
+  "vandal": [
+    {"startMeters": 0, "endMeters": 50, "head": 160, "body": 40, "legs": 34}
+  ],
+  "phantom": [
+    {"startMeters": 0, "endMeters": 20, "head": 156, "body": 39, "legs": 33.15},
+    {"startMeters": 20, "endMeters": 50, "head": 140, "body": 35, "legs": 29.75}
+  ],
+  "bulldog": [
+    {"startMeters": 0, "endMeters": 50, "head": 115.5, "body": 35, "legs": 29.75}
+  ],
+  "warden": [
+    {"startMeters": 0, "endMeters": 50, "head": 200, "body": 50, "legs": 42.5}
+  ],
+  "bandit": [
+    {"startMeters": 0, "endMeters": 10, "head": 152.1, "body": 39, "legs": 33.15},
+    {"startMeters": 10, "endMeters": 30, "head": 128.7, "body": 39, "legs": 33.15},
+    {"startMeters": 30, "endMeters": 50, "head": 112.2, "body": 34, "legs": 28.9}
+  ],
+  "guardian": [
+    {"startMeters": 0, "endMeters": 50, "head": 195, "body": 65, "legs": 48.75}
+  ],
+  "tourdeforce": [
+    {"startMeters": 0, "endMeters": 50, "head": 255, "body": 150, "legs": 127.5}
+  ],
+  "operator": [
+    {"startMeters": 0, "endMeters": 50, "head": 255, "body": 150, "legs": 120}
+  ],
+  "marshal": [
+    {"startMeters": 0, "endMeters": 50, "head": 202, "body": 101, "legs": 85.850006}
+  ],
+  "outlaw": [
+    {"startMeters": 0, "endMeters": 50, "head": 238, "body": 140, "legs": 119}
+  ],
+  "stinger": [
+    {"startMeters": 0, "endMeters": 15, "head": 67.5, "body": 27, "legs": 22.95},
+    {"startMeters": 15, "endMeters": 50, "head": 57, "body": 23, "legs": 19}
+  ],
+  "spectre": [
+    {"startMeters": 0, "endMeters": 15, "head": 78, "body": 26, "legs": 22.1},
+    {"startMeters": 15, "endMeters": 30, "head": 66, "body": 22, "legs": 18.7},
+    {"startMeters": 30, "endMeters": 50, "head": 60, "body": 20, "legs": 17}
+  ],
+  "ares": [
+    {"startMeters": 0, "endMeters": 30, "head": 75, "body": 30, "legs": 25.5},
+    {"startMeters": 30, "endMeters": 50, "head": 70, "body": 28, "legs": 23.8}
+  ],
+  "odin": [
+    {"startMeters": 0, "endMeters": 30, "head": 95, "body": 38, "legs": 32.3},
+    {"startMeters": 30, "endMeters": 50, "head": 77.5, "body": 31, "legs": 26.35}
+  ],
+  "classic": [
+    {"startMeters": 0, "endMeters": 30, "head": 78, "body": 26, "legs": 22.1},
+    {"startMeters": 30, "endMeters": 50, "head": 66, "body": 22, "legs": 18.7}
+  ],
+  "ghost": [
+    {"startMeters": 0, "endMeters": 30, "head": 105, "body": 30, "legs": 25.5},
+    {"startMeters": 30, "endMeters": 50, "head": 87.5, "body": 25, "legs": 21.25}
+  ],
+  "frenzy": [
+    {"startMeters": 0, "endMeters": 20, "head": 78, "body": 26, "legs": 22.1},
+    {"startMeters": 20, "endMeters": 50, "head": 63, "body": 21, "legs": 17.85}
+  ],
+  "headhunter": [
+    {"startMeters": 0, "endMeters": 50, "head": 159.5, "body": 55, "legs": 46.75}
+  ],
+  "bladestorm": [
+    {"startMeters": 0, "endMeters": 99999, "head": 150, "body": 50, "legs": 42.5}
+  ],
+  "sheriff": [
+    {"startMeters": 0, "endMeters": 30, "head": 159.5, "body": 55, "legs": 46.75},
+    {"startMeters": 30, "endMeters": 50, "head": 145, "body": 50, "legs": 42.5}
+  ],
+  "shorty": [
+    {"startMeters": 0, "endMeters": 7, "head": 22, "body": 11, "legs": 9.35},
+    {"startMeters": 7, "endMeters": 15, "head": 12, "body": 6, "legs": 5.1},
+    {"startMeters": 15, "endMeters": 50, "head": 6, "body": 3, "legs": 2.5500002}
+  ],
+  "bucky": [
+    {"startMeters": 0, "endMeters": 8, "head": 34, "body": 17, "legs": 14},
+    {"startMeters": 8, "endMeters": 12, "head": 26, "body": 13, "legs": 11.05},
+    {"startMeters": 12, "endMeters": 50, "head": 18, "body": 9, "legs": 7.65}
+  ],
+  "judge": [
+    {"startMeters": 0, "endMeters": 10, "head": 34, "body": 17, "legs": 14.450001},
+    {"startMeters": 10, "endMeters": 15, "head": 20, "body": 10, "legs": 8.5},
+    {"startMeters": 15, "endMeters": 50, "head": 14, "body": 7, "legs": 5.95}
+  ],
+  "melee": null
+}
