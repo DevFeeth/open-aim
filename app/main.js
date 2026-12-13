@@ -149,6 +149,8 @@ const ADVANCED_TRACERS_JS = fs.readFileSync(path.join(__dirname, "advanced-trace
 const LOCAL_CUSTOMIZATION_JS = fs.readFileSync(path.join(__dirname, "local-customization.js"), "utf-8");
 // Hit sound: Porphyr or the player's own file; Settings > Audio cards (hit-sound.js).
 const HIT_SOUND_JS = fs.readFileSync(path.join(__dirname, "hit-sound.js"), "utf-8");
+// volume-mix-v1: Game and Kills volumes under Master volume (volume-mix.js, tools/patch-volume-mix.cjs).
+const VOLUME_MIX_JS = fs.readFileSync(path.join(__dirname, "volume-mix.js"), "utf-8");
 // Pre-aim aids: Angle marks + Height gauge, drawn from the order overlay (angle-aids.js).
 const ANGLE_AIDS_JS = fs.readFileSync(path.join(__dirname, "angle-aids.js"), "utf-8");
 // Collection: lobby tab for weapon skins, pre-rendered pictures in site/aim-ui/collection (collection.js).
@@ -214,6 +216,7 @@ const UI_SCRIPTS = [
   ["ADVANCED TRACERS", ADVANCED_TRACERS_JS],
   ["LOCAL CUSTOMIZATION", LOCAL_CUSTOMIZATION_JS],
   ["HIT SOUND", HIT_SOUND_JS],
+  ["VOLUME MIX", VOLUME_MIX_JS],
   ["ANGLE AIDS", ANGLE_AIDS_JS],
   ["PLAYER TOOLS", PLAYER_TOOLS_JS],
   ["INTERFACE MODE", INTERFACE_MODE_JS],
