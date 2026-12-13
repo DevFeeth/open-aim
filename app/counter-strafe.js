@@ -103,6 +103,7 @@
 .es-cs-note[data-grade=good]{color:#5ce16e}.es-cs-note[data-grade=slow]{color:#ffd25a}.es-cs-note[data-grade=early]{color:#ff4655}
 .es-cs-summary{position:fixed;right:24px;top:96px;z-index:2147483000;width:250px;padding:14px 16px 12px;background:rgba(15,20,27,.94);
   border:1px solid rgba(255,255,255,.12);border-top:2px solid #ff4655;color:#ece8e1;font:13px/1.4 system-ui,sans-serif}
+.es-run-side .es-cs-summary{order:1;position:static;width:auto} /* best-run-v1: under "vs your best" */
 .es-cs-summary h4{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .es-cs-summary button{position:absolute;right:8px;top:6px;background:none;border:0;color:#8b97a5;font-size:16px;cursor:pointer}
 .es-cs-summary .bar{display:flex;height:6px;margin:6px 0 8px;background:#2a323c}
@@ -161,7 +162,7 @@
 <dt>Median stop → shot</dt><dd>${s.medianMs === null ? "—" : `${s.medianMs} ms`}</dd>
 <dt>Counter-strafed</dt><dd>${stops ? `${Math.round((100 * s.counter) / stops)}%` : "—"}</dd></dl>`;
     summary.querySelector("button").addEventListener("click", () => { summary.remove(); summary = null; });
-    document.body.appendChild(summary);
+    (window.__aimRunSide ? window.__aimRunSide() : document.body).appendChild(summary); // best-run-v1: same column
   }
 
   // Rounds: the round view is .al-aimlab-root; its start screen names the drill. A run saved to the training history
