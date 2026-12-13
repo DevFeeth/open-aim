@@ -156,6 +156,13 @@
     ] },
   ];
 
+  // collection-rarity-v1: rarity + collection from valorant-api.com (tools/import-skin-info.cjs); no file, no badges
+  let info = null;
+  fetch("/aim-ui/collection/info.json").then(r => r.ok ? r.json() : null).then(j => { info = j; render(); }).catch(() => {});
+  const tierOf = (w, id) => {
+    const s = info?.skins?.[w.id + "/" + id], t = s?.tier && info.tiers[s.tier];
+    return t ? { ...t, collection: s.collection } : null;
+  };
   const equipped = (w) => {
     let v = null;
     try { v = localStorage.getItem(w.key); } catch {}
@@ -312,6 +319,7 @@
       <div class="es-col-stage"><img class="es-col-hero" alt="" src="${IMG(w.id, cur.id)}" decoding="async"></div>
       <div class="es-col-info">
         <b>${cur.name}</b>
+        ${(t => t ? `<span class="es-col-meta" style="--es-tier:${t.color}"><img alt="" src="${t.icon}">${t.name}${t.collection ? ` · ${t.collection} collection` : ""}</span>` : "")(tierOf(w, cur.id))}
         ${levelVariants.length ? `<div class="es-col-swatches" role="radiogroup" aria-label="Level">${levelVariants.map(s => `<button type="button" role="radio" aria-checked="${s.id === cur.id}" class="es-col-variant-text${s.id === cur.id ? ' is-on' : ''}" data-skin="${s.id}">Level ${s.level}</button>`).join('')}</div>` : ''}
         ${fam.length ? `<small>Variant · ${cur.variant}</small><div class="es-col-swatches" role="radiogroup" aria-label="Variant">${swatches.map((s) => `<button type="button" role="radio" aria-label="${s.variant}" aria-checked="${s.id === cur.id}" class="${s.id === cur.id ? "is-on " : ""}${s.swatch ? "" : "es-col-variant-text"}" data-skin="${s.id}" title="${s.variant}"${s.swatch ? ` style="--sw:${s.swatch}"` : ""}>${s.swatchImage ? `<img alt="" src="/aim-ui/collection/${s.swatchImage}" width="14" height="14"> ` : ""}${s.swatch ? "" : s.variant}</button>`).join("")}</div>` : `<small>${isOn ? "Equipped" : "Not equipped"}</small>`}
         <button type="button" class="es-col-equip${isOn ? " is-equipped" : ""}" ${isOn ? "disabled" : ""}>${isOn ? "Equipped" : "Equip"}</button>
@@ -323,7 +331,8 @@
           const sel = group.some((s) => s.id === cur.id), eq = group.some((s) => s.id === on);
           const label = group[0].family ? group[0].name : show.name;
           const variants = show.level ? group.filter(s => s.level === show.level).length : group.length;
-          return `<button type="button" class="es-col-tile${sel ? " is-on" : ""}${eq ? " is-eq" : ""}" data-skin="${show.id}"><img alt="" draggable="false" loading="lazy" decoding="async" src="${IMG(w.id, show.id)}"><span>${label}</span>${variants > 1 ? `<i>${variants} variants</i>` : ""}</button>`;
+          const tier = tierOf(w, show.id);
+          return `<button type="button" class="es-col-tile${sel ? " is-on" : ""}${eq ? " is-eq" : ""}${tier ? " has-tier" : ""}" data-skin="${show.id}"${tier ? ` style="--es-tier:${tier.color}" title="${tier.name}"` : ""}><img alt="" draggable="false" loading="lazy" decoding="async" src="${IMG(w.id, show.id)}"><span>${label}</span>${tier ? `<img class="es-col-tier" alt="${tier.name}" draggable="false" src="${tier.icon}">` : ""}${variants > 1 ? `<i>${variants} variants</i>` : ""}</button>`;
         }).join("")}</div>
       </div>`;
     const row = page.querySelector(".es-col-row");
