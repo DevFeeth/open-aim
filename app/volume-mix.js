@@ -19,17 +19,44 @@
     try { if (Object.keys(mix).length) localStorage.setItem(KEY, JSON.stringify(mix)); else localStorage.removeItem(KEY); } catch {}
     return n;
   }
+  // volume-mix-play-v1: a Play button per row, at Master volume x that row's level (the game's audio isn't running in
+  // Settings). Game plays a Vandal shot; Kills plays the default kill sounds 1 to 5 in turn (5 = ace).
+  const SAMPLES = { game: ["/aim-audio/default-weapons/vandal.ogg"], kills: [1, 2, 3, 4, 5].map((n) => `/media/default-kills/kill${n}.mp3`) };
+  let ctx = null, next = { game: 0, kills: 0 };
+  const buffers = new Map();
+  function master() {
+    try { const a = JSON.parse(localStorage.getItem("al-audio-settings-v1") || "{}"); return a.enabled === false ? 0 : typeof a.volume === "number" ? a.volume : 0.7; } catch { return 0.7; }
+  }
+  async function play(k) {
+    ctx ||= new AudioContext();
+    if (ctx.state === "suspended") ctx.resume();
+    const url = SAMPLES[k][next[k]++ % SAMPLES[k].length];
+    try {
+      if (!buffers.has(url)) buffers.set(url, fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.arrayBuffer(); }).then((b) => ctx.decodeAudioData(b)));
+      const source = ctx.createBufferSource(), gain = ctx.createGain();
+      source.buffer = await buffers.get(url);
+      gain.gain.value = master() * pct(k) / 100;
+      source.connect(gain).connect(ctx.destination);
+      source.start();
+    } catch (error) { buffers.delete(url); console.warn("Volume mix sample:", error); }
+  }
+  const css = document.createElement("style");
+  css.textContent = ".aim-vm-play{margin-left:10px;padding:5px 10px;font:700 11px var(--es-head,'Bahnschrift',sans-serif);letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--es-line-2,#343b4a);background:var(--es-raised-2,#1e232d);color:var(--es-soft,#d6d9df);cursor:pointer;white-space:nowrap}.aim-vm-play:hover{color:#fff;border-color:var(--es-muted,#9aa1ae)}";
+  document.head.append(css);
   // Same markup as the game's Master volume row, so the game's own styles apply.
   function row([k, name, hint]) {
     const box = document.createElement("div");
     box.className = "al-number-field aim-vm";
     box.dataset.mix = k;
-    box.innerHTML = `<label><span>${name}</span><b></b></label><small class="al-number-hint">${hint}</small><div><input type="range" min="0" max="100" step="5"><input type="number" min="0" max="100" step="5"><small class="al-number-unit">%</small></div>`;
+    box.innerHTML = `<label><span>${name}</span><b></b></label><small class="al-number-hint">${hint}</small><div><input type="range" min="0" max="100" step="5"><input type="number" min="0" max="100" step="5"><small class="al-number-unit">%</small><button type="button" class="aim-vm-play">▶ Play</button></div>`;
     const [range, number] = box.querySelectorAll("input"), label = box.querySelector("b");
     const show = (n) => { range.value = number.value = n; range.style.setProperty("--fill", `${n}%`); label.textContent = `${n} %`; };
     range.setAttribute("aria-label", name); number.setAttribute("aria-label", name);
     range.addEventListener("input", () => show(set(k, range.value)));
     number.addEventListener("change", () => show(set(k, number.value)));
+    const btn = box.querySelector(".aim-vm-play");
+    btn.setAttribute("aria-label", `Play a sample at ${name}`);
+    btn.addEventListener("click", (e) => { e.stopPropagation(); play(k); });
     show(pct(k));
     return box;
   }
