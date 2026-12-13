@@ -78,6 +78,7 @@ Les données d'armes, le mouvement et les comportements des bots sont dans `BiMs
 | Visée → direction | `CnrSARj_.js` : `CC(A)` (yaw+recoilYaw, pitch+recoilPitch) |
 | Dégâts | `BiMsX6Xn.js` : `gf = {vandal:[{startMeters,endMeters,head,body,legs}], …}`, `D5(arme, zone, distance)` (importé comme `_g`) |
 | Hitboxes | `BiMsX6Xn.js` : `wA = [{zone:"legs"|"body"|"head", bone, kind:capsule|sphere|box, radius, length}]` ; `app/site/local/native-hitbox-attachments.mjs` ; `presented-hitboxes.mjs` (tir résolu sur la frame AFFICHÉE, ≤250 ms) ; aperçu : `app/studio/hitbox-preview.*` |
+| Armure des bots | `rules.botArmor` (`light`/`heavy`) : patch `bot-armor-v1` (`tools/patch-bot-armor.cjs`), les 3 chemins de dégâts des bots dans `CnrSARj_.js` passent par la fonction d'armure du joueur (`M5`, importée comme `n8`). Choix « Bot armor » du lobby : `app/drill-tweaks.js` (100 PV + armure, `sceneHash` suffixé `-a<armure>`) |
 | Tête / headshot-only | `CnrSARj_.js` : `V.part==="head"`, patch `headshot-only-v1` (`A.rules.headshotOnly`) |
 | Mouvement joueur | `BiMsX6Xn.js` : `nn = {base:{accel, friction, frictionMin, braking, maxSpeed}, state:[7 multiplicateurs], jump, tag}` (= `gameplay/movement.json`), vitesse `ga()`, `qa()`. **`ac` est l'ancien modèle** : seuls `ac.capsule` (et `ac.eye`) servent encore, ne pas modifier `ac.base`/`states`/`jump` pour changer le mouvement |
 | Contre-strafe | joueur : émerge de `ac` (friction/braking) + `oM` (erreur en fonction de la vitesse) ; bots : `counterStrafe` dans `RN` (strafe) / `wN()` |
@@ -99,8 +100,8 @@ qui contient aussi du code, l'outil ne réécrit que le champ `baseRunSpeedMeter
 ## Fidélité déjà vérifiée (wiki VALORANT Fandom, décembre 2026)
 
 - **Dégâts** (`gf`) : les 19 armes correspondent (le wiki arrondit les décimales). Couteau 50/75 de face, 100/150 de dos. Bucky en tir
-  secondaire avant 7,5 m : 40/20/15. Armure du joueur légère/régénérante/lourde conforme. Bots : 150 PV fixes, ce qui revient à
-  100 PV + armure lourde. Le Warden n'existe pas dans VALORANT.
+  secondaire avant 7,5 m : 40/20/15. Armure du joueur légère/régénérante/lourde conforme. Bots : 150 PV fixes par défaut, ce qui revient à
+  100 PV + armure lourde ; le choix « Bot armor » du lobby donne 100 PV + vraie armure (sans/légère/lourde). Le Warden n'existe pas dans VALORANT.
 - **Cadence** (`hN.rate`, `adsRate`, `dN`) : 19/19 conformes.
 - **Dispersion et pénalités en mouvement** : conformes pour Vandal, Phantom, Sheriff, Guardian (valeurs d'après le patch 9.10).
   Écarts minimes : dispersion max du Guardian 1,6 contre 1,58, Operator sans lunette 5,25 contre 5 (non corrigés, faute de seconde source).
