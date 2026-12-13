@@ -1,0 +1,592 @@
+{
+ "ghost/default": {
+  "src": "/aim-ui/collection/framed/ghost--default.webp",
+  "width": 1203,
+  "height": 450
+ },
+ "ghost/smite-ghost": {
+  "src": "/aim-ui/collection/framed/ghost--smite-ghost.webp",
+  "width": 1203,
+  "height": 450
+ },
+ "ghost/phaseguard-ghost": {
+  "src": "/aim-ui/collection/framed/ghost--phaseguard-ghost.webp",
+  "width": 545,
+  "height": 211
+ },
+ "sheriff/default": {
+  "src": "/aim-ui/collection/framed/sheriff--default.webp",
+  "width": 1133,
+  "height": 568
+ },
+ "sheriff/singularity-sheriff": {
+  "src": "/aim-ui/collection/framed/sheriff--singularity-sheriff.webp",
+  "width": 1182,
+  "height": 571
+ },
+ "sheriff/arcane-sheriff": {
+  "src": "/aim-ui/collection/framed/sheriff--arcane-sheriff.webp",
+  "width": 1005,
+  "height": 556
+ },
+ "sheriff/kuronami-sheriff-white": {
+  "src": "/aim-ui/collection/framed/sheriff--kuronami-sheriff-white.webp",
+  "width": 518,
+  "height": 283
+ },
+ "sheriff/kuronami-sheriff-black-red": {
+  "src": "/aim-ui/collection/framed/sheriff--kuronami-sheriff-black-red.webp",
+  "width": 518,
+  "height": 283
+ },
+ "vandal/default-vandal": {
+  "src": "/aim-ui/collection/framed/vandal--default-vandal.webp",
+  "width": 842,
+  "height": 296
+ },
+ "vandal/black-market-vandal": {
+  "src": "/aim-ui/collection/framed/vandal--black-market-vandal.webp",
+  "width": 533,
+  "height": 189
+ },
+ "vandal/holo-meridian": {
+  "src": "/aim-ui/collection/framed/vandal--holo-meridian.webp",
+  "width": 525,
+  "height": 192
+ },
+ "vandal/holo-meridian-level-2": {
+  "src": "/aim-ui/collection/framed/vandal--holo-meridian-level-2.webp",
+  "width": 525,
+  "height": 192
+ },
+ "vandal/holo-meridian-v1": {
+  "src": "/aim-ui/collection/framed/vandal--holo-meridian-v1.webp",
+  "width": 525,
+  "height": 192
+ },
+ "vandal/holo-meridian-level-2-v1": {
+  "src": "/aim-ui/collection/framed/vandal--holo-meridian-level-2-v1.webp",
+  "width": 525,
+  "height": 192
+ },
+ "vandal/holo-meridian-v2": {
+  "src": "/aim-ui/collection/framed/vandal--holo-meridian-v2.webp",
+  "width": 525,
+  "height": 192
+ },
+ "vandal/holo-meridian-level-2-v2": {
+  "src": "/aim-ui/collection/framed/vandal--holo-meridian-level-2-v2.webp",
+  "width": 525,
+  "height": 192
+ },
+ "vandal/holo-meridian-v3": {
+  "src": "/aim-ui/collection/framed/vandal--holo-meridian-v3.webp",
+  "width": 525,
+  "height": 192
+ },
+ "vandal/holo-meridian-level-2-v3": {
+  "src": "/aim-ui/collection/framed/vandal--holo-meridian-level-2-v3.webp",
+  "width": 525,
+  "height": 192
+ },
+ "vandal/champions-vandal": {
+  "src": "/aim-ui/collection/framed/vandal--champions-vandal.webp",
+  "width": 1203,
+  "height": 432
+ },
+ "vandal/champions-vandal-mvp": {
+  "src": "/aim-ui/collection/framed/vandal--champions-vandal-mvp.webp",
+  "width": 1208,
+  "height": 435
+ },
+ "vandal/vct-2025-vandal": {
+  "src": "/aim-ui/collection/framed/vandal--vct-2025-vandal.webp",
+  "width": 1205,
+  "height": 440
+ },
+ "vandal/rgx-vandal-yellow": {
+  "src": "/aim-ui/collection/framed/vandal--rgx-vandal-yellow.webp",
+  "width": 1204,
+  "height": 428
+ },
+ "vandal/rgx-vandal-blue": {
+  "src": "/aim-ui/collection/framed/vandal--rgx-vandal-blue.webp",
+  "width": 1204,
+  "height": 428
+ },
+ "vandal/gaia-vandal-orange": {
+  "src": "/aim-ui/collection/framed/vandal--gaia-vandal-orange.webp",
+  "width": 1200,
+  "height": 402
+ },
+ "vandal/gaia-vandal-white": {
+  "src": "/aim-ui/collection/framed/vandal--gaia-vandal-white.webp",
+  "width": 1200,
+  "height": 402
+ },
+ "vandal/gaia-vandal-blue": {
+  "src": "/aim-ui/collection/framed/vandal--gaia-vandal-blue.webp",
+  "width": 1200,
+  "height": 402
+ },
+ "vandal/primordium-vandal": {
+  "src": "/aim-ui/collection/framed/vandal--primordium-vandal.webp",
+  "width": 1200,
+  "height": 398
+ },
+ "vandal/primordium-vandal-cobalt": {
+  "src": "/aim-ui/collection/framed/vandal--primordium-vandal-cobalt.webp",
+  "width": 1200,
+  "height": 398
+ },
+ "vandal/kuronami-vandal-standard": {
+  "src": "/aim-ui/collection/framed/vandal--kuronami-vandal-standard.webp",
+  "width": 941,
+  "height": 306
+ },
+ "vandal/kuronami-vandal-black-red": {
+  "src": "/aim-ui/collection/framed/vandal--kuronami-vandal-black-red.webp",
+  "width": 941,
+  "height": 306
+ },
+ "vandal/prime-vandal": {
+  "src": "/aim-ui/collection/framed/vandal--prime-vandal.webp",
+  "width": 1203,
+  "height": 423
+ },
+ "vandal/prime-vandal-orange": {
+  "src": "/aim-ui/collection/framed/vandal--prime-vandal-orange.webp",
+  "width": 1203,
+  "height": 423
+ },
+ "vandal/prime-vandal-blue": {
+  "src": "/aim-ui/collection/framed/vandal--prime-vandal-blue.webp",
+  "width": 1203,
+  "height": 423
+ },
+ "vandal/prime-vandal-yellow": {
+  "src": "/aim-ui/collection/framed/vandal--prime-vandal-yellow.webp",
+  "width": 1203,
+  "height": 423
+ },
+ "vandal/singularity-vandal": {
+  "src": "/aim-ui/collection/framed/vandal--singularity-vandal.webp",
+  "width": 1204,
+  "height": 416
+ },
+ "vandal/rogue-vandal-white": {
+  "src": "/aim-ui/collection/framed/vandal--rogue-vandal-white.webp",
+  "width": 1203,
+  "height": 458
+ },
+ "vandal/rogue-vandal": {
+  "src": "/aim-ui/collection/framed/vandal--rogue-vandal.webp",
+  "width": 1204,
+  "height": 450
+ },
+ "vandal/evori-vandal-pink": {
+  "src": "/aim-ui/collection/framed/vandal--evori-vandal-pink.webp",
+  "width": 1207,
+  "height": 427
+ },
+ "vandal/solarstride-vandal-blue": {
+  "src": "/aim-ui/collection/framed/vandal--solarstride-vandal-blue.webp",
+  "width": 1204,
+  "height": 401
+ },
+ "vandal/solarstride-vandal-purple": {
+  "src": "/aim-ui/collection/framed/vandal--solarstride-vandal-purple.webp",
+  "width": 1204,
+  "height": 401
+ },
+ "vandal/legion-vandal": {
+  "src": "/aim-ui/collection/framed/vandal--legion-vandal.webp",
+  "width": 811,
+  "height": 254
+ },
+ "vandal/legion-vandal-v1": {
+  "src": "/aim-ui/collection/framed/vandal--legion-vandal-v1.webp",
+  "width": 811,
+  "height": 254
+ },
+ "vandal/legion-vandal-v2": {
+  "src": "/aim-ui/collection/framed/vandal--legion-vandal-v2.webp",
+  "width": 811,
+  "height": 254
+ },
+ "vandal/legion-vandal-v3": {
+  "src": "/aim-ui/collection/framed/vandal--legion-vandal-v3.webp",
+  "width": 811,
+  "height": 254
+ },
+ "vandal/prelude-vandal": {
+  "src": "/aim-ui/collection/framed/vandal--prelude-vandal.webp",
+  "width": 1205,
+  "height": 405
+ },
+ "phantom/default": {
+  "src": "/aim-ui/collection/framed/phantom--default.webp",
+  "width": 1203,
+  "height": 356
+ },
+ "phantom/blastx-phantom": {
+  "src": "/aim-ui/collection/framed/phantom--blastx-phantom.webp",
+  "width": 1205,
+  "height": 364
+ },
+ "phantom/oni-phantom": {
+  "src": "/aim-ui/collection/framed/phantom--oni-phantom.webp",
+  "width": 1206,
+  "height": 351
+ },
+ "phantom/mystbloom-phantom": {
+  "src": "/aim-ui/collection/framed/phantom--mystbloom-phantom.webp",
+  "width": 1198,
+  "height": 362
+ },
+ "phantom/mystbloom-phantom-blue": {
+  "src": "/aim-ui/collection/framed/phantom--mystbloom-phantom-blue.webp",
+  "width": 1198,
+  "height": 362
+ },
+ "phantom/mystbloom-phantom-orange": {
+  "src": "/aim-ui/collection/framed/phantom--mystbloom-phantom-orange.webp",
+  "width": 1198,
+  "height": 362
+ },
+ "phantom/mystbloom-phantom-purple": {
+  "src": "/aim-ui/collection/framed/phantom--mystbloom-phantom-purple.webp",
+  "width": 1198,
+  "height": 362
+ },
+ "phantom/ayakashi-phantom": {
+  "src": "/aim-ui/collection/framed/phantom--ayakashi-phantom.webp",
+  "width": 1198,
+  "height": 368
+ },
+ "phantom/ayakashi-phantom-red": {
+  "src": "/aim-ui/collection/framed/phantom--ayakashi-phantom-red.webp",
+  "width": 1198,
+  "height": 368
+ },
+ "phantom/ayakashi-phantom-pink": {
+  "src": "/aim-ui/collection/framed/phantom--ayakashi-phantom-pink.webp",
+  "width": 1198,
+  "height": 368
+ },
+ "phantom/ayakashi-phantom-blue": {
+  "src": "/aim-ui/collection/framed/phantom--ayakashi-phantom-blue.webp",
+  "width": 1198,
+  "height": 368
+ },
+ "phantom/recon-phantom": {
+  "src": "/aim-ui/collection/framed/phantom--recon-phantom.webp",
+  "width": 1204,
+  "height": 368
+ },
+ "phantom/recon-phantom-red": {
+  "src": "/aim-ui/collection/framed/phantom--recon-phantom-red.webp",
+  "width": 1204,
+  "height": 368
+ },
+ "phantom/helix-phantom-purple": {
+  "src": "/aim-ui/collection/framed/phantom--helix-phantom-purple.webp",
+  "width": 1204,
+  "height": 354
+ },
+ "guardian/default": {
+  "src": "/aim-ui/collection/framed/guardian--default.webp",
+  "width": 1205,
+  "height": 316
+ },
+ "guardian/prime-guardian": {
+  "src": "/aim-ui/collection/framed/guardian--prime-guardian.webp",
+  "width": 1204,
+  "height": 316
+ },
+ "operator/default": {
+  "src": "/aim-ui/collection/framed/operator--default.webp",
+  "width": 1204,
+  "height": 308
+ },
+ "operator/rogue-operator": {
+  "src": "/aim-ui/collection/framed/operator--rogue-operator.webp",
+  "width": 1204,
+  "height": 307
+ },
+ "melee/default": {
+  "src": "/aim-ui/collection/framed/melee--default.webp",
+  "width": 1200,
+  "height": 288
+ },
+ "melee/blackmarket-butterfly": {
+  "src": "/aim-ui/collection/framed/melee--blackmarket-butterfly.webp",
+  "width": 1205,
+  "height": 268
+ },
+ "melee/prime-axe": {
+  "src": "/aim-ui/collection/framed/melee--prime-axe.webp",
+  "width": 917,
+  "height": 550
+ },
+ "melee/soulstrife": {
+  "src": "/aim-ui/collection/framed/melee--soulstrife.webp",
+  "width": 829,
+  "height": 544
+ },
+ "melee/kuronami": {
+  "src": "/aim-ui/collection/framed/melee--kuronami.webp",
+  "width": 890,
+  "height": 396
+ },
+ "melee/xenohunter-knife": {
+  "src": "/aim-ui/collection/framed/melee--xenohunter-knife.webp",
+  "width": 1199,
+  "height": 306
+ },
+ "melee/holoflare": {
+  "src": "/aim-ui/collection/framed/melee--holoflare.webp",
+  "width": 543,
+  "height": 257
+ },
+ "melee/champions-2024-blade": {
+  "src": "/aim-ui/collection/framed/melee--champions-2024-blade.webp",
+  "width": 1200,
+  "height": 232
+ },
+ "melee/vct-2026-sigil-standard": {
+  "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-standard.webp",
+  "width": 921,
+  "height": 251
+ },
+ "melee/vct-2026-sigil-standard-mvp": {
+  "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-standard-mvp.webp",
+  "width": 927,
+  "height": 269
+ },
+ "melee/vct-2026-sigil-purple-red": {
+  "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-purple-red.webp",
+  "width": 921,
+  "height": 251
+ },
+ "melee/vct-2026-sigil-purple-red-mvp": {
+  "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-purple-red-mvp.webp",
+  "width": 927,
+  "height": 269
+ },
+ "melee/vct-2026-sigil-pacific": {
+  "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-pacific.webp",
+  "width": 921,
+  "height": 251
+ },
+ "melee/vct-2026-sigil-pacific-mvp": {
+  "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-pacific-mvp.webp",
+  "width": 927,
+  "height": 269
+ },
+ "melee/vct-2026-sigil-americas": {
+  "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-americas.webp",
+  "width": 921,
+  "height": 251
+ },
+ "melee/vct-2026-sigil-americas-mvp": {
+  "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-americas-mvp.webp",
+  "width": 927,
+  "height": 269
+ },
+ "melee/vct-2026-sigil-green": {
+  "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-green.webp",
+  "width": 921,
+  "height": 251
+ },
+ "melee/vct-2026-sigil-green-mvp": {
+  "src": "/aim-ui/collection/framed/melee--vct-2026-sigil-green-mvp.webp",
+  "width": 927,
+  "height": 269
+ },
+ "melee/vct-2025-karambit-standard": {
+  "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-standard.webp",
+  "width": 617,
+  "height": 391
+ },
+ "melee/vct-2025-karambit-standard-mvp": {
+  "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-standard-mvp.webp",
+  "width": 640,
+  "height": 418
+ },
+ "melee/vct-2025-karambit-cn": {
+  "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-cn.webp",
+  "width": 617,
+  "height": 391
+ },
+ "melee/vct-2025-karambit-cn-mvp": {
+  "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-cn-mvp.webp",
+  "width": 640,
+  "height": 418
+ },
+ "melee/vct-2025-karambit-pacific": {
+  "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-pacific.webp",
+  "width": 617,
+  "height": 391
+ },
+ "melee/vct-2025-karambit-pacific-mvp": {
+  "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-pacific-mvp.webp",
+  "width": 640,
+  "height": 418
+ },
+ "melee/vct-2025-karambit-americas": {
+  "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-americas.webp",
+  "width": 617,
+  "height": 391
+ },
+ "melee/vct-2025-karambit-americas-mvp": {
+  "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-americas-mvp.webp",
+  "width": 640,
+  "height": 418
+ },
+ "melee/vct-2025-karambit-emea": {
+  "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-emea.webp",
+  "width": 617,
+  "height": 391
+ },
+ "melee/vct-2025-karambit-emea-mvp": {
+  "src": "/aim-ui/collection/framed/melee--vct-2025-karambit-emea-mvp.webp",
+  "width": 640,
+  "height": 418
+ },
+ "melee/naru-kami": {
+  "src": "/aim-ui/collection/framed/melee--naru-kami.webp",
+  "width": 839,
+  "height": 240
+ },
+ "melee/naru-kami-purple": {
+  "src": "/aim-ui/collection/framed/melee--naru-kami-purple.webp",
+  "width": 839,
+  "height": 240
+ },
+ "melee/naru-kami-white": {
+  "src": "/aim-ui/collection/framed/melee--naru-kami-white.webp",
+  "width": 839,
+  "height": 240
+ },
+ "melee/naru-kami-black": {
+  "src": "/aim-ui/collection/framed/melee--naru-kami-black.webp",
+  "width": 839,
+  "height": 240
+ },
+ "melee/prime-kunai": {
+  "src": "/aim-ui/collection/framed/melee--prime-kunai.webp",
+  "width": 668,
+  "height": 194
+ },
+ "melee/prime-kunai-orange": {
+  "src": "/aim-ui/collection/framed/melee--prime-kunai-orange.webp",
+  "width": 668,
+  "height": 194
+ },
+ "melee/prime-kunai-cyan": {
+  "src": "/aim-ui/collection/framed/melee--prime-kunai-cyan.webp",
+  "width": 668,
+  "height": 194
+ },
+ "melee/prime-kunai-yellow": {
+  "src": "/aim-ui/collection/framed/melee--prime-kunai-yellow.webp",
+  "width": 668,
+  "height": 194
+ },
+ "melee/phaseguard-splitter": {
+  "src": "/aim-ui/collection/framed/melee--phaseguard-splitter.webp",
+  "width": 702,
+  "height": 226
+ },
+ "melee/phaseguard-splitter-blue": {
+  "src": "/aim-ui/collection/framed/melee--phaseguard-splitter-blue.webp",
+  "width": 702,
+  "height": 226
+ },
+ "melee/phaseguard-splitter-black": {
+  "src": "/aim-ui/collection/framed/melee--phaseguard-splitter-black.webp",
+  "width": 702,
+  "height": 226
+ },
+ "melee/phaseguard-splitter-gold": {
+  "src": "/aim-ui/collection/framed/melee--phaseguard-splitter-gold.webp",
+  "width": 702,
+  "height": 226
+ },
+ "melee/reaver-karambit": {
+  "src": "/aim-ui/collection/framed/melee--reaver-karambit.webp",
+  "width": 543,
+  "height": 583
+ },
+ "melee/reaver-karambit-red": {
+  "src": "/aim-ui/collection/framed/melee--reaver-karambit-red.webp",
+  "width": 537,
+  "height": 464
+ },
+ "melee/reaver-karambit-black": {
+  "src": "/aim-ui/collection/framed/melee--reaver-karambit-black.webp",
+  "width": 537,
+  "height": 466
+ },
+ "melee/reaver-karambit-white": {
+  "src": "/aim-ui/collection/framed/melee--reaver-karambit-white.webp",
+  "width": 536,
+  "height": 464
+ },
+ "melee/reaver-karambit-lv1": {
+  "src": "/aim-ui/collection/framed/melee--reaver-karambit-lv1.webp",
+  "width": 543,
+  "height": 583
+ },
+ "melee/prime-karambit": {
+  "src": "/aim-ui/collection/framed/melee--prime-karambit.webp",
+  "width": 627,
+  "height": 382
+ },
+ "melee/prime-karambit-lv1": {
+  "src": "/aim-ui/collection/framed/melee--prime-karambit-lv1.webp",
+  "width": 627,
+  "height": 382
+ },
+ "melee/kogitsune": {
+  "src": "/aim-ui/collection/framed/melee--kogitsune.webp",
+  "width": 626,
+  "height": 168
+ },
+ "melee/kogitsune-red": {
+  "src": "/aim-ui/collection/framed/melee--kogitsune-red.webp",
+  "width": 626,
+  "height": 168
+ },
+ "melee/kogitsune-pink": {
+  "src": "/aim-ui/collection/framed/melee--kogitsune-pink.webp",
+  "width": 626,
+  "height": 168
+ },
+ "melee/kogitsune-blue": {
+  "src": "/aim-ui/collection/framed/melee--kogitsune-blue.webp",
+  "width": 626,
+  "height": 168
+ },
+ "melee/kogitsune-red-lv1": {
+  "src": "/aim-ui/collection/framed/melee--kogitsune-red-lv1.webp",
+  "width": 626,
+  "height": 168
+ },
+ "melee/half-life-crowbar": {
+  "src": "/aim-ui/collection/framed/melee--half-life-crowbar.webp",
+  "width": 1204,
+  "height": 262
+ },
+ "melee/damascus-karambit": {
+  "src": "/aim-ui/collection/framed/melee--damascus-karambit.webp",
+  "width": 1069,
+  "height": 562
+ },
+ "melee/champions-2021-karambit-mvp": {
+  "src": "/aim-ui/collection/framed/melee--champions-2021-karambit-mvp.webp",
+  "width": 1114,
+  "height": 591
+ }
+}

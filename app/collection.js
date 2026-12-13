@@ -163,8 +163,13 @@
     const s = info?.skins?.[w.id + "/" + id], t = s?.tier && info.tiers[s.tier];
     return t ? { ...t, key: s.tier, collection: s.collection } : null;
   };
-  // collection-official-pictures-v1: the official picture (same framing for every skin), else our render
-  const pic = (w, id) => info?.skins?.[w.id + "/" + id]?.image || IMG(w.id, id);
+  // collection-framed-pictures-v1: the sharpest picture of each skin, all cropped the same way
+  // (tools/build-collection-pictures.cjs); else the official one, else our render
+  let framed = null;
+  fetch("/aim-ui/collection/framed.json").then(r => r.ok ? r.json() : null).then(j => { framed = j; render(); }).catch(() => {});
+  const pic = (w, id) => framed?.[w.id + "/" + id]?.src || info?.skins?.[w.id + "/" + id]?.image || IMG(w.id, id);
+  // the big picture is never shown wider than it is (no blur)
+  const heroWidth = (w, id) => framed?.[w.id + "/" + id]?.width;
   const equipped = (w) => {
     let v = null;
     try { v = localStorage.getItem(w.key); } catch {}
@@ -332,7 +337,7 @@
     page.innerHTML = `
       ${pauseDialog ? '<button type="button" class="es-round-back">Back to pause <kbd>Esc</kbd></button>' : ""}<div class="es-col-head"><span class="es-col-kicker">Collection</span><h1>${w.label}</h1>
         <p>${w.skins.length} skin${w.skins.length === 1 ? "" : "s"} · ${pauseDialog ? "Equip now without restarting your round" : "applied the next time you start a round"}</p></div>
-      <div class="es-col-stage"><img class="es-col-hero" alt="" src="${pic(w, cur.id)}" decoding="async"></div>
+      <div class="es-col-stage"><img class="es-col-hero" alt="" src="${pic(w, cur.id)}"${heroWidth(w, cur.id) ? ` style="max-width:min(780px,${heroWidth(w, cur.id)}px)"` : ""} decoding="async"></div>
       <div class="es-col-info">
         <b>${cur.name}</b>
         ${(t => t ? `<span class="es-col-meta" style="--es-tier:${t.color}"><img alt="" src="${t.icon}">${t.name}${t.collection ? ` · ${t.collection} collection` : ""}</span>` : "")(tierOf(w, cur.id))}

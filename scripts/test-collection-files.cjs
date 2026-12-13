@@ -28,6 +28,18 @@ test('every official picture named in info.json is there (tools/import-skin-info
   assert.deepEqual(missing, []);
 });
 
+test('every Collection skin has its framed picture (cd app && npx electron ../tools/build-collection-pictures.cjs)', () => {
+  const src = fs.readFileSync(path.join(APP, 'collection.js'), 'utf8');
+  const WEAPONS = new Function(src.slice(src.indexOf('const IMG ='), src.indexOf('const equipped =')) + ';return WEAPONS')();
+  const framed = JSON.parse(fs.readFileSync(path.join(APP, 'site/aim-ui/collection/framed.json'), 'utf8'));
+  const missing = [];
+  for (const w of WEAPONS) for (const s of w.skins) {
+    const f = framed[`${w.id}/${s.id}`];
+    if (!f || !find(f.src) || !(f.width > 0)) missing.push(`${w.id}/${s.id}`);
+  }
+  assert.deepEqual(missing, []);
+});
+
 test('every skin sound the UI scripts fetch is there', () => {
   const files = fs.readdirSync(APP).filter(f => f.endsWith('.js')).map(f => path.join(APP, f));
   const refs = new Set();
