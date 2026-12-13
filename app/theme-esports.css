@@ -3408,6 +3408,22 @@ html.es-ml-on .es-col { bottom: 0; }
 .es-col-equip.is-equipped { background: var(--es-raised-2, #1e232d); color: #4ade80; cursor: default; box-shadow: inset 0 0 0 1px rgba(74,222,128,.35); }
 .es-col-strip { grid-column: 1 / 3; grid-row: 3; padding: 14px 36px 18px; background: rgba(9,11,15,.88); border-top: 1px solid var(--es-line, #272d39); }
 .es-col-tabs { display: flex; gap: 4px; margin-bottom: 14px; }
+/* collection-search-v1: gun tabs left; search, rarity and Equipped filters right */
+.es-col-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.es-col-filters { display: flex; align-items: center; gap: 4px; margin-bottom: 14px; }
+.es-col-search { width: 190px; height: 30px; padding: 0 10px; border: none; outline: none; background: var(--es-raised, #171b23); box-shadow: inset 0 0 0 1px var(--es-line, #272d39); color: var(--es-text, #f4f5f7); font: 600 12.5px/1 var(--es-body, inherit); }
+.es-col-search:focus { box-shadow: inset 0 0 0 1px var(--es-red, #ff4655); }
+.es-col-search::placeholder { color: var(--es-dim, #6b7280); }
+.es-col-chip { height: 30px; min-width: 30px; padding: 0 8px; border: none; cursor: pointer; background: var(--es-raised, #171b23); color: var(--es-muted, #9aa1ae); font: 700 11.5px/1 var(--es-head); letter-spacing: .05em; text-transform: uppercase; }
+.es-col-chip:first-of-type { margin-left: 6px; }
+.es-col-chip img { display: block; width: 16px; height: 16px; opacity: .55; }
+.es-col-chip:hover img, .es-col-chip.is-on img { opacity: 1; }
+.es-col-chip:hover { color: var(--es-text, #f4f5f7); }
+.es-col-chip.is-on { background: color-mix(in srgb, var(--es-tier, var(--es-red, #ff4655)) 28%, transparent); box-shadow: inset 0 -2px 0 var(--es-tier, var(--es-red, #ff4655)); color: #fff; }
+.es-col-chip-eq { margin-left: 6px; }
+.es-col-count { margin-left: 10px; font-size: 12px; color: var(--es-muted, #9aa1ae); white-space: nowrap; }
+.es-col-empty { margin: 0; height: 124px; display: flex; align-items: center; gap: 10px; color: var(--es-muted, #9aa1ae); font-size: 13px; }
+.es-col-empty button { border: none; cursor: pointer; padding: 6px 12px; background: var(--es-raised-2, #1e232d); color: var(--es-text, #f4f5f7); font: 700 11.5px/1 var(--es-head); text-transform: uppercase; letter-spacing: .05em; }
 .es-col-tabs button { padding: 8px 16px; border: none; cursor: pointer; background: var(--es-raised, #171b23); color: var(--es-muted, #9aa1ae); font: 700 12.5px/1 var(--es-head); letter-spacing: .05em; text-transform: uppercase; }
 .es-col-tabs button:hover { color: var(--es-text, #f4f5f7); }
 .es-col-tabs button.is-on { background: var(--es-red, #ff4655); color: #fff; }
