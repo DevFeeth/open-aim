@@ -1,0 +1,623 @@
+{
+ "source": "https://valorant-api.com",
+ "fetched": "2026-12-13",
+ "tiers": {
+  "select": {
+   "name": "Select",
+   "rank": 0,
+   "color": "#5a9fe2",
+   "icon": "/aim-ui/collection/tiers/select.png"
+  },
+  "deluxe": {
+   "name": "Deluxe",
+   "rank": 1,
+   "color": "#009587",
+   "icon": "/aim-ui/collection/tiers/deluxe.png"
+  },
+  "premium": {
+   "name": "Premium",
+   "rank": 2,
+   "color": "#d1548d",
+   "icon": "/aim-ui/collection/tiers/premium.png"
+  },
+  "exclusive": {
+   "name": "Exclusive",
+   "rank": 3,
+   "color": "#f5955b",
+   "icon": "/aim-ui/collection/tiers/exclusive.png"
+  },
+  "ultra": {
+   "name": "Ultra",
+   "rank": 4,
+   "color": "#fad663",
+   "icon": "/aim-ui/collection/tiers/ultra.png"
+  }
+ },
+ "skins": {
+  "ghost/default": {
+   "name": "Standard Ghost",
+   "tier": null,
+   "collection": "Standard"
+  },
+  "ghost/smite-ghost": {
+   "name": "Smite Ghost",
+   "tier": "select",
+   "collection": "Smite"
+  },
+  "ghost/phaseguard-ghost": {
+   "name": "Phaseguard Ghost",
+   "tier": "ultra",
+   "collection": "Phaseguard"
+  },
+  "sheriff/default": {
+   "name": "Standard Sheriff",
+   "tier": null,
+   "collection": "Standard"
+  },
+  "sheriff/singularity-sheriff": {
+   "name": "Singularity Sheriff",
+   "tier": "exclusive",
+   "collection": "Singularity"
+  },
+  "sheriff/arcane-sheriff": {
+   "name": "Arcane Sheriff",
+   "tier": "exclusive",
+   "collection": "Arcane"
+  },
+  "sheriff/kuronami-sheriff-white": {
+   "name": "Kuronami Sheriff",
+   "tier": "exclusive",
+   "collection": "Kuronami"
+  },
+  "sheriff/kuronami-sheriff-black-red": {
+   "name": "Kuronami Sheriff",
+   "tier": "exclusive",
+   "collection": "Kuronami"
+  },
+  "vandal/default-vandal": {
+   "name": "Standard Vandal",
+   "tier": null,
+   "collection": "Standard"
+  },
+  "vandal/black-market-vandal": {
+   "name": "Black.Market Vandal",
+   "tier": "premium",
+   "collection": "Black.Market"
+  },
+  "vandal/holo-meridian": {
+   "name": "Holo Meridian Vandal",
+   "tier": "exclusive",
+   "collection": "Holo Meridian"
+  },
+  "vandal/holo-meridian-level-2": {
+   "name": "Holo Meridian Vandal",
+   "tier": "exclusive",
+   "collection": "Holo Meridian"
+  },
+  "vandal/holo-meridian-v1": {
+   "name": "Holo Meridian Vandal",
+   "tier": "exclusive",
+   "collection": "Holo Meridian"
+  },
+  "vandal/holo-meridian-level-2-v1": {
+   "name": "Holo Meridian Vandal",
+   "tier": "exclusive",
+   "collection": "Holo Meridian"
+  },
+  "vandal/holo-meridian-v2": {
+   "name": "Holo Meridian Vandal",
+   "tier": "exclusive",
+   "collection": "Holo Meridian"
+  },
+  "vandal/holo-meridian-level-2-v2": {
+   "name": "Holo Meridian Vandal",
+   "tier": "exclusive",
+   "collection": "Holo Meridian"
+  },
+  "vandal/holo-meridian-v3": {
+   "name": "Holo Meridian Vandal",
+   "tier": "exclusive",
+   "collection": "Holo Meridian"
+  },
+  "vandal/holo-meridian-level-2-v3": {
+   "name": "Holo Meridian Vandal",
+   "tier": "exclusive",
+   "collection": "Holo Meridian"
+  },
+  "vandal/champions-vandal": {
+   "name": "Champions 2021 Vandal",
+   "tier": "exclusive",
+   "collection": "Champions 2021"
+  },
+  "vandal/champions-vandal-mvp": {
+   "name": "Champions 2021 Vandal",
+   "tier": "exclusive",
+   "collection": "Champions 2021"
+  },
+  "vandal/vct-2025-vandal": {
+   "name": "Champions 2025 Vandal",
+   "tier": "exclusive",
+   "collection": "Champions 2025"
+  },
+  "vandal/rgx-vandal-yellow": {
+   "name": "RGX 11z Pro Vandal",
+   "tier": "exclusive",
+   "collection": "RGX 11z Pro"
+  },
+  "vandal/rgx-vandal-blue": {
+   "name": "RGX 11z Pro Vandal",
+   "tier": "exclusive",
+   "collection": "RGX 11z Pro"
+  },
+  "vandal/gaia-vandal-orange": {
+   "name": "Gaia's Vengeance Vandal",
+   "tier": "premium",
+   "collection": "Gaia's Vengeance"
+  },
+  "vandal/gaia-vandal-white": {
+   "name": "Gaia's Vengeance Vandal",
+   "tier": "premium",
+   "collection": "Gaia's Vengeance"
+  },
+  "vandal/gaia-vandal-blue": {
+   "name": "Gaia's Vengeance Vandal",
+   "tier": "premium",
+   "collection": "Gaia's Vengeance"
+  },
+  "vandal/primordium-vandal": {
+   "name": "Primordium Vandal",
+   "tier": "exclusive",
+   "collection": "Primordium"
+  },
+  "vandal/primordium-vandal-cobalt": {
+   "name": "Primordium Vandal",
+   "tier": "exclusive",
+   "collection": "Primordium"
+  },
+  "vandal/kuronami-vandal-standard": {
+   "name": "Kuronami Vandal",
+   "tier": "exclusive",
+   "collection": "Kuronami"
+  },
+  "vandal/kuronami-vandal-black-red": {
+   "name": "Kuronami Vandal",
+   "tier": "exclusive",
+   "collection": "Kuronami"
+  },
+  "vandal/prime-vandal": {
+   "name": "Prime Vandal",
+   "tier": "premium",
+   "collection": "Prime"
+  },
+  "vandal/prime-vandal-orange": {
+   "name": "Prime Vandal",
+   "tier": "premium",
+   "collection": "Prime"
+  },
+  "vandal/prime-vandal-blue": {
+   "name": "Prime Vandal",
+   "tier": "premium",
+   "collection": "Prime"
+  },
+  "vandal/prime-vandal-yellow": {
+   "name": "Prime Vandal",
+   "tier": "premium",
+   "collection": "Prime"
+  },
+  "vandal/singularity-vandal": {
+   "name": "Singularity Vandal",
+   "tier": "exclusive",
+   "collection": "Singularity"
+  },
+  "vandal/rogue-vandal-white": {
+   "name": "Rogue Vandal",
+   "tier": "exclusive",
+   "collection": "Rogue"
+  },
+  "vandal/rogue-vandal": {
+   "name": "Rogue Vandal",
+   "tier": "exclusive",
+   "collection": "Rogue"
+  },
+  "vandal/evori-vandal-pink": {
+   "name": "Evori Dreamwings Vandal",
+   "tier": "ultra",
+   "collection": "Evori Dreamwings"
+  },
+  "vandal/solarstride-vandal-blue": {
+   "name": "Solarstride Vandal",
+   "tier": "premium",
+   "collection": "Solarstride"
+  },
+  "vandal/solarstride-vandal-purple": {
+   "name": "Solarstride Vandal",
+   "tier": "premium",
+   "collection": "Solarstride"
+  },
+  "vandal/legion-vandal": {
+   "name": "Aemondir Vandal",
+   "tier": "premium",
+   "collection": "Aemondir"
+  },
+  "vandal/legion-vandal-v1": {
+   "name": "Aemondir Vandal",
+   "tier": "premium",
+   "collection": "Aemondir"
+  },
+  "vandal/legion-vandal-v2": {
+   "name": "Aemondir Vandal",
+   "tier": "premium",
+   "collection": "Aemondir"
+  },
+  "vandal/legion-vandal-v3": {
+   "name": "Aemondir Vandal",
+   "tier": "premium",
+   "collection": "Aemondir"
+  },
+  "vandal/prelude-vandal": {
+   "name": "Prelude to Chaos Vandal",
+   "tier": "exclusive",
+   "collection": "Prelude to Chaos"
+  },
+  "phantom/default": {
+   "name": "Standard Phantom",
+   "tier": null,
+   "collection": "Standard"
+  },
+  "phantom/blastx-phantom": {
+   "name": "BlastX Phantom",
+   "tier": "exclusive",
+   "collection": "BlastX"
+  },
+  "phantom/oni-phantom": {
+   "name": "Oni Phantom",
+   "tier": "premium",
+   "collection": "Oni"
+  },
+  "phantom/mystbloom-phantom": {
+   "name": "Mystbloom Phantom",
+   "tier": "exclusive",
+   "collection": "Mystbloom"
+  },
+  "phantom/mystbloom-phantom-blue": {
+   "name": "Mystbloom Phantom",
+   "tier": "exclusive",
+   "collection": "Mystbloom"
+  },
+  "phantom/mystbloom-phantom-orange": {
+   "name": "Mystbloom Phantom",
+   "tier": "exclusive",
+   "collection": "Mystbloom"
+  },
+  "phantom/mystbloom-phantom-purple": {
+   "name": "Mystbloom Phantom",
+   "tier": "exclusive",
+   "collection": "Mystbloom"
+  },
+  "phantom/ayakashi-phantom": {
+   "name": "Ayakashi Phantom",
+   "tier": "exclusive",
+   "collection": "Ayakashi"
+  },
+  "phantom/ayakashi-phantom-red": {
+   "name": "Ayakashi Phantom",
+   "tier": "exclusive",
+   "collection": "Ayakashi"
+  },
+  "phantom/ayakashi-phantom-pink": {
+   "name": "Ayakashi Phantom",
+   "tier": "exclusive",
+   "collection": "Ayakashi"
+  },
+  "phantom/ayakashi-phantom-blue": {
+   "name": "Ayakashi Phantom",
+   "tier": "exclusive",
+   "collection": "Ayakashi"
+  },
+  "phantom/recon-phantom": {
+   "name": "Recon Phantom",
+   "tier": "premium",
+   "collection": "Recon"
+  },
+  "phantom/recon-phantom-red": {
+   "name": "Recon Phantom",
+   "tier": "premium",
+   "collection": "Recon"
+  },
+  "phantom/helix-phantom-purple": {
+   "name": "Helix Phantom",
+   "tier": "premium",
+   "collection": "Helix"
+  },
+  "guardian/default": {
+   "name": "Standard Guardian",
+   "tier": null,
+   "collection": "Standard"
+  },
+  "guardian/prime-guardian": {
+   "name": "Prime Guardian",
+   "tier": "premium",
+   "collection": "Prime"
+  },
+  "operator/default": {
+   "name": "Standard Operator",
+   "tier": null,
+   "collection": "Standard"
+  },
+  "operator/rogue-operator": {
+   "name": "Rogue Operator",
+   "tier": "exclusive",
+   "collection": "Rogue"
+  },
+  "melee/default": {
+   "name": "Melee",
+   "tier": null,
+   "collection": "Standard"
+  },
+  "melee/blackmarket-butterfly": {
+   "name": "Black.Market Butterfly Knife",
+   "tier": "exclusive",
+   "collection": "Black.Market"
+  },
+  "melee/prime-axe": {
+   "name": "Prime Axe",
+   "tier": "exclusive",
+   "collection": "Prime"
+  },
+  "melee/soulstrife": {
+   "name": "Soulstrife Scythe",
+   "tier": "exclusive",
+   "collection": "Soulstrife"
+  },
+  "melee/kuronami": {
+   "name": "Kuronami no Yaiba",
+   "tier": "exclusive",
+   "collection": "Kuronami"
+  },
+  "melee/xenohunter-knife": {
+   "name": "Xenohunter Knife",
+   "tier": "exclusive",
+   "collection": "Xenohunter"
+  },
+  "melee/holoflare": {
+   "name": "Holoflare",
+   "tier": "exclusive",
+   "collection": "Holo Meridian"
+  },
+  "melee/champions-2024-blade": {
+   "name": "Champions 2024 Blade",
+   "tier": "exclusive",
+   "collection": "Champions 2024"
+  },
+  "melee/vct-2026-sigil-standard": {
+   "name": "VCT 2026 Sigil",
+   "tier": "exclusive",
+   "collection": "VCT 2026 Season"
+  },
+  "melee/vct-2026-sigil-standard-mvp": {
+   "name": "VCT 2026 Sigil",
+   "tier": "exclusive",
+   "collection": "VCT 2026 Season"
+  },
+  "melee/vct-2026-sigil-purple-red": {
+   "name": "VCT 2026 Sigil",
+   "tier": "exclusive",
+   "collection": "VCT 2026 Season"
+  },
+  "melee/vct-2026-sigil-purple-red-mvp": {
+   "name": "VCT 2026 Sigil",
+   "tier": "exclusive",
+   "collection": "VCT 2026 Season"
+  },
+  "melee/vct-2026-sigil-pacific": {
+   "name": "VCT 2026 Sigil",
+   "tier": "exclusive",
+   "collection": "VCT 2026 Season"
+  },
+  "melee/vct-2026-sigil-pacific-mvp": {
+   "name": "VCT 2026 Sigil",
+   "tier": "exclusive",
+   "collection": "VCT 2026 Season"
+  },
+  "melee/vct-2026-sigil-americas": {
+   "name": "VCT 2026 Sigil",
+   "tier": "exclusive",
+   "collection": "VCT 2026 Season"
+  },
+  "melee/vct-2026-sigil-americas-mvp": {
+   "name": "VCT 2026 Sigil",
+   "tier": "exclusive",
+   "collection": "VCT 2026 Season"
+  },
+  "melee/vct-2026-sigil-green": {
+   "name": "VCT 2026 Sigil",
+   "tier": "exclusive",
+   "collection": "VCT 2026 Season"
+  },
+  "melee/vct-2026-sigil-green-mvp": {
+   "name": "VCT 2026 Sigil",
+   "tier": "exclusive",
+   "collection": "VCT 2026 Season"
+  },
+  "melee/vct-2025-karambit-standard": {
+   "name": "VCT 2025 Karambit",
+   "tier": "exclusive",
+   "collection": "VCT 2025 Season"
+  },
+  "melee/vct-2025-karambit-standard-mvp": {
+   "name": "VCT 2025 Karambit",
+   "tier": "exclusive",
+   "collection": "VCT 2025 Season"
+  },
+  "melee/vct-2025-karambit-cn": {
+   "name": "VCT 2025 Karambit",
+   "tier": "exclusive",
+   "collection": "VCT 2025 Season"
+  },
+  "melee/vct-2025-karambit-cn-mvp": {
+   "name": "VCT 2025 Karambit",
+   "tier": "exclusive",
+   "collection": "VCT 2025 Season"
+  },
+  "melee/vct-2025-karambit-pacific": {
+   "name": "VCT 2025 Karambit",
+   "tier": "exclusive",
+   "collection": "VCT 2025 Season"
+  },
+  "melee/vct-2025-karambit-pacific-mvp": {
+   "name": "VCT 2025 Karambit",
+   "tier": "exclusive",
+   "collection": "VCT 2025 Season"
+  },
+  "melee/vct-2025-karambit-americas": {
+   "name": "VCT 2025 Karambit",
+   "tier": "exclusive",
+   "collection": "VCT 2025 Season"
+  },
+  "melee/vct-2025-karambit-americas-mvp": {
+   "name": "VCT 2025 Karambit",
+   "tier": "exclusive",
+   "collection": "VCT 2025 Season"
+  },
+  "melee/vct-2025-karambit-emea": {
+   "name": "VCT 2025 Karambit",
+   "tier": "exclusive",
+   "collection": "VCT 2025 Season"
+  },
+  "melee/vct-2025-karambit-emea-mvp": {
+   "name": "VCT 2025 Karambit",
+   "tier": "exclusive",
+   "collection": "VCT 2025 Season"
+  },
+  "melee/naru-kami": {
+   "name": "Kuronami Naru-Kami",
+   "tier": "exclusive",
+   "collection": "Kuronami"
+  },
+  "melee/naru-kami-purple": {
+   "name": "Kuronami Naru-Kami",
+   "tier": "exclusive",
+   "collection": "Kuronami"
+  },
+  "melee/naru-kami-white": {
+   "name": "Kuronami Naru-Kami",
+   "tier": "exclusive",
+   "collection": "Kuronami"
+  },
+  "melee/naru-kami-black": {
+   "name": "Kuronami Naru-Kami",
+   "tier": "exclusive",
+   "collection": "Kuronami"
+  },
+  "melee/prime-kunai": {
+   "name": "Prime Kunai",
+   "tier": "exclusive",
+   "collection": "Prime"
+  },
+  "melee/prime-kunai-orange": {
+   "name": "Prime Kunai",
+   "tier": "exclusive",
+   "collection": "Prime"
+  },
+  "melee/prime-kunai-cyan": {
+   "name": "Prime Kunai",
+   "tier": "exclusive",
+   "collection": "Prime"
+  },
+  "melee/prime-kunai-yellow": {
+   "name": "Prime Kunai",
+   "tier": "exclusive",
+   "collection": "Prime"
+  },
+  "melee/phaseguard-splitter": {
+   "name": "Phaseguard Splitter",
+   "tier": "exclusive",
+   "collection": "Phaseguard"
+  },
+  "melee/phaseguard-splitter-blue": {
+   "name": "Phaseguard Splitter",
+   "tier": "exclusive",
+   "collection": "Phaseguard"
+  },
+  "melee/phaseguard-splitter-black": {
+   "name": "Phaseguard Splitter",
+   "tier": "exclusive",
+   "collection": "Phaseguard"
+  },
+  "melee/phaseguard-splitter-gold": {
+   "name": "Phaseguard Splitter",
+   "tier": "exclusive",
+   "collection": "Phaseguard"
+  },
+  "melee/reaver-karambit": {
+   "name": "Reaver Karambit",
+   "tier": "exclusive",
+   "collection": "Reaver"
+  },
+  "melee/reaver-karambit-red": {
+   "name": "Reaver Karambit",
+   "tier": "exclusive",
+   "collection": "Reaver"
+  },
+  "melee/reaver-karambit-black": {
+   "name": "Reaver Karambit",
+   "tier": "exclusive",
+   "collection": "Reaver"
+  },
+  "melee/reaver-karambit-white": {
+   "name": "Reaver Karambit",
+   "tier": "exclusive",
+   "collection": "Reaver"
+  },
+  "melee/reaver-karambit-lv1": {
+   "name": "Reaver Karambit",
+   "tier": "exclusive",
+   "collection": "Reaver"
+  },
+  "melee/prime-karambit": {
+   "name": "Prime//2.0 Karambit",
+   "tier": "exclusive",
+   "collection": "Prime//2.0"
+  },
+  "melee/prime-karambit-lv1": {
+   "name": "Prime//2.0 Karambit",
+   "tier": "exclusive",
+   "collection": "Prime//2.0"
+  },
+  "melee/kogitsune": {
+   "name": "Kogitsune",
+   "tier": "exclusive",
+   "collection": "Ayakashi"
+  },
+  "melee/kogitsune-red": {
+   "name": "Kogitsune",
+   "tier": "exclusive",
+   "collection": "Ayakashi"
+  },
+  "melee/kogitsune-pink": {
+   "name": "Kogitsune",
+   "tier": "exclusive",
+   "collection": "Ayakashi"
+  },
+  "melee/kogitsune-blue": {
+   "name": "Kogitsune",
+   "tier": "exclusive",
+   "collection": "Ayakashi"
+  },
+  "melee/kogitsune-red-lv1": {
+   "name": "Kogitsune",
+   "tier": "exclusive",
+   "collection": "Ayakashi"
+  },
+  "melee/damascus-karambit": {
+   "name": "Champions 2021 Karambit",
+   "tier": "exclusive",
+   "collection": "Champions 2021"
+  },
+  "melee/champions-2021-karambit-mvp": {
+   "name": "Champions 2021 Karambit",
+   "tier": "exclusive",
+   "collection": "Champions 2021"
+  }
+ }
+}
