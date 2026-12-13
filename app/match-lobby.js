@@ -64,7 +64,7 @@
   const AGENT = { ascent: "astra", bonsai: "jett", triad: "sage", plummet: "sova", jam: "viper", infinity: "omen", rook: "chamber", duality: "raze",
     juliett: "neon", pitt: "harbor", port: "killjoy", canyon: "breach" };
   // Agent duel drills by share code (names change and are translated; COUNTER RAZE ULT was RAZE INTERCEPT until 30 Nov).
-  const DUELS = new Set(["a17a0060000001c0", "a17a0070000001c1", "b07c4a1e8d2f0612" /* bot-tracking-v1: BOT TRACKING */, "b07c4a1e8d2f0613" /* bot-orbit-v1: BOT TRACKING 360 */, "b07c4a1e8d2f0614" /* air-tracking-v1: AIR TRACKING */]) /* the two "records your runs / duels" drills were removed 30 Nov */;
+  const DUELS = new Set(["a17a0060000001c0", "a17a0070000001c1", "b07c4a1e8d2f0612" /* bot-tracking-v1: BOT TRACKING */, "b07c4a1e8d2f0613" /* bot-orbit-v1: BOT TRACKING 360 */, "b07c4a1e8d2f0614" /* air-tracking-v1: AIR TRACKING */, "2049b5275021138e" /* counter-strafe-v1: COUNTER-STRAFE */]) /* the two "records your runs / duels" drills were removed 30 Nov */;
   const ART = { duel: "duel", aimrush1: "aimrush", fastreflex: "fastaim" }; // own lobby picture, no agent on top (duel-art-v1, minimal-covers-v1)
   const SORTS = [["rec", "Recommended"], ["pop", "Most popular"], ["az", "A to Z"]];
   const ONLY = [["fav", "Favorites"], ["new", "Not played"]];
