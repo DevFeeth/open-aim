@@ -22,6 +22,12 @@ test('every Collection skin has its picture (and Holo Meridian its swatches)', (
   assert.deepEqual(missing, []);
 });
 
+test('every official picture named in info.json is there (tools/import-skin-info.cjs)', () => {
+  const info = JSON.parse(fs.readFileSync(path.join(APP, 'site/aim-ui/collection/info.json'), 'utf8'));
+  const missing = Object.entries(info.skins).filter(([, s]) => s.image && !find(s.image)).map(([id, s]) => `${id}: ${s.image}`);
+  assert.deepEqual(missing, []);
+});
+
 test('every skin sound the UI scripts fetch is there', () => {
   const files = fs.readdirSync(APP).filter(f => f.endsWith('.js')).map(f => path.join(APP, f));
   const refs = new Set();

@@ -1,6 +1,9 @@
 // import-skin-info-v1 (13 Dec 2026): rarity (content tier) and collection (theme) of the Collection's skins, from
 //   https://valorant-api.com (public VALORANT data). The game blocks the Internet, so this runs by hand and writes
 //   app/site/aim-ui/collection/info.json + the five rarity icons in app/site/aim-ui/collection/tiers/.
+// import-skin-info-v2 (13 Dec 2026): also each skin's official picture (same framing for every skin), in
+//   app/site/aim-ui/collection/official/<chroma uuid>.png: the color variant named like ours (Yellow, Cobalt, CN…), else
+//   the base one (Standard, MVP, Level 1/2 have no picture of their own). Files already there are not downloaded again.
 //   Run again after adding skins to app/collection.js:   node tools/import-skin-info.cjs
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -30,6 +33,17 @@ function candidates(weapon, skin) {
   return out.map(norm);
 }
 
+// words of our variant name that can name a color variant ("v1 · Yellow" -> yellow, "CN MVP" -> cn)
+const GENERIC = new Set(['standard', 'base', 'normal', 'mvp', 'level', 'lv1', 'no', 'vfx', 'v1', 'v2', 'v3']);
+function chromaOf(api, skin) {
+  const words = (skin.variant ?? '').toLowerCase().split(/[^a-z0-9]+/).filter(w => w && !GENERIC.has(w) && !/^\d+$/.test(w));
+  for (const word of words) {
+    const hit = api.chromas.slice(1).find(c => c.displayName.toLowerCase().replace(/\s+/g, ' ').split(/variant \d+/)[1]?.split(/[^a-z0-9]+/).includes(word));
+    if (hit) return hit;
+  }
+  return api.chromas[0];
+}
+
 async function get(url) {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
@@ -51,12 +65,16 @@ async function main() {
     info.tiers[key] = { name: t.devName, rank: t.rank, color: '#' + t.highlightColor.slice(0, 6), icon: `/aim-ui/collection/${file}` };
   }
 
+  fs.mkdirSync(path.join(OUT, 'official'), { recursive: true });
   const missing = [];
   for (const w of collectionWeapons()) for (const s of w.skins) {
     if (NOT_IN_VALORANT.has(s.name)) continue;
     const hit = candidates(w.id, s).map(n => byName.get(n)).find(Boolean);
     if (!hit) { missing.push(`${w.id}/${s.id} (${s.name})`); continue; }
-    info.skins[`${w.id}/${s.id}`] = { name: hit.displayName, tier: tierKey[hit.contentTierUuid] ?? null, collection: theme[hit.themeUuid] ?? null };
+    const chroma = chromaOf(hit, s), url = chroma.fullRender || chroma.displayIcon || hit.displayIcon;
+    const file = `official/${chroma.uuid}.png`, local = path.join(OUT, file);
+    if (!fs.existsSync(local)) fs.writeFileSync(local, Buffer.from(await (await get(url)).arrayBuffer()));
+    info.skins[`${w.id}/${s.id}`] = { name: hit.displayName, variant: chroma === hit.chromas[0] ? null : chroma.displayName.replace(/\s+/g, ' ').trim(), tier: tierKey[hit.contentTierUuid] ?? null, collection: theme[hit.themeUuid] ?? null, image: `/aim-ui/collection/${file}` };
   }
   fs.writeFileSync(path.join(OUT, 'info.json'), JSON.stringify(info, null, 1) + '\n');
   console.log(`${Object.keys(info.skins).length} skins, ${Object.keys(info.tiers).length} rarities -> ${path.relative(ROOT, OUT)}`);

@@ -3395,7 +3395,7 @@ html.es-ml-on .es-col { bottom: 0; }
 .es-col-head h1 { margin: 12px 0 0; font: 700 34px/1 var(--es-head); text-transform: uppercase; letter-spacing: .02em; }
 .es-col-head p { margin: 8px 0 0; font-size: 12.5px; color: var(--es-dim, #6b7280); }
 .es-col-stage { grid-column: 1; grid-row: 2; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 10px 40px; }
-.es-col-hero { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }
+.es-col-hero { width: 100%; max-width: 780px; /* collection-official-pictures-v1: official pictures are 512 px wide */ height: auto; max-height: 100%; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }
 .es-col-info { grid-column: 2; grid-row: 2; align-self: center; padding: 0 40px 0 0; text-align: right; }
 .es-col-info b { display: block; font: 700 30px/1.05 var(--es-head); text-transform: uppercase; letter-spacing: .01em; }
 .es-col-info small { display: block; margin: 10px 0 16px; font-size: 12.5px; color: var(--es-muted, #9aa1ae); }
