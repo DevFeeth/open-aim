@@ -181,6 +181,8 @@ const RELEASE_UPDATES_CSS = fs.readFileSync(path.join(__dirname, "release-update
 // Shooting error graph (shooting-error.js). The game's frame loop is served with one extra
 // call that hands every shot (its total spread and the spray part) to the graph.
 const SHOT_GRAPH_JS = fs.readFileSync(path.join(__dirname, "shooting-error.js"), "utf-8");
+// counter-strafe-v1: grades each shot (Early / Good / Slow) and sums up the run (counter-strafe.js). After SHOT GRAPH: it wraps window.__aimShot.
+const COUNTER_STRAFE_JS = fs.readFileSync(path.join(__dirname, "counter-strafe.js"), "utf-8");
 // App name: "openVaim" in the lobby's top-left and the window title (brand-name.js).
 const BRAND_NAME_JS = fs.readFileSync(path.join(__dirname, "brand-name.js"), "utf-8");
 // Settings > Language tab (language.js). The translation itself: app/i18n/<code>.json maps the
@@ -243,6 +245,7 @@ const UI_SCRIPTS = [
   ["WORKSHOP LAYOUT", WORKSHOP_LAYOUT_JS],
   ["WORKSHOP 3D COVERS", WORKSHOP_3D_JS],
   ["SHOT GRAPH", SHOT_GRAPH_JS],
+  ["COUNTER-STRAFE", COUNTER_STRAFE_JS],
   ["RELEASE UPDATES", RELEASE_UPDATES_JS],
   ["VALORANT IMPORT", VALORANT_IMPORT_JS],
   ["BRAND NAME", BRAND_NAME_JS],
