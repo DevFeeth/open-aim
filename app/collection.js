@@ -208,6 +208,10 @@
   }
   let audio = null, voice = null, playing = 0, playingUrl = null;
   const buffers = new Map();
+  // volume-buses-v1: Master volume x the slider of the sound (volume-mix.js), as in game; the skin's level is evened out
+  // when decoded (sound-levels.js)
+  const busOf = (url) => (/\/(kill\d|finisher)\.\w+$/.test(url) ? "kills" : "weapons");
+  const volumeOf = (url) => masterVolume() * (window.__aimVolumeLevel?.(busOf(url)) ?? 1);
   function masterVolume() { // the game's Master volume (volume-mix.js reads it the same way)
     try { const a = JSON.parse(localStorage.getItem("al-audio-settings-v1") || "{}"); return a.enabled === false ? 0 : typeof a.volume === "number" ? a.volume : 0.7; } catch { return 0.7; }
   }
@@ -226,7 +230,7 @@
       let buffer; try { buffer = await buffers.get(u); } catch { buffers.delete(u); break; }
       if (run !== playing) return;
       const source = audio.createBufferSource(), gain = audio.createGain();
-      source.buffer = buffer; gain.gain.value = masterVolume();
+      source.buffer = buffer; gain.gain.value = volumeOf(u);
       source.connect(gain).connect(audio.destination);
       voice = source; source.start();
       await new Promise(done => source.onended = done);
