@@ -19,6 +19,13 @@ const SHAPES = {
   'armor.json': (id, a) => isNum(a.points) && a.points >= 0 && isNum(a.absorb) && a.absorb >= 0 && a.absorb <= 1 && isNum(a.pool),
   'recoil.json': (id, w) => isNum(w.rate) && w.rate > 0 && ['error', 'pitch', 'yaw'].every(k => curve(w[k].curve) && w[k].state.length === 7),
   'scoped-recoil.json': (id, w) => isNum(w.rate) && w.rate > 0 && ['error', 'pitch', 'yaw'].every(k => curve(w[k].curve) && w[k].state.length === 7),
+  'movement.json': (key, v) => {
+    const mults = m => ['accel', 'friction', 'frictionMin', 'braking', 'maxSpeed'].every(k => isNum(m[k]) && m[k] >= 0);
+    if (key === 'base') return mults(v) && v.maxSpeed > 0 && v.accel > 0;
+    if (key === 'state') return Array.isArray(v) && v.length === 7 && v.every(mults);
+    if (key === 'jump') return isNum(v.launch) && v.launch > 0 && isNum(v.gravity) && v.gravity > 0;
+    return true; // aboveMaxDecay, tag: checked by the comparison with the bundle only
+  },
   'movement-accuracy.json': (id, w) => Array.isArray(w.move) && w.move.length === 7 && w.move.every(c => curve(c)) && curve(w.land),
 };
 

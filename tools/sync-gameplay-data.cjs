@@ -15,27 +15,46 @@ const TABLES = {
   'recoil.json': /"?classic"?:\{"?rate"?:/,
   'scoped-recoil.json': /"?tourdeforce"?:\{"?rate"?:/,
   'movement-accuracy.json': /"?classic"?:\{"?move"?:/,
+  // the player movement model (not the legacy `ac` table, whose base has brakingFriction instead of braking)
+  'movement.json': /"?base"?:\{"?accel"?:[\d.]+,"?friction"?:[\d.]+,"?frictionMin"?:[\d.]+,"?braking"?:/,
 };
 const dataPath = file => path.join(ROOT, 'gameplay', file);
 
-// [start, end) of the one `name={...}` literal whose content starts like `head`
-function locate(file, s) {
-  const re = new RegExp(String.raw`(?<![\w$.])[A-Za-z_$][\w$]*=\{(?=${TABLES[file].source})`, 'g');
-  const hits = [...s.matchAll(re)];
-  if (hits.length !== 1) throw new Error(`${BUNDLE}: expected 1 table for ${file}, got ${hits.length}`);
-  const start = hits[0].index + hits[0][0].length - 1;
+// End of the object or array literal that starts at `start`.
+function literalEnd(s, start) {
   let depth = 0, quote = null;
   for (let i = start; i < s.length; i++) {
     const c = s[i];
     if (quote) { if (c === '\\') i++; else if (c === quote) quote = null; continue; }
     if (c === '"' || c === "'") quote = c;
     else if (c === '{' || c === '[') depth++;
-    else if ((c === '}' || c === ']') && --depth === 0) return [start, i + 1];
+    else if ((c === '}' || c === ']') && --depth === 0) return i + 1;
   }
-  throw new Error(`${BUNDLE}: unterminated table for ${file}`);
+  throw new Error(`${BUNDLE}: unterminated literal at ${start}`);
 }
-// The bundle's table as a value (the tables are plain data literals in our own bundle).
-const readTable = (file, s) => { const [a, b] = locate(file, s); return Function(`return ${s.slice(a, b)}`)(); };
+// [start, end) of the one `name={...}` literal whose content starts like the file's pattern
+function locate(file, s) {
+  const re = new RegExp(String.raw`(?<![\w$.])[A-Za-z_$][\w$]*=\{(?=${TABLES[file].source})`, 'g');
+  const hits = [...s.matchAll(re)];
+  if (hits.length !== 1) throw new Error(`${BUNDLE}: expected 1 table for ${file}, got ${hits.length}`);
+  const start = hits[0].index + hits[0][0].length - 1;
+  return [start, literalEnd(s, start)];
+}
+// A data literal of our own bundle as a value. Before the first sync a table may name other constants of the bundle
+// (movement: a neutral multiplier object, the jump height and time): each one is looked up and evaluated in turn.
+function evaluate(text, s, names = {}) {
+  for (;;) {
+    try { return Function(...Object.keys(names), `return ${text}`)(...Object.values(names)); } catch (e) {
+      const name = e instanceof ReferenceError && /^(\S+) is not defined/.exec(e.message)?.[1];
+      if (!name || name in names) throw e;
+      const decl = new RegExp(String.raw`(?<![\w$.])${name.replace(/\$/g, '\\$')}=`).exec(s);
+      if (!decl) throw e;
+      const at = decl.index + decl[0].length;
+      names[name] = evaluate(/[{[]/.test(s[at]) ? s.slice(at, literalEnd(s, at)) : /^[^,;]+/.exec(s.slice(at))[0], s);
+    }
+  }
+}
+const readTable = (file, s) => { const [a, b] = locate(file, s); return evaluate(s.slice(a, b), s); };
 function writeTables(s, tables) {
   for (const [file, value] of Object.entries(tables)) { const [a, b] = locate(file, s); s = s.slice(0, a) + JSON.stringify(value) + s.slice(b); }
   return s;
