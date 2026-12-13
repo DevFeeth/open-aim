@@ -47,6 +47,7 @@ open-aim/
 │     ├─ local/          Modules ES ajoutés par le fork (thread du jeu, hitboxes, Raze/Iso/Reyna, Copycat…)
 │     └─ aim-maps/       Cartes : .glb + collision/pvs/lights/lightmaps/minimap .json
 ├─ base/                 Jeu web d'origine (repli si le fichier n'existe pas dans app/site/)
+├─ gameplay/*.json       Tables de gameplay lisibles (dégâts, armure, recul, précision en mouvement) → tools/sync-gameplay-data.cjs → BiMsX6Xn.js
 ├─ scenarios/*.json      Scénarios intégrés → scripts/build-scenarios.mjs → app/training-set.json
 ├─ scripts/              build-scenarios, build-update-pack, tests (test-*.cjs)
 ├─ tools/                patch-*.cjs (patches par remplacement de chaîne dans les bundles), import-*, outils Python
@@ -87,6 +88,13 @@ Les données d'armes, le mouvement et les comportements des bots sont dans `BiMs
 | Scénarios | `scenarios/*.json` (`item` + `scene.doc` en JSON string, `schemaVersion: 2`), voir `docs/scenario-format.md` |
 | Creator | `app/studio/` (`studio.js` UI, `drill.js` layout → drill jouable, `view3d.js`, `map-data.js`), `app/studio-store.js` (sauvegarde), `app/studio-launch.js` |
 | Workshop | `app/community-workshop.js` (UI) ; `main.js` : `workshopRequest()`, `downloadDrill()`, `finishWorkshopLogin()` (Discord, ports 8000/8137 seulement) ; serveur Cloudflare Worker externe |
+
+## Modifier une valeur de gameplay
+
+Dégâts, armure, recul, recul en lunette et précision en mouvement : modifier `gameplay/*.json` (voir `gameplay/README.md`),
+puis `node tools/sync-gameplay-data.cjs`. Ne pas modifier ces tables directement dans `BiMsX6Xn.js` : `scripts/test-gameplay-data.cjs`
+fait échouer `npm test` si un JSON et le bundle divergent. Après une mise à jour upstream : `--extract`. Les vitesses (`Mr`, `nn`)
+sont encore dans le bundle (mêlées à du code).
 
 ## Fidélité déjà vérifiée (wiki VALORANT Fandom, décembre 2026)
 
