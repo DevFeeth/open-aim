@@ -524,11 +524,12 @@
     ["trBots", "Bots", [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"]], "1", { 1: "One bot", 2: "2 bots", 3: "3 bots", 4: "4 bots", 5: "5 bots" }], // air-tracking-v2: AIR TRACKING only
   ];
   // bot-armor-v1 (13 Dec 2026): Bot armor, for drills whose bots have the default 150 HP (server says armor: true).
-  // "default" = the drill as made; the others give those bots 100 HP plus that armor, like VALORANT (app/drill-tweaks.js).
+  // Heavy is the drill as made ("default"): its 150 HP bots take exactly as many hits to kill as 100 HP + heavy armor,
+  // so that pick saves nothing and keeps the old records. None / Light give those bots 100 HP plus that armor (app/drill-tweaks.js).
   const armorCodes = new Set();
-  const ARMOR_ROW = [[["default", "150 HP"], ["none", "None"], ["light", "Light"], ["heavy", "Heavy"]], {
-    default: "As made: 150 HP, no armor (as tough as 100 HP + heavy armor)", none: "100 HP, no armor",
-    light: "100 HP + light armor (25, takes 66% of each hit)", heavy: "100 HP + heavy armor (50, takes 66% of each hit)",
+  const ARMOR_ROW = [[["none", "None"], ["light", "Light"], ["default", "Heavy"]], {
+    none: "100 HP, no armor", light: "100 HP + light armor (25, takes 66% of each hit)",
+    default: "100 HP + heavy armor (50, takes 66% of each hit), as the drill was made",
   }];
   const TWEAK_API = "/api/local/drill-tweaks";
   function tweakOf(code) {
@@ -583,7 +584,7 @@
       out.push(sw);
     }
     if (armorCodes.has(g.code)) { // bot-armor-v1
-      const [list, tips] = ARMOR_ROW, now = t.armor || "default", at = Math.max(0, list.findIndex((x) => x[0] === now));
+      const [list, tips] = ARMOR_ROW, now = t.armor && t.armor !== "heavy" ? t.armor : "default", at = Math.max(0, list.findIndex((x) => x[0] === now));
       const row = el("div", "es-ml-step");
       const less = btn("", "‹", "armor", list[Math.max(0, at - 1)][0]), more = btn("", "›", "armor", list[Math.min(list.length - 1, at + 1)][0]), mid = el("div"), txt = el("span");
       less.disabled = at <= 0; more.disabled = at >= list.length - 1;
