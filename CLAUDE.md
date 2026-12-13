@@ -96,7 +96,10 @@ Les données d'armes, le mouvement et les comportements des bots sont dans `BiMs
 - **Cadence** (`hN.rate`, `adsRate`, `dN`) : 19/19 conformes.
 - **Dispersion et pénalités en mouvement** : conformes pour Vandal, Phantom, Sheriff, Guardian (valeurs d'après le patch 9.10).
   Écarts minimes : dispersion max du Guardian 1,6 contre 1,58, Operator sans lunette 5,25 contre 5 (non corrigés, faute de seconde source).
-- **Non vérifiable avec le wiki** : forme des sprays (courbes `pitch`/`yaw`), perte de dégâts à travers les murs, portée des plombs au-delà de 50 m.
+- **Mouvement** : vitesses de course par arme (`Mr[id].baseRunSpeedMetersPerSecond` : 6,75 couteau, 5,7375 pistolets/SMG, 5,4 fusils,
+  5,13 Odin/Ares/Operator, 5,0625 Bucky/Judge) et seuil de précision parfaite à 27,5 % de la vitesse de course : conformes.
+  Arrêt simulé (`nn.base`, 128 ticks/s, Vandal) : précis après ≈102 ms en relâchant, ≈86 ms en contre-strafe (pas de référence publiée).
+- **Non vérifiable avec le wiki** : temps d'accélération/freinage, forme des sprays (courbes `pitch`/`yaw`), perte de dégâts à travers les murs, portée des plombs au-delà de 50 m.
 
 Le wiki bloque les requêtes automatiques (WebFetch) : il faut le lire page par page dans le navigateur intégré.
 
