@@ -151,6 +151,7 @@ const LOCAL_CUSTOMIZATION_JS = fs.readFileSync(path.join(__dirname, "local-custo
 const HIT_SOUND_JS = fs.readFileSync(path.join(__dirname, "hit-sound.js"), "utf-8");
 // volume-mix-v1: Game and Kills volumes under Master volume (volume-mix.js, tools/patch-volume-mix.cjs).
 const VOLUME_MIX_JS = fs.readFileSync(path.join(__dirname, "volume-mix.js"), "utf-8");
+const SOUND_LEVELS_JS = fs.readFileSync(path.join(__dirname, "sound-levels.js"), "utf-8");
 // Pre-aim aids: Angle marks + Height gauge, drawn from the order overlay (angle-aids.js).
 const ANGLE_AIDS_JS = fs.readFileSync(path.join(__dirname, "angle-aids.js"), "utf-8");
 // Collection: lobby tab for weapon skins, pre-rendered pictures in site/aim-ui/collection (collection.js).
@@ -255,7 +256,8 @@ const uiScriptRun = (name, source) => {
     : `(0, eval)(${JSON.stringify(`${source}\n//# sourceURL=aim-ui/${name.toLowerCase().replace(/ /g, "-")}.js`)});`;
   return `try {\n${body}\n} catch (err) { console.error(${JSON.stringify(name)} + ":", err); }`;
 };
-const STARTUP_SCREEN_RUN = uiScriptRun("STARTUP SCREEN", STARTUP_SCREEN_JS);
+// sound-levels-v1: with the startup screen, as early as possible, so it sees the first skin sound downloads.
+const STARTUP_SCREEN_RUN = uiScriptRun("SOUND LEVELS", SOUND_LEVELS_JS) + "\n" + uiScriptRun("STARTUP SCREEN", STARTUP_SCREEN_JS);
 const UI_SCRIPT_BATCH = UI_SCRIPTS.map(([name, source]) => uiScriptRun(name, source)).join("\n");
 // The lobby page opened in a normal browser (http://localhost:8137/aim) gets the same look and UI
 // scripts as the game window, built into the page, so it shows the red openVaim UI instead of the
