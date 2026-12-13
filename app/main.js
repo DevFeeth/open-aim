@@ -935,7 +935,7 @@ async function handle(req, res) {
       if (Object.keys(t).length) drillTweakPicks[code] = t; else delete drillTweakPicks[code];
       try { fs.writeFileSync(DRILL_TWEAKS_FILE, JSON.stringify(drillTweakPicks)); } catch (err) { console.log(`DRILL TWEAKS: ${err}`); }
     }
-    sendJson(req, res, { tweaks: drillTweaks.clean(drillTweakPicks[code]), lengths: drillTweaks.LENGTHS, tracking: drillTweaks.isTracking(trainingSet.scenes[code]) }); // tracking-settings-v1
+    sendJson(req, res, { tweaks: drillTweaks.clean(drillTweakPicks[code]), lengths: drillTweaks.LENGTHS, tracking: drillTweaks.isTracking(trainingSet.scenes[code]), armor: drillTweaks.hasArmorBots(trainingSet.scenes[code]) }); // tracking-settings-v1, bot-armor-v1
     return;
   }
   if (requested === "/api/local/aim-rush-room") {

@@ -64,3 +64,38 @@ test('bot armor numbers: Vandal body shots (40) and a head shot (160) against a 
   assert.equal(shotsToKill(undefined, 40), 3, 'no rule: plain subtraction');
   assert.equal(shotsToKill('heavy', 160), 1);
 });
+
+// The lobby's Bot armor pick, applied to a drill by app/drill-tweaks.js when the game asks for the scene.
+const tweaks = require('../app/drill-tweaks.js');
+const drill = () => ({
+  sceneHash: '0123456789abcdef',
+  doc: JSON.stringify({
+    rules: { duration: 60 },
+    actors: [
+      { id: 'a', body: { shape: 'humanoid' } },                 // default 150 HP
+      { id: 'b', body: { shape: 'humanoid' }, health: 150 },
+      { id: 'c', body: { shape: 'humanoid' }, health: 300 },    // its own health: left alone
+      { id: 'd', body: { shape: 'sphere' } },
+    ],
+  }),
+});
+test('Bot armor pick: default-HP bots get 100 HP, the rule is set, records stay separate', () => {
+  const out = tweaks.apply(drill(), { armor: 'light' }), doc = JSON.parse(out.doc);
+  assert.equal(doc.rules.botArmor, 'light');
+  assert.deepEqual(doc.actors.map((a) => a.health), [100, 100, 300, undefined]);
+  assert.equal(out.sceneHash, '0123456789abcdef-alight');
+});
+test('Bot armor pick: no pick or a bad value leaves the drill as made', () => {
+  for (const pick of [{}, { armor: 'regen' }, { armor: 'mega' }]) {
+    const out = tweaks.apply(drill(), pick), doc = JSON.parse(out.doc);
+    assert.equal(doc.rules.botArmor, undefined);
+    assert.equal(doc.actors[0].health, undefined);
+    assert.equal(out.sceneHash, '0123456789abcdef');
+  }
+  assert.deepEqual(tweaks.clean({ armor: 'heavy', junk: 1 }), { armor: 'heavy' });
+});
+test('Bot armor is offered only for drills with default-HP bots', () => {
+  assert.equal(tweaks.hasArmorBots(drill()), true);
+  assert.equal(tweaks.hasArmorBots({ doc: { rules: {}, actors: [{ body: { shape: 'humanoid' }, health: 300 }] } }), false);
+  assert.equal(tweaks.hasArmorBots(null), false);
+});

@@ -523,13 +523,20 @@
     ["trMove", "Movement", [["stopgo", "Stop-go"], ["smooth", "Smooth"], ["erratic", "Erratic"]], "stopgo", { stopgo: "Runs 1-2 s, stops, turns", smooth: "Never stops", erratic: "Short runs, quick stops, lots of turns" }],
     ["trBots", "Bots", [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"]], "1", { 1: "One bot", 2: "2 bots", 3: "3 bots", 4: "4 bots", 5: "5 bots" }], // air-tracking-v2: AIR TRACKING only
   ];
+  // bot-armor-v1 (13 Dec 2026): Bot armor, for drills whose bots have the default 150 HP (server says armor: true).
+  // "default" = the drill as made; the others give those bots 100 HP plus that armor, like VALORANT (app/drill-tweaks.js).
+  const armorCodes = new Set();
+  const ARMOR_ROW = [[["default", "150 HP"], ["none", "None"], ["light", "Light"], ["heavy", "Heavy"]], {
+    default: "As made: 150 HP, no armor (as tough as 100 HP + heavy armor)", none: "100 HP, no armor",
+    light: "100 HP + light armor (25, takes 66% of each hit)", heavy: "100 HP + heavy armor (50, takes 66% of each hit)",
+  }];
   const TWEAK_API = "/api/local/drill-tweaks";
   function tweakOf(code) {
     const have = tweaks.get(code);
     if (have !== undefined) return have instanceof Promise ? null : have;
     tweaks.set(code, (async () => {
       let t = {};
-      try { const j = await getJson(`${TWEAK_API}?code=${encodeURIComponent(code)}`); t = j.tweaks || {}; if (Array.isArray(j.lengths)) LENGTHS = j.lengths; if (j.tracking) trackCodes.set(code, j.tracking === true ? "lane" : j.tracking); } catch {}
+      try { const j = await getJson(`${TWEAK_API}?code=${encodeURIComponent(code)}`); t = j.tweaks || {}; if (Array.isArray(j.lengths)) LENGTHS = j.lengths; if (j.tracking) trackCodes.set(code, j.tracking === true ? "lane" : j.tracking); if (j.armor) armorCodes.add(code); } catch {}
       tweaks.set(code, t);
       if (root && sel()?.code === code) paintStage();
     })());
@@ -539,6 +546,7 @@
     const before = tweakOf(code) || {}, t = { ...before, ...next };
     if (!t.seconds) delete t.seconds;
     if (!t.heads) delete t.heads;
+    if (!t.armor || t.armor === "default") delete t.armor;
     for (const [k, , , def] of TRACK_ROWS) if (!t[k] || t[k] === def) delete t[k];
     tweaks.set(code, t);
     try {
@@ -573,6 +581,18 @@
       sw.title = "Only headshots hurt the bots. Body and leg hits do nothing.";
       sw.append(el("b", "", t.heads ? "On" : "Off"), el("small", "", "Headshots only"));
       out.push(sw);
+    }
+    if (armorCodes.has(g.code)) { // bot-armor-v1
+      const [list, tips] = ARMOR_ROW, now = t.armor || "default", at = Math.max(0, list.findIndex((x) => x[0] === now));
+      const row = el("div", "es-ml-step");
+      const less = btn("", "‹", "armor", list[Math.max(0, at - 1)][0]), more = btn("", "›", "armor", list[Math.min(list.length - 1, at + 1)][0]), mid = el("div"), txt = el("span");
+      less.disabled = at <= 0; more.disabled = at >= list.length - 1;
+      less.setAttribute("aria-label", "Bot armor: less"); more.setAttribute("aria-label", "Bot armor: more");
+      txt.append(el("b", "", list[at][1]), el("small", "", "Bot armor"));
+      mid.append(txt); row.append(less, mid, more);
+      if (now !== "default") row.classList.add("is-changed");
+      row.title = tips[now];
+      out.push(row);
     }
     if (trackCodes.has(g.code)) { // tracking-settings-v1
       const kind = trackCodes.get(g.code), ring = kind === "ring";
@@ -866,6 +886,7 @@
     if (a === "rename") return rename(g);
     if (a === "len") { const p = planOf(g.code), n = Number(val); setTweak(g.code, { seconds: p && n === p.seconds ? 0 : n }); return paintStage(); }
     if (a === "track") { const [k, v] = String(val).split(":"); setTweak(g.code, { [k]: v }); return paintStage(); } // tracking-settings-v1
+    if (a === "armor") { setTweak(g.code, { armor: val }); return paintStage(); } // bot-armor-v1
     if (a === "heads") { const t = tweakOf(g.code); if (t) setTweak(g.code, { heads: !t.heads }); return paintStage(); }
     if (a === "rank") { window.__aimEnemyRank?.set(g.code, val); return paintStage(); }
     if (a === "bots") { const p = window.__aimRushPicks?.get(g.code); if (p) window.__aimRushPicks.change(g.code, { bots: p.bots + Number(val) }); return paintStage(); }
