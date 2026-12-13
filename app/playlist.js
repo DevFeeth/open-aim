@@ -711,6 +711,6 @@
 
   window.__aimPlaylist = {
     open, add, start, stop, get live() { return live; },
-    lobby: { count: () => all().length, tabs: () => [], rows, selected: () => current()?.id || "", select: choose, step, create: () => create(), stage, act, play },
+    lobby: { count: () => all().length + 1 /* warmup-v1: the warm-up is in the list too */, tabs: () => [], rows, selected: () => current()?.id || "", select: choose, step, create: () => create(), stage, act, play },
   };
 })();

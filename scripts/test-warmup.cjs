@@ -23,4 +23,5 @@ test('the warm-up is never saved with your playlists and cannot be changed', () 
   assert.match(source, /const find = \(id\) => \(id === WARMUP\.id \? WARMUP : mine\(\)\.find/);
   assert.doesNotMatch(source, /saveMine\([^)]*WARMUP/);
   assert.match(source, /if \(p\.ro && val !== "start"\) return;/);
+  assert.match(source, /count: \(\) => all\(\)\.length \+ 1/, "the Playlists count includes the warm-up");
 });
