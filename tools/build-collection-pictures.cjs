@@ -9,6 +9,8 @@
 //   (realesrgan-x4plus, x4 then brought back to 1024 px wide). The tool is not part of the project: download
 //   realesrgan-ncnn-vulkan-20220424-windows.zip (xinntao/Real-ESRGAN, release v0.2.5.0, with its models folder), then
 //   cd app && npx electron ../tools/build-collection-pictures.cjs --esrgan=C:/path/to/realesrgan-ncnn-vulkan.exe
+// collection-framed-pictures-v3 (13 Dec 2026): when the upscaled official picture exists it is the only source, so every
+//   skin looks the same way; our render or the plain official picture only for skins without one (Half Life Crowbar).
 //   Without --esrgan the pictures are built from the two other sources only (and lose the upscaled ones).
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -75,6 +77,8 @@ async function main() {
       { kind: 'render', file: ours }, { kind: 'official', file: theirs },
       { kind: 'official-ai', file: theirs && upscaled[theirs], width: AI_WIDTH },
     ].filter(x => x.file && fs.existsSync(x.file));
+    // collection-framed-pictures-v3: one style for every skin, the upscaled official picture; the others only without it
+    const ai = sources.find(x => x.kind === 'official-ai'); if (ai) sources.splice(0, sources.length, ai);
     if (!sources.length) throw new Error(`${key}: no picture`);
     const r = await win.webContents.executeJavaScript(`(${FRAME})(${JSON.stringify(sources.map(x => ({ url: dataUrl(x.file), width: x.width })))}, ${MARGIN})`);
     const name = `framed/${w.id}--${s.id}.webp`;
