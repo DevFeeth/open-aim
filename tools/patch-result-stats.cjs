@@ -2,6 +2,10 @@
 // result-details-v1 (13 Dec 2026): the result screen's "detailed" option (quality tiers, Follow-up hits, aim still
 //   moving on the first shot) was never turned on by its only caller. Turn it on, and rename "Shooting while moving",
 //   which measures the crosshair still moving (a flick not finished), not the player walking.
+// still-shots-v1 (13 Dec 2026): "Shots standing still", the share of the run's shots with no movement error (the
+//   blue part of the Shooting error graph, same 0.01 degree rule), so counter-strafing shows up after a drill. Only
+//   counted in drills where the player can move (elsewhere it would always be 100%). Shown on the result screen only;
+//   training history keeps its fixed list of fields.
 //   node tools/patch-result-stats.cjs        patches both copies of OkAdunfX.js
 const fs = require('fs'), path = require('path');
 const FILE = 'OkAdunfX.js';
@@ -9,6 +13,12 @@ const PATCHES = [
   { mark: '/* result-details-v1 */', edits: [
     ['function uM(e,t,n,s=null,a={}){', '/* result-details-v1 */function uM(e,t,n,s=null,a={detailed:!0}){'],
     ['{label:"Shooting while moving"', '{label:"Shooting mid-flick"'],
+  ] },
+  { mark: '/* still-shots-v1 */', edits: [
+    // count, in the run scorer (av): firingDeg is the spray part of spreadDeg, the rest is movement error
+    ['/* iso-orb-hitrate-v1 */l.shots++;', '/* iso-orb-hitrate-v1 */l.shots++;/* still-shots-v1 */e.rules.playerMovable&&typeof E.firingDeg=="number"&&(l.moveShots=(l.moveShots??0)+1,E.spreadDeg-E.firingDeg<=.01&&(l.stillShots=(l.stillShots??0)+1));'],
+    [',avgKillTime:r.avgKillTime}}const dp=8', ',...e.moveShots>0?{stillShotRatio:(e.stillShots??0)/e.moveShots*100}:{},avgKillTime:r.avgKillTime}}const dp=8'],
+    ['tier:c(Bn.followUp,e.followUpHitRate),delta:null,goodSign:1});', 'tier:c(Bn.followUp,e.followUpHitRate),delta:null,goodSign:1});Go(e.stillShotRatio)&&i.push({label:"Shots standing still",value:`${e.stillShotRatio.toFixed(0)}%`,tier:c({dir:1,good:75,great:88,elite:95},e.stillShotRatio),delta:null,goodSign:1});'],
   ] },
 ];
 function transform(s) {
