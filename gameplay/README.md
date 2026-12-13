@@ -14,3 +14,10 @@ After an upstream update, `node tools/sync-gameplay-data.cjs --extract` reads th
 | --- | --- |
 | `damage.json` | Damage per weapon: distance bands (`startMeters`–`endMeters`) with head/body/legs damage. Past the last band the last one applies. `null` = melee (handled elsewhere) |
 | `armor.json` | Player armor: `points`, share of damage it takes (`absorb`), regen shield reserve (`pool`) |
+| `recoil.json` | Recoil and spread without a scope, every weapon: `rate`/`adsRate` (shots per second), `error` (spread), `pitch`/`yaw` (recoil), `recovery`, `yawDir` (side switch), `cam` (share of recoil the camera follows) |
+| `scoped-recoil.json` | The same, when zoomed with a scope (Operator, Marshal, Outlaw, Tour de Force) |
+| `movement-accuracy.json` | Inaccuracy while moving: `move` = one curve per stance, `land` (after a jump), `decay` |
+
+Curves are Unreal curve points `[x, value, interpolation, arriveTangent, leaveTangent]`. In `recoil.json`, x is the
+bullet count; in `movement-accuracy.json`, x is the speed as a fraction of the weapon's run speed. `state` lists 7
+multipliers, one per stance (index 3 is crouched).

@@ -1,0 +1,2028 @@
+{
+  "classic": {
+    "rate": 6.75,
+    "adsRate": null,
+    "error": {
+      "curve": [
+        [0, 0.4, "Cubic", 0, 0],
+        [1, 0.8, "Cubic", 0.042896617, 0.042896625],
+        [3, 1.8, "Constant", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.75, 1, 1, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0, 0],
+        [3, 1, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0, 0, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0.025, "Linear", 0, 0],
+      [4, 0.3, "Linear", 0.38148525, 0.003050931]
+    ],
+    "yawDir": {
+      "baseChance": 0,
+      "mult": [1, 3, 6, 0.5, 0, 6, 1],
+      "timeToSwitch": 0.225,
+      "protected": 0,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0.3,
+    "tapEff": 4,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.8,
+      "followYaw": 0.8,
+      "popPitch": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.025, 0.15, "Linear", -0.037077, -0.037076],
+        [1, 0, "Linear", -0.172203, -0.172203]
+      ],
+      "popYaw": [
+        [0, 0, "Linear", 0, 0],
+        [0.025, 0.15, "Linear", 0, 0],
+        [1, 0, "Linear", 0, 0]
+      ],
+      "pitchMinPop": 5,
+      "pitchMaxPop": 6,
+      "yawMinPop": 0,
+      "yawMaxPop": 6
+    }
+  },
+  "frenzy": {
+    "rate": 10,
+    "adsRate": null,
+    "error": {
+      "curve": [
+        [0, 0.65, "Linear", 0.284624, 0],
+        [1, 0.85, "Linear", 0.025642, 0.540552],
+        [2, 1.05, "Linear", 0.022657, 0.421756],
+        [4, 1.7, "Linear", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.85, 1, 1, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0.91877, 0],
+        [1, 0.4, "Linear", 0, 0],
+        [2, 0.9, "Linear", 2.004429, 2.004429],
+        [4, 5.5, "Cubic", 3.321294, 1.1]
+      ],
+      "state": [1, 1.5, 1.25, 0.85, 1.25, 1.25, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0, 0, "Cubic", 0, 0],
+        [2, 0, "Cubic", 0.002718, 0.002718],
+        [5, 1.25, "Cubic", 0.629561, 0.003051]
+      ],
+      "state": [1, 1.25, 1.25, 0.85, 1.25, 1.25, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 12
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 12
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0.025, "Linear", 0, 0],
+      [5, 0.4, "Linear", 0.38148525, 0.003050931]
+    ],
+    "yawDir": {
+      "baseChance": 0.03,
+      "mult": [1, 1.5, 1.5, 0.67, 1.5, 1.5, 1],
+      "timeToSwitch": 0.25,
+      "protected": 4,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0.45,
+    "tapEff": 3,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.5,
+      "followYaw": 0.5,
+      "popPitch": [
+        [0, 0, "Cubic", 7.689672, 7.689682],
+        [0.05, 0.15, "Cubic", -0.037077, -0.037076],
+        [1, 0, "Cubic", -0.172203, -0.172203]
+      ],
+      "popYaw": [
+        [0, 0, "Cubic", 7.689672, 7.689682],
+        [0.05, 0.15, "Cubic", -0.037077, -0.037076],
+        [1, 0, "Cubic", -0.172203, -0.172203]
+      ],
+      "pitchMinPop": 2.75,
+      "pitchMaxPop": 6,
+      "yawMinPop": 0,
+      "yawMaxPop": 6
+    }
+  },
+  "ghost": {
+    "rate": 6.75,
+    "adsRate": null,
+    "error": {
+      "curve": [
+        [0, 0.3, "Cubic", 0, 0],
+        [1, 0.65, "Cubic", 0.12401753, 0.12401796],
+        [3, 1.65, "Constant", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.75, 1, 1, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0, 0],
+        [5, 2, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0, 0, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0.025, "Linear", 0.08005813, 0],
+      [4, 0.3, "Cubic", 0.1639006, 0.06330748]
+    ],
+    "yawDir": {
+      "baseChance": 0,
+      "mult": [1, 3, 6, 0.5, 0, 6, 1],
+      "timeToSwitch": 0.225,
+      "protected": 0,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0.3,
+    "tapEff": 4,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.8,
+      "followYaw": 0.8,
+      "popPitch": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.025, 0.15, "Linear", -0.037077, -0.037076],
+        [1, 0, "Cubic", -0.172203, -0.172203]
+      ],
+      "popYaw": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.025, 0.15, "Linear", -0.037077, -0.037076],
+        [1, 0, "Cubic", -0.172203, -0.172203]
+      ],
+      "pitchMinPop": 8,
+      "pitchMaxPop": 6,
+      "yawMinPop": 0,
+      "yawMaxPop": 6
+    }
+  },
+  "headhunter": {
+    "rate": 4,
+    "adsRate": 0.9,
+    "error": {
+      "curve": [
+        [0, 0.25, "Linear", 0, 0],
+        [0.075, 1.5, "Linear", 0, 0],
+        [0.1, 3, "Constant", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.75, 1, 1, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0],
+      "adsCurve": [
+        [0, 0, "Cubic", 0, 0],
+        [1, 1.1, "Cubic", 0.104378, 0.104379],
+        [2, 2.75, "Constant", 0, 0]
+      ]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0, 0],
+        [1, 1, "Linear", 0, 0],
+        [2, 2, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0, 0, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 200, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 200, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0.025, "Linear", 0.05988054, 0],
+      [2, 0.25, "Linear", 0.6412872, 0.6412862],
+      [3, 0.5, "Linear", 0, 0]
+    ],
+    "yawDir": {
+      "baseChance": 0,
+      "mult": [1, 3, 6, 0.5, 0, 6, 1],
+      "timeToSwitch": 0.225,
+      "protected": 0,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0.5,
+    "tapEff": 2.25,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.8,
+      "followYaw": 0.8,
+      "popPitch": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.025, 0.5, "Linear", -0.037077, -0.037076],
+        [1, 0, "Linear", -0.172203, -0.172203]
+      ],
+      "popYaw": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.025, 0.25, "Linear", -0.037077, -0.037076],
+        [1, 0, "Linear", -0.172203, -0.172203]
+      ],
+      "pitchMinPop": 8,
+      "pitchMaxPop": 6,
+      "yawMinPop": 0,
+      "yawMaxPop": 6
+    },
+    "adsTapEff": 10
+  },
+  "bladestorm": {
+    "rate": 5.988023952095808,
+    "adsRate": null,
+    "error": {
+      "curve": [
+        [0, 0, "Linear", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.75, 1, 1, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0],
+      "adsCurve": [
+        [0, 0, "Linear", 0, 0]
+      ]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0, 0],
+        [1, 1, "Linear", 0, 0],
+        [2, 2, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0, 0, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0.025, "Linear", 0.05988054, 0],
+      [2, 0.25, "Linear", 0.6412872, 0.6412862],
+      [3, 0.5, "Linear", 0, 0]
+    ],
+    "yawDir": {
+      "baseChance": 0,
+      "mult": [1, 3, 6, 0.5, 0, 6, 1],
+      "timeToSwitch": 0.225,
+      "protected": 0,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0.5,
+    "tapEff": 1000,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.8,
+      "followYaw": 0.8,
+      "popPitch": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.025, 0.5, "Linear", -0.037077, -0.037076],
+        [1, 0, "Linear", -0.172203, -0.172203]
+      ],
+      "popYaw": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.025, 0.25, "Linear", -0.037077, -0.037076],
+        [1, 0, "Linear", -0.172203, -0.172203]
+      ],
+      "pitchMinPop": 8,
+      "pitchMaxPop": 6,
+      "yawMinPop": 0,
+      "yawMaxPop": 6
+    }
+  },
+  "sheriff": {
+    "rate": 4,
+    "adsRate": null,
+    "error": {
+      "curve": [
+        [0, 0.25, "Cubic", 0, 0],
+        [1, 1.1, "Cubic", 0.1043778, 0.10437854],
+        [2, 2.75, "Constant", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.75, 1, 1, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0, 0],
+        [1, 1, "Linear", 0, 0],
+        [2, 2, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0, 0, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0.025, "Linear", 0.05988054, 0],
+      [2, 0.25, "Linear", 0.6412872, 0.6412862],
+      [3, 0.5, "Linear", 0, 0]
+    ],
+    "yawDir": {
+      "baseChance": 0,
+      "mult": [1, 3, 6, 0.5, 0, 6, 1],
+      "timeToSwitch": 0.225,
+      "protected": 0,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0.5,
+    "tapEff": 2,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.8,
+      "followYaw": 0.8,
+      "popPitch": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.025, 0.5, "Linear", -0.037077, -0.037076],
+        [1, 0, "Linear", -0.172203, -0.172203]
+      ],
+      "popYaw": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.025, 0.25, "Linear", -0.037077, -0.037076],
+        [1, 0, "Linear", -0.172203, -0.172203]
+      ],
+      "pitchMinPop": 8,
+      "pitchMaxPop": 6,
+      "yawMinPop": 0,
+      "yawMaxPop": 6
+    }
+  },
+  "stinger": {
+    "rate": 16,
+    "adsRate": null,
+    "error": {
+      "curve": [
+        [0, 0.65, "Linear", 0, 0],
+        [6, 1.5, "Linear", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.85, 1, 1, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Cubic", -0.044512924, 0.32547274],
+        [6, 5, "Cubic", 1.7981387, 2.0674584],
+        [11, 9, "Cubic", 0.064387634, 0.016136527]
+      ],
+      "state": [1, 1.25, 1.25, 0.85, 1.25, 1.25, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0, 0, "Cubic", 0, 0],
+        [10, 1.5, "Cubic", 0.125059, 0.125059]
+      ],
+      "state": [1, 1.25, 1.25, 0.85, 1.25, 1.25, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 12
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 12
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0.025, "Linear", 0, 0],
+      [4, 0.45, "Cubic", 0, 0.003050931]
+    ],
+    "yawDir": {
+      "baseChance": 0.07,
+      "mult": [1, 1.5, 1.5, 0.67, 1.5, 1.5, 1],
+      "timeToSwitch": 0.37,
+      "protected": 3,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0.45,
+    "tapEff": 1,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.5,
+      "followYaw": 0.5,
+      "popPitch": [
+        [0, 0, "Cubic", 7.689672, 7.689682],
+        [0.05, 0.15, "Cubic", -0.037077, -0.037076],
+        [1, 0, "Cubic", -0.172203, -0.172203]
+      ],
+      "popYaw": [
+        [0, 0, "Cubic", 7.689672, 7.689682],
+        [0.05, 0.15, "Cubic", -0.037077, -0.037076],
+        [1, 0, "Cubic", -0.172203, -0.172203]
+      ],
+      "pitchMinPop": 4,
+      "pitchMaxPop": 6,
+      "yawMinPop": 0,
+      "yawMaxPop": 6
+    }
+  },
+  "spectre": {
+    "rate": 13.333,
+    "adsRate": 0.9,
+    "error": {
+      "curve": [
+        [0, 0.4, "Cubic", 0, 0],
+        [2, 0.85, "Cubic", 0.003532, 0.003533],
+        [5, 1.05, "Cubic", -0.002248, -0.002248],
+        [7, 1.4, "Linear", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.85, 1, 1, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [-0.15, -0.15, -0.15, -0.15, -0.15, -0.15, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0, 0],
+        [1, 0.15, "Linear", 0, 0],
+        [2, 0.5, "Linear", 0, 0],
+        [9, 5, "Cubic", 0.188712, 0.188712],
+        [11, 5.4, "Cubic", 0.015345, 0.015345]
+      ],
+      "state": [1, 1.8, 1.5, 0.85, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0, 0, "Cubic", -0.000872, -0.005054],
+        [6, 0, "Cubic", 0.00102, -0.003765],
+        [13, 1.25, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.85, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 12
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 12
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0.025, "Linear", 0, 0],
+      [8, 0.45, "Cubic", 0, 0.003050931]
+    ],
+    "yawDir": {
+      "baseChance": 0.06,
+      "mult": [1, 1.5, 1.5, 0.67, 1.5, 1.5, 1],
+      "timeToSwitch": 0.28,
+      "protected": 5,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0.45,
+    "tapEff": 3,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.5,
+      "followYaw": 0.5,
+      "popPitch": [
+        [0, 0, "Cubic", 7.689672, 7.689682],
+        [0.05, 0.15, "Cubic", -0.037077, -0.037076],
+        [1, 0, "Cubic", -0.172203, -0.172203]
+      ],
+      "popYaw": [
+        [0, 0, "Cubic", 7.689672, 7.689682],
+        [0.05, 0.15, "Cubic", -0.037077, -0.037076],
+        [1, 0, "Cubic", -0.172203, -0.172203]
+      ],
+      "pitchMinPop": 4,
+      "pitchMaxPop": 6,
+      "yawMinPop": 0,
+      "yawMaxPop": 6
+    }
+  },
+  "bulldog": {
+    "rate": 10,
+    "adsRate": null,
+    "error": {
+      "curve": [
+        [0, 0.3, "Cubic", 0, 0],
+        [1, 0.4, "Cubic", 0.271653, 0],
+        [2, 0.5, "Linear", 0.333979, 0.208333],
+        [6, 1.25, "Linear", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.85, 1, 1, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0, 0],
+        [1, 0.35, "Linear", 0, 0],
+        [2, 0.8, "Linear", 1.102639, 1.102628],
+        [7, 5.5, "Cubic", 0.561477, 0.353354],
+        [9.227225, 6.080168, "Cubic", 0.030959, 0.019867],
+        [11.784567, 5.817735, "Cubic", 0.064654, 0.064654],
+        [14.013415, 6.389614, "Cubic", 0.030937, 0.030937],
+        [16.50917, 5.963898, "Cubic", 0.031014, 0.031014],
+        [18.588966, 6.531519, "Cubic", 0.043321, 0.043321],
+        [20.876743, 6.153105, "Cubic", 0.047881, 0.047881],
+        [22.540579, 6.720726, "Cubic", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.85, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0, 0, "Cubic", 0, 0],
+        [2, 0.1, "Cubic", 0.098396, 0.098396],
+        [5, 0.5, "Cubic", -0.229625, -0.229625],
+        [9, -1.507375, "Cubic", -0.336371, -0.336371],
+        [11.901412, -1.821437, "Cubic", -0.023869, -0.023869],
+        [14.847901, -1.646958, "Cubic", 0, 0],
+        [17.79439, -1.821437, "Cubic", 0.003505, 0.003505],
+        [19.82645, -1.62951, "Cubic", 0.001393, 0.001393],
+        [21.94647, -1.815654, "Cubic", -0.011877, -0.011877],
+        [24.107634, -1.680358, "Cubic", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.85, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 12
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 12
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0.02, "Linear", 0.705019, 0],
+      [4, 0.35, "Linear", 0, 0]
+    ],
+    "yawDir": {
+      "baseChance": 0.1,
+      "mult": [1, 1.5, 1.5, 0.67, 1.5, 1.5, 1],
+      "timeToSwitch": 0.6,
+      "protected": 6,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0.35,
+    "tapEff": 3,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.5,
+      "followYaw": 0.5,
+      "popPitch": [
+        [0, 0, "Linear", 0, 0],
+        [0.01, 0.15, "Cubic", -0.059356, -0.059356],
+        [1, 0, "Cubic", -0.2993582, -0.29936376]
+      ],
+      "popYaw": [
+        [0, 0, "Linear", 0, 0],
+        [0.01, 0.15, "Cubic", -0.059356, -0.059356],
+        [1, 0, "Cubic", -0.2993582, -0.29936376]
+      ],
+      "pitchMinPop": 5,
+      "pitchMaxPop": 7,
+      "yawMinPop": 0,
+      "yawMaxPop": 2
+    }
+  },
+  "warden": {
+    "rate": 7,
+    "adsRate": null,
+    "error": {
+      "curve": [
+        [0, 0.15, "Cubic", 0, 0.09206375],
+        [1, 0.2, "Linear", 0, 0],
+        [2, 0.5, "Cubic", 0.2125, 0.08114728],
+        [5, 1, "Linear", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.85, 1, 1, 1],
+      "adsMult": [1.15, 1.15, 1.15, 1.15, 1.15, 1.15, 1],
+      "adsAdd": [-0.13, -0.13, -0.13, -0.13, -0.13, -0.13, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0, 0],
+        [1, 0.6, "Linear", 0, 0],
+        [2, 1.5, "Linear", 0, 0],
+        [3, 2.5, "Linear", 0, 0],
+        [4, 3.75, "Linear", 0, 0],
+        [6, 6, "Cubic", 0.85714287, 0.85714287],
+        [7.5, 6.75, "Linear", 0, 0],
+        [8.773702, 7.455394, "Cubic", 0.44616514, 0.44616514],
+        [10.48918, 8.083668, "Cubic", 0.019690927, 0.019690927],
+        [12.802314, 7.534721, "Cubic", 0.018103043, 0.018103043],
+        [14.871182, 8.162995, "Cubic", 0.049517445, 0.049517445],
+        [17.608381, 7.772705, "Cubic", 0.04025254, 0.04025254],
+        [19.819836, 8.362191, "Cubic", 0.034534954, 0.034534954],
+        [22.202414, 7.93136, "Cubic", 0.089791, 0.089791]
+      ],
+      "state": [1, 1.5, 1.5, 0.85, 1.5, 1.5, 1],
+      "adsMult": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0, 0, "Cubic", 0.009512, 0.009512],
+        [3, 0.15, "Cubic", 0.113663, 0.113663],
+        [8.357543, 1.3373636, "Cubic", 0.09143004, 0.09143004],
+        [15.310655, 1.2755636, "Cubic", 0.008836789, 0.008836789],
+        [17.525127, 1.4183756, "Cubic", 0, 0],
+        [19.66642, 1.2755636, "Cubic", 0.008243046, 0.008243046],
+        [22.16563, 1.4566275, "Cubic", -0.003875304, -0.003875304],
+        [24.411346, 1.2571756, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.85, 1.5, 1.5, 1],
+      "adsMult": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 12
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 12
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0.025, "Linear", 0.2210704, 0],
+      [2, 0.15, "Linear", 0, 0],
+      [5, 0.4, "Linear", 0, 0]
+    ],
+    "yawDir": {
+      "baseChance": 0.07,
+      "mult": [1, 1.5, 1.5, 0.67, 1.5, 1.5, 1],
+      "timeToSwitch": 0.6,
+      "protected": 3,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0.4,
+    "tapEff": 9,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.5,
+      "followYaw": 0.5,
+      "popPitch": [
+        [0, 0, "Linear", 0, 0],
+        [0.01, 0.25, "Cubic", -0.059356, -0.059356],
+        [1, 0, "Cubic", -0.520864, -0.520874]
+      ],
+      "popYaw": [
+        [0, 0, "Linear", 0, 0],
+        [0.01, 0.25, "Cubic", -0.059933, -0.059933],
+        [1, 0, "Cubic", -0.598185, -0.598196]
+      ],
+      "pitchMinPop": 4,
+      "pitchMaxPop": 6,
+      "yawMinPop": 0,
+      "yawMaxPop": 2
+    }
+  },
+  "bandit": {
+    "rate": 5.1,
+    "adsRate": null,
+    "error": {
+      "curve": [
+        [0, 0.275, "Cubic", 0, 0],
+        [1, 0.55, "Cubic", 0.12401753, 0.12401796],
+        [2, 0.9, "Linear", 0, 0],
+        [3, 2, "Constant", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.75, 1, 1, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0, 0],
+        [1, 0.55, "Linear", 0, 0],
+        [2, 1, "Linear", 0, 0],
+        [4, 3, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0, 0, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0.025, "Linear", 0.059881, 0],
+      [4, 0.4, "Linear", 0, 0]
+    ],
+    "yawDir": {
+      "baseChance": 0,
+      "mult": [1, 3, 6, 0.5, 0, 6, 1],
+      "timeToSwitch": 0.225,
+      "protected": 0,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0.4,
+    "tapEff": 4,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.8,
+      "followYaw": 0.8,
+      "popPitch": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.05, 0.3, "Linear", -0.037077, -0.037076],
+        [1, 0, "Cubic", -0.172203, -0.172203]
+      ],
+      "popYaw": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.05, 0.15, "Linear", -0.037077, -0.037076],
+        [1, 0, "Cubic", -0.172203, -0.172203]
+      ],
+      "pitchMinPop": 5.75,
+      "pitchMaxPop": 8,
+      "yawMinPop": 0,
+      "yawMaxPop": 6
+    }
+  },
+  "guardian": {
+    "rate": 5.25,
+    "adsRate": null,
+    "error": {
+      "curve": [
+        [0, 0.1, "Constant", 0, 0],
+        [1, 0.3, "Constant", 0, 0],
+        [2, 1.1, "Constant", 0, 0],
+        [3, 1.6, "Linear", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.85, 1, 1, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [-0.1, -0.1, -0.1, -0.1, -0.1, -0.1, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0.001026, 0],
+        [1, 0.25, "Linear", 0, 0],
+        [2, 1, "Linear", 0, 0],
+        [6, 5, "Cubic", 1.812654, 2.720934]
+      ],
+      "state": [1, 1.5, 1.5, 0.85, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0, 0, "Cubic", -0.009726, -0.009726],
+        [2, -0.1, "Cubic", -0.141965, -0.141965],
+        [7, -1.25, "Cubic", -0.116267, -0.116267]
+      ],
+      "state": [1, 1.5, 1.5, 0.85, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 12
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 12
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0.05, "Linear", 0.01929105, 0],
+      [3, 0.295, "Linear", 0.0026868284, 0.0026868277]
+    ],
+    "yawDir": {
+      "baseChance": 0.085,
+      "mult": [1, 1.5, 1.5, 0.67, 1.5, 1.5, 1],
+      "timeToSwitch": 0.2,
+      "protected": 3,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0.295,
+    "tapEff": 10,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.5,
+      "followYaw": 0.5,
+      "popPitch": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.025, 0.15, "Linear", -0.037077, -0.037076],
+        [1, 0, "Linear", -0.172203, -0.172203]
+      ],
+      "popYaw": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.025, 0.15, "Linear", -0.037077, -0.037076],
+        [1, 0, "Linear", -0.172203, -0.172203]
+      ],
+      "pitchMinPop": 8,
+      "pitchMaxPop": 8,
+      "yawMinPop": 0,
+      "yawMaxPop": 6
+    }
+  },
+  "phantom": {
+    "rate": 11,
+    "adsRate": 0.9,
+    "error": {
+      "curve": [
+        [0, 0.2, "Cubic", 0, -0.0020008478],
+        [1, 0.28, "Cubic", 0.12040161, 0],
+        [2, 0.36, "Linear", 0.221866, 0.056994],
+        [4, 0.9, "Linear", 0.161359, 0.161359]
+      ],
+      "state": [1, 1, 1, 0.85, 1, 1, 1],
+      "adsMult": [1.15, 1.15, 1.15, 1.15, 1.15, 1.15, 1],
+      "adsAdd": [-0.12, -0.12, -0.12, -0.12, -0.12, -0.12, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0, 0],
+        [1, 0.3, "Linear", 0, 0],
+        [2, 0.7, "Linear", 0, 0],
+        [7, 6.4, "Linear", 1.15, 1.15],
+        [9.084079, 6.76651, "Cubic", 0.01393, 0.01393],
+        [12.301169, 6.473848, "Cubic", 0.03172, 0.03172],
+        [15.277642, 6.962973, "Cubic", 0.033739, 0.033739],
+        [18.204483, 6.67302, "Cubic", 0.027519, 0.027519],
+        [21.131323, 7.124058, "Cubic", 0.004921, 0.004921],
+        [24.751362, 6.705236, "Cubic", -0.004753, -0.004753],
+        [27.909271, 7.091841, "Cubic", 0, 0]
+      ],
+      "state": [1, 1.8, 1.5, 0.85, 1.5, 1.5, 1],
+      "adsMult": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0, 0, "Cubic", 0, 0],
+        [3.162547, 0.092009, "Cubic", 0.089954, 0.089954],
+        [13, 1.8, "Cubic", 0.015672, 0.015672],
+        [15.560752, 1.737271, "Cubic", 0.006799, 0.006799],
+        [18.188063, 1.835275, "Cubic", -0.007153, -0.007153],
+        [20.337116, 1.703107, "Cubic", -0.007816, -0.007816],
+        [22.00655, 1.80543, "Cubic", -0.001113, -0.001113],
+        [24.02462, 1.699001, "Cubic", 0.004639, 0.004639],
+        [26.214357, 1.824951, "Cubic", 0.003747, 0.003747],
+        [28.092781, 1.714246, "Cubic", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.85, 1.5, 1.5, 1],
+      "adsMult": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 12
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 12
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0.02, "Linear", 0.70501876, 0],
+      [4, 0.35, "Linear", 0, 0]
+    ],
+    "yawDir": {
+      "baseChance": 0.1,
+      "mult": [1, 1.5, 1.5, 0.67, 1.5, 1.5, 1],
+      "timeToSwitch": 0.6,
+      "protected": 8,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0.35,
+    "tapEff": 4,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.5,
+      "followYaw": 0.5,
+      "adsFollowPitch": 0.8,
+      "adsFollowYaw": 0.8,
+      "popPitch": [
+        [0, 0, "Linear", 0, 0],
+        [0.01, 0.15, "Cubic", -0.059356, -0.059356],
+        [1, 0, "Cubic", -0.2993582, -0.29936376]
+      ],
+      "popYaw": [
+        [0, 0, "Linear", 0, 0],
+        [0.01, 0.15, "Cubic", -0.059356, -0.059356],
+        [1, 0, "Cubic", -0.2993582, -0.29936376]
+      ],
+      "pitchMinPop": 5,
+      "pitchMaxPop": 6,
+      "yawMinPop": 0,
+      "yawMaxPop": 2
+    }
+  },
+  "vandal": {
+    "rate": 9.75,
+    "adsRate": 0.9,
+    "error": {
+      "curve": [
+        [0, 0.25, "Cubic", 0, 0],
+        [1, 0.3, "Cubic", 0.181966, -0.000834],
+        [2, 0.35, "Linear", 0.181869, 0.181869],
+        [5, 1, "Linear", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.85, 1, 1, 1],
+      "adsMult": [1.15, 1.15, 1.15, 1.15, 1.15, 1.15, 1],
+      "adsAdd": [-0.13, -0.13, -0.13, -0.13, -0.13, -0.13, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0, 0],
+        [1, 0.4, "Linear", 0, 0],
+        [2, 0.9, "Linear", 0, 0],
+        [7, 7.6, "Cubic", 0.967771, 0.967771],
+        [8.773702, 7.455394, "Cubic", 0.138619, 0.138619],
+        [10.48918, 8.083668, "Cubic", 0.019691, 0.019691],
+        [12.802314, 7.534721, "Cubic", 0.018103, 0.018103],
+        [14.871182, 8.162995, "Cubic", 0.049517, 0.049517],
+        [17.608381, 7.772705, "Cubic", 0.040253, 0.040253],
+        [19.819836, 8.362191, "Cubic", 0.034535, 0.034535],
+        [22.202414, 7.93136, "Cubic", 0.089791, 0.089791]
+      ],
+      "state": [1, 1.8, 1.5, 0.85, 1.5, 1.5, 1],
+      "adsMult": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0, 0, "Cubic", 0.009512, 0.009512],
+        [3, 0.15, "Cubic", 0.113663, 0.113663],
+        [12.352562, 2, "Cubic", 0.149601, 0.149601],
+        [14.953112, 1.9382, "Cubic", 0.016825, 0.016825],
+        [17.167585, 2.081012, "Cubic", 0, 0],
+        [19.308876, 1.9382, "Cubic", 0.008243, 0.008243],
+        [21.808086, 2.119264, "Cubic", -0.003875, -0.003875],
+        [24.053804, 1.919812, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.85, 1.5, 1.5, 1],
+      "adsMult": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 12
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 12
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0.025, "Linear", 0.2210704, 0],
+      [6, 0.375, "Linear", 0, 0]
+    ],
+    "yawDir": {
+      "baseChance": 0.1,
+      "mult": [1, 1.5, 1.5, 0.67, 1.5, 1.5, 1],
+      "timeToSwitch": 0.6,
+      "protected": 6,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0.375,
+    "tapEff": 6,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.5,
+      "followYaw": 0.5,
+      "adsFollowPitch": 0.8,
+      "adsFollowYaw": 0.8,
+      "popPitch": [
+        [0, 0, "Linear", 0, 0],
+        [0.01, 0.15, "Cubic", -0.059356, -0.059356],
+        [1, 0, "Cubic", -0.2993582, -0.29936376]
+      ],
+      "popYaw": [
+        [0, 0, "Linear", 0, 0],
+        [0.01, 0.15, "Cubic", -0.059356, -0.059356],
+        [1, 0, "Cubic", -0.2993582, -0.29936376]
+      ],
+      "pitchMinPop": 5,
+      "pitchMaxPop": 7,
+      "yawMinPop": 0,
+      "yawMaxPop": 2
+    }
+  },
+  "ares": {
+    "rate": 13,
+    "adsRate": null,
+    "error": {
+      "curve": [
+        [0, 1, "Linear", 0, 0],
+        [12, 0.7, "Constant", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.6, 1, 1, 1],
+      "adsMult": [1.15, 1.15, 1.15, 1.15, 1.15, 1.15, 1],
+      "adsAdd": [-0.25, -0.25, -0.25, -0.25, -0.25, -0.25, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Cubic", 0, 0.8445474],
+        [9, 6, "Cubic", 0.038696185, 0.6099687],
+        [19, 8, "Cubic", 0.14375411, 0.4424969],
+        [29, 10, "Cubic", -0.004966777, 0.59584504],
+        [39, 12, "Cubic", 0.08957617, 0.23691355],
+        [47, 13, "Linear", 0, 0]
+      ],
+      "state": [1, 1.4, 1.4, 0.6, 1.4, 1.4, 1],
+      "adsMult": [1, 1, 1, 0.7, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0.2, 0, "Linear", 0, 0],
+        [6, 0, "Cubic", 0.002063, 0.002063],
+        [10, 1.5, "Cubic", 0.075515054, 0.07551541],
+        [15, 1.85, "Cubic", 0.042321, 0.042322],
+        [20, 1.95, "Cubic", 0, -0.001175],
+        [27.699385, 2.4, "Cubic", -0.017405745, -0.017405394],
+        [44, 2.75, "Cubic", 0.002192322, 0.0021925943]
+      ],
+      "state": [1, 1.4, 1.4, 0.6, 1.4, 1.4, 1],
+      "adsMult": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 2
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 2
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0.025, "Linear", 0, 0],
+      [5, 0.65, "Linear", 0.38148525, 0.003050931]
+    ],
+    "yawDir": {
+      "baseChance": 0.05,
+      "mult": [1, 1.5, 1.5, 0.67, 1.5, 1.5, 1],
+      "timeToSwitch": 1,
+      "protected": 6,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0.65,
+    "tapEff": 1,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.5,
+      "followYaw": 0.5,
+      "popPitch": [
+        [0, 0, "Cubic", 7.689672, 7.689682],
+        [0.05, 0.125, "Cubic", -0.037077, -0.037076],
+        [1, 0, "Cubic", -0.172203, -0.172203]
+      ],
+      "popYaw": [
+        [0, 0, "Cubic", 7.689672, 7.689682],
+        [0.05, 0.125, "Cubic", -0.037077, -0.037076],
+        [1, 0, "Cubic", -0.172203, -0.172203]
+      ],
+      "pitchMinPop": 6,
+      "pitchMaxPop": 6,
+      "yawMinPop": 0,
+      "yawMaxPop": 6
+    }
+  },
+  "odin": {
+    "rate": 12,
+    "adsRate": null,
+    "error": {
+      "curve": [
+        [0, 0.8, "Cubic", 0.018226799, 0.0182268],
+        [35, 1.1, "Linear", 0.0025871603, 0.008415694],
+        [75, 1.3, "Cubic", 0.0010534507, 0.0010534574]
+      ],
+      "state": [1, 1, 1, 0.6, 1, 1, 1],
+      "adsMult": [1.15, 1.15, 1.15, 1.15, 1.15, 1.15, 1],
+      "adsAdd": [-0.13, -0.13, -0.13, -0.13, -0.13, -0.13, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0, 0],
+        [1, 0.35, "Linear", 0, 0],
+        [2, 1, "Linear", 0, 0],
+        [11.80164, 8.143941, "Cubic", 0.545127, 0.545127],
+        [27.388416, 11.5, "Cubic", 0.29429504, 0.2942937],
+        [35, 13, "Cubic", 0.028571, 0.028571],
+        [44, 15, "Cubic", -0.0094380295, -0.009438597],
+        [55, 15.75, "Linear", 0, 0],
+        [65.02162, 16.2, "Cubic", -0.029497745, -0.029497067],
+        [75, 17, "Cubic", 0.03686451, 0.03686433]
+      ],
+      "state": [1, 1.4, 1.4, 0.6, 1.4, 1.4, 1],
+      "adsMult": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0, 0, "Linear", 0, 0],
+        [1, 0, "Cubic", 0.041593328, 0.04159364],
+        [9, 1.65, "Cubic", 0.175039, 0.086664654],
+        [16.4052, 1.8, "Cubic", 0.003042, 0.003042],
+        [25.195143, 2.5, "Cubic", 0.004751, 0.004751],
+        [32.062286, 2, "Cubic", 0, 0],
+        [38.89618, 2.75, "Cubic", 0.0057793865, 0.005779189],
+        [47.573505, 2.6, "Cubic", 0.010528518, 0.010528274],
+        [54.02588, 3.5, "Cubic", 0.01295, 0.01295],
+        [63.370693, 3.15, "Cubic", -0.000157, -0.000157],
+        [70.71304, 3.75, "Cubic", -0.042722374, -0.042722378]
+      ],
+      "state": [1, 1.4, 1.4, 0.6, 1.4, 1.4, 1],
+      "adsMult": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 2
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 1,
+      "inc": 2
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0.025, "Linear", 0, 0],
+      [6, 0.65, "Linear", 0.38148525, 0.003050931]
+    ],
+    "yawDir": {
+      "baseChance": 0.05,
+      "mult": [1, 1.5, 1.5, 0.67, 1.5, 1.5, 1],
+      "timeToSwitch": 1,
+      "protected": 6,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0.65,
+    "tapEff": 1,
+    "tapDeduct": 0.05,
+    "cam": {
+      "followPitch": 0.5,
+      "followYaw": 0.5,
+      "popPitch": [
+        [0, 0, "Cubic", 7.689672, 7.689682],
+        [0.05, 0.125, "Cubic", -0.037077, -0.037076],
+        [1, 0, "Cubic", -0.172203, -0.172203]
+      ],
+      "popYaw": [
+        [0, 0, "Cubic", 7.689672, 7.689682],
+        [0.05, 0.125, "Cubic", -0.037077, -0.037076],
+        [1, 0, "Cubic", -0.172203, -0.172203]
+      ],
+      "pitchMinPop": 6.5,
+      "pitchMaxPop": 6,
+      "yawMinPop": 0,
+      "yawMaxPop": 6
+    }
+  },
+  "shorty": {
+    "rate": 3,
+    "adsRate": null,
+    "error": {
+      "curve": [
+        [0, 4, "Linear", 0, 0],
+        [0.1, 4.5, "Linear", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.85, 1, 1, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitch": {
+      "curve": [],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "errorPowers": [1, 1, 1, 1, 1, 1, 1],
+    "incInterp": "QuadraticEaseOut",
+    "recInterp": "QuadraticEaseOut",
+    "recoveryEnabled": true,
+    "recovery": [],
+    "yawDir": {
+      "baseChance": 0.03,
+      "mult": [1, 3, 6, 0.5, 0, 6, 1],
+      "timeToSwitch": 0.225,
+      "protected": 0,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0,
+    "tapEff": 1000,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0,
+      "followYaw": 0,
+      "popPitch": [
+        [0, 0, "Cubic", 7.689672, 7.689682],
+        [0.05, 2, "Cubic", -0.037077, -0.037076],
+        [1, 0, "Cubic", -0.172203, -0.172203]
+      ],
+      "popYaw": [
+        [0, 0, "Cubic", 7.689672, 7.689682],
+        [0.05, 0.2, "Cubic", -0.037077, -0.037076],
+        [1, 0, "Cubic", -0.172203, -0.172203]
+      ],
+      "pitchMinPop": 1.75,
+      "pitchMaxPop": 6,
+      "yawMinPop": 0,
+      "yawMaxPop": 6
+    }
+  },
+  "bucky": {
+    "rate": 1.1,
+    "adsRate": null,
+    "error": {
+      "curve": [
+        [0, 3, "Linear", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.85, 1, 1, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "errorPowers": [1, 1, 1, 1, 1, 1, 1],
+    "incInterp": "QuadraticEaseOut",
+    "recInterp": "QuadraticEaseOut",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0.01, "Linear", 0, 0]
+    ],
+    "yawDir": {
+      "baseChance": 0.03,
+      "mult": [1, 3, 6, 0.5, 0, 6, 1],
+      "timeToSwitch": 0.225,
+      "protected": 0,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0,
+    "tapEff": 1000,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0,
+      "followYaw": 0,
+      "popPitch": [
+        [0, 0, "Linear", 0, 0],
+        [0.01, 2.75, "Cubic", -0.0013172637, -0.0013172657],
+        [0.25, 0, "Cubic", -22.122484, -22.122763]
+      ],
+      "popYaw": [
+        [0, 0, "Linear", 0, 0],
+        [0.01, 0.4, "Cubic", -0.0013172637, -0.0013172657],
+        [0.25, 0, "Cubic", -2.949155, -2.9492536]
+      ],
+      "pitchMinPop": 0,
+      "pitchMaxPop": 6,
+      "yawMinPop": 0,
+      "yawMaxPop": 6
+    }
+  },
+  "judge": {
+    "rate": 3.5,
+    "adsRate": null,
+    "error": {
+      "curve": [
+        [0, 2.5, "Cubic", 0, 0],
+        [1, 3, "Cubic", 0.0010438462, 0.0010438464],
+        [2, 3.5, "Cubic", 0.0060221124, 0.0060221115],
+        [3, 4, "Linear", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.85, 1, 1, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0, 0],
+        [3, 5, "Cubic", 0.9, 0.9],
+        [4, 6, "Cubic", 0.010658, 0.010658],
+        [6, 5, "Cubic", 0.112334, 0.112334],
+        [7, 6.25, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0, 0, "Cubic", 1.162071, 1.162071],
+        [2, 2.5, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "errorPowers": [1, 1, 1, 1, 1, 1, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0.025, "Linear", 0, 0],
+      [4, 0.4, "Cubic", 0, 0.003050931]
+    ],
+    "yawDir": {
+      "baseChance": 0.1,
+      "mult": [1, 4, 6, 0.5, 0, 6, 1],
+      "timeToSwitch": 0.175,
+      "protected": 0,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0.4,
+    "tapEff": 4,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.8,
+      "followYaw": 0,
+      "popPitch": [
+        [0, 0, "Cubic", 7.689672, 7.689682],
+        [0.05, 0.15, "Cubic", -0.037077, -0.037076],
+        [1, 0, "Cubic", -0.172203, -0.172203]
+      ],
+      "popYaw": [
+        [0, 0, "Cubic", 7.689672, 7.689682],
+        [0.05, 0.15, "Cubic", -0.037077, -0.037076],
+        [1, 0, "Cubic", -0.172203, -0.172203]
+      ],
+      "pitchMinPop": 0,
+      "pitchMaxPop": 6,
+      "yawMinPop": 0,
+      "yawMaxPop": 6
+    }
+  },
+  "tourdeforce": {
+    "rate": 0.9,
+    "adsRate": null,
+    "error": {
+      "curve": [
+        [0, 5, "Linear", 0, 0],
+        [0.35, 5.25, "Linear", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.9, 1, 1, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0, 0, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0, "Linear", 0, 0]
+    ],
+    "yawDir": {
+      "baseChance": 0.03,
+      "mult": [1, 3, 6, 0.5, 0, 6, 1],
+      "timeToSwitch": 0.225,
+      "protected": 0,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0,
+    "tapEff": 1000,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.5,
+      "followYaw": 0.5,
+      "popPitch": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.025, 1.25, "Linear", -0.7311652, -0.73116446],
+        [1, 0, "Linear", 0.17380105, 0.1738018]
+      ],
+      "popYaw": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.025, 0.75, "Linear", -0.731165, -0.731164],
+        [1, 0, "Linear", 0.173801, 0.173802]
+      ],
+      "pitchMinPop": 3,
+      "pitchMaxPop": 6,
+      "yawMinPop": 0.5,
+      "yawMaxPop": 6
+    }
+  },
+  "operator": {
+    "rate": 0.6,
+    "adsRate": null,
+    "error": {
+      "curve": [
+        [0, 5, "Linear", 0, 0],
+        [0.35, 5.25, "Linear", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.9, 1, 1, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0, 0, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0, "Linear", 0, 0]
+    ],
+    "yawDir": {
+      "baseChance": 0.03,
+      "mult": [1, 3, 6, 0.5, 0, 6, 1],
+      "timeToSwitch": 0.225,
+      "protected": 0,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0,
+    "tapEff": 1000,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.5,
+      "followYaw": 0.5,
+      "popPitch": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.025, 1.25, "Linear", -0.7311652, -0.73116446],
+        [1, 0, "Linear", 0.17380105, 0.1738018]
+      ],
+      "popYaw": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.025, 0.75, "Linear", -0.731165, -0.731164],
+        [1, 0, "Linear", 0.173801, 0.173802]
+      ],
+      "pitchMinPop": 3,
+      "pitchMaxPop": 6,
+      "yawMinPop": 0.5,
+      "yawMaxPop": 6
+    }
+  },
+  "marshal": {
+    "rate": 1.5,
+    "adsRate": null,
+    "error": {
+      "curve": [
+        [0, 1, "Linear", 0, 0],
+        [0.05, 1.25, "Linear", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.9, 1, 1, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [
+        [0, 0, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0, 0, "Linear", 0, 0]
+    ],
+    "yawDir": {
+      "baseChance": 0.03,
+      "mult": [1, 3, 6, 0.5, 0, 6, 1],
+      "timeToSwitch": 0.225,
+      "protected": 0,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0,
+    "tapEff": 1000,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.5,
+      "followYaw": 0.5,
+      "popPitch": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.025, 1, "Linear", -0.037077, -0.037076],
+        [1, 0, "Linear", -0.172203, -0.172203]
+      ],
+      "popYaw": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.025, 0.25, "Linear", -0.037077, -0.037076],
+        [1, 0, "Linear", -0.172203, -0.172203]
+      ],
+      "pitchMinPop": 3,
+      "pitchMaxPop": 6,
+      "yawMinPop": 0,
+      "yawMaxPop": 6
+    }
+  },
+  "outlaw": {
+    "rate": 2.75,
+    "adsRate": null,
+    "error": {
+      "curve": [
+        [0, 3.5, "Linear", 0, 0]
+      ],
+      "state": [1, 1, 1, 0.9, 1, 1, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitch": {
+      "curve": [
+        [0, 0, "Linear", 0, 0],
+        [1, 3, "Linear", 0, 0]
+      ],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "yaw": {
+      "curve": [],
+      "state": [1, 1.5, 1.5, 0.75, 1.5, 1.5, 1],
+      "adsMult": [1, 1, 1, 1, 1, 1, 1],
+      "adsAdd": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "pitchDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "yawDecay": {
+      "curve": [
+        [0, 2, "Linear", 0, 0]
+      ],
+      "add": 0.5,
+      "inc": 1000000
+    },
+    "errorPowers": [0.75, 0.52, 0.52, 0.75, 0.52, 0.52, 1],
+    "incInterp": "Linear",
+    "recInterp": "Linear",
+    "recoveryEnabled": true,
+    "recovery": [
+      [0.05, 0, "Linear", 0, 0],
+      [1, 0.1, "Cubic", 0, 0]
+    ],
+    "yawDir": {
+      "baseChance": 0.03,
+      "mult": [1, 3, 6, 0.5, 0, 6, 1],
+      "timeToSwitch": 0.225,
+      "protected": 0,
+      "increaseInterp": "QuadraticEaseOut",
+      "recoveryInterp": "QuadraticEaseOut",
+      "overInterp": "QuadraticEaseOut"
+    },
+    "gunRecovery": 0,
+    "tapEff": 1000,
+    "tapDeduct": 0,
+    "cam": {
+      "followPitch": 0.5,
+      "followYaw": 0.5,
+      "popPitch": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.025, 1, "Linear", -0.037077, -0.037076],
+        [1, 0, "Linear", -0.172203, -0.172203]
+      ],
+      "popYaw": [
+        [0, 0, "Linear", 7.689672, 0],
+        [0.025, 0.25, "Linear", -0.037077, -0.037076],
+        [1, 0, "Linear", -0.172203, -0.172203]
+      ],
+      "pitchMinPop": 3,
+      "pitchMaxPop": 4,
+      "yawMinPop": 3.5,
+      "yawMaxPop": 3.5
+    }
+  }
+}

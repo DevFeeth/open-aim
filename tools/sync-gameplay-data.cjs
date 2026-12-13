@@ -12,6 +12,9 @@ const COPIES = ['app/site/_assets/r20261021-1/next/js', 'app/site/next/js'].map(
 const TABLES = {
   'damage.json': /"?vandal"?:\[\{"?startMeters"?:/,
   'armor.json': /"?light"?:\{"?points"?:/,
+  'recoil.json': /"?classic"?:\{"?rate"?:/,
+  'scoped-recoil.json': /"?tourdeforce"?:\{"?rate"?:/,
+  'movement-accuracy.json': /"?classic"?:\{"?move"?:/,
 };
 const dataPath = file => path.join(ROOT, 'gameplay', file);
 
