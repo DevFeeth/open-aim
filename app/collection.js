@@ -170,6 +170,84 @@
   const pic = (w, id) => framed?.[w.id + "/" + id]?.src || info?.skins?.[w.id + "/" + id]?.image || IMG(w.id, id);
   // the big picture is never shown wider than it is (no blur)
   const heroWidth = (w, id) => framed?.[w.id + "/" + id]?.width;
+  // collection-sounds-v1: listen to a skin's sounds. Each skin's folder in /media/ (the same files the game plays,
+  // local-customization.js); the first prefix that matches wins. Skins not listed use the game's built-in sounds,
+  // which are not separate files: no buttons for them.
+  const SOUND_FOLDERS = {
+    ghost: [["phaseguard-ghost", "/media/phaseguard-ghost/"]],
+    sheriff: [["singularity-sheriff", "/media/singularity-sheriff/"], ["arcane-sheriff", "/media/arcane-sheriff-kills/"], ["kuronami-sheriff", "/media/kuronami-sheriff/"]],
+    vandal: [["default-vandal", "/media/default-vandal/"], ["champions-vandal", "/media/champions-vandal/"], ["vct-2025-vandal", "/media/vct-2025-vandal/"],
+      ["rgx-vandal", "/media/rgx-vandal-yellow/"], ["gaia-vandal", "/media/gaia-vandal-orange/"], ["primordium-vandal", "/media/primordium-vandal/"],
+      ["kuronami-vandal", "/media/kuronami-vandal-white/"], ["prime-vandal", "/media/prime-vandal/"], ["singularity-vandal", "/media/singularity-vandal/"],
+      ["rogue-vandal", "/media/rogue-vandal/"], ["evori-vandal", "/media/evori-vandal/"], ["solarstride-vandal", "/media/solarstride-vandal/"],
+      ["prelude-vandal", "/media/prelude-vandal/"], ["holo-meridian", "/media/holo-meridian/"], ["legion-vandal", "/media/legion-vandal/"]],
+    phantom: [["default", "/media/default-phantom/"], ["blastx-phantom", "/media/blastx-phantom/"], ["oni-phantom", "/media/oni-phantom/"],
+      ["mystbloom-phantom", "/media/mystbloom-phantom/"], ["ayakashi-phantom", "/media/ayakashi-phantom/"], ["recon-phantom", "/media/recon-phantom/"],
+      ["helix-phantom", "/media/helix-phantom-purple/"]],
+    guardian: [["prime-guardian", "/media/prime-guardian/"]],
+    operator: [["default", "/media/default-operator/"], ["rogue-operator", "/media/rogue-operator/"]],
+    melee: [["default", "/media/melee-tactical/"], ["blackmarket-butterfly", "/media/blackmarket-butterfly/"], ["prime-axe", "/media/melee-prime-axe/"],
+      ["soulstrife", "/media/melee-soulstrife/"], ["kuronami", "/media/melee-kuronami/"], ["xenohunter-knife", "/media/melee-xenohunter/"],
+      ["holoflare", "/media/melee-holoflare/"], ["champions-2024-blade", "/media/melee-champions-2024/"], ["vct-2026-sigil", "/media/melee-vct-2026/"],
+      ["vct-2025-karambit", "/media/melee-vct-2025/"], ["naru-kami", "/media/melee-naru-kami/"], ["prime-kunai", "/media/melee-prime-kunai/"],
+      ["phaseguard-splitter", "/media/melee-phaseguard-splitter/"], ["reaver-karambit-lv1", "/media/melee-reaver-karambit-lv1/"],
+      ["reaver-karambit", "/media/melee-reaver-karambit/"], ["prime-karambit-lv1", "/media/melee-prime-karambit-lv1/"],
+      ["prime-karambit", "/media/melee-prime-karambit/"], ["kogitsune", "/media/melee-kogitsune/"],
+      ["damascus-karambit", "/media/melee-champions-2021/"], ["champions-2021-karambit", "/media/melee-champions-2021/"]],
+  };
+  // button -> files tried in order (the first one there is played); kill plays kill1..kill5 in turn
+  const SOUNDS = [["fire", "Fire", ["fire1.wav", "fire.wav", "fire-1.wav"]], ["attack", "Attack", ["attack1.wav"]], ["heavy", "Heavy", ["heavy.wav"]],
+    ["kill", "Kills", ["kill1.mp3", "kill1.wav"]], ["equip", "Equip", ["equip.wav"]], ["reload", "Reload", ["reload.wav"]],
+    ["inspect", "Inspect", ["inspect.wav"]], ["finisher", "Finisher", ["finisher.wav"]]];
+  const soundFolder = (w, id) => SOUND_FOLDERS[w.id]?.find(([prefix]) => id === prefix || id.startsWith(prefix + "-"))?.[1];
+  const soundLists = new Map(); // folder -> Promise<[[key, label, url]]>
+  function soundsOf(folder) { // main.js lists the folder's files (/api/local/media-list/<name>)
+    if (!soundLists.has(folder)) soundLists.set(folder, fetch("/api/local/media-list/" + folder.split("/")[2]).then(r => r.ok ? r.json() : [], () => [])
+      .then(files => SOUNDS.map(([key, label, names]) => (n => n && [key, label, folder + n])(names.find(n => files.includes(n)))).filter(Boolean)));
+    return soundLists.get(folder);
+  }
+  let audio = null, voice = null, playing = 0, playingUrl = null;
+  const buffers = new Map();
+  function masterVolume() { // the game's Master volume (volume-mix.js reads it the same way)
+    try { const a = JSON.parse(localStorage.getItem("al-audio-settings-v1") || "{}"); return a.enabled === false ? 0 : typeof a.volume === "number" ? a.volume : 0.7; } catch { return 0.7; }
+  }
+  function stopSound() { playing++; playingUrl = null; try { voice?.stop(); } catch {} voice = null; page?.querySelector(".es-col-sound.is-on")?.classList.remove("is-on"); }
+  async function playSound(button) {
+    const again = button.classList.contains("is-on");
+    stopSound(); if (again) return; // a second click stops it
+    const run = playing, url = button.dataset.sound;
+    // kill1.mp3 -> kill1..kill5 in turn (ace last), the rest one file
+    const urls = /\/kill1\.(mp3|wav)$/.test(url) ? [1, 2, 3, 4, 5].map(n => url.replace(/kill1(?=\.\w+$)/, "kill" + n)) : [url];
+    audio ||= new AudioContext();
+    if (audio.state === "suspended") audio.resume();
+    button.classList.add("is-on"); playingUrl = url;
+    for (const u of urls) {
+      if (!buffers.has(u)) buffers.set(u, fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }).then(b => audio.decodeAudioData(b)));
+      let buffer; try { buffer = await buffers.get(u); } catch { buffers.delete(u); break; }
+      if (run !== playing) return;
+      const source = audio.createBufferSource(), gain = audio.createGain();
+      source.buffer = buffer; gain.gain.value = masterVolume();
+      source.connect(gain).connect(audio.destination);
+      voice = source; source.start();
+      await new Promise(done => source.onended = done);
+      if (run !== playing) return;
+      await new Promise(done => setTimeout(done, 250));
+      if (run !== playing) return;
+    }
+    voice = null; playingUrl = null; page?.querySelector(".es-col-sound.is-on")?.classList.remove("is-on");
+  }
+  let soundsShown = "";
+  function showSounds(w, id) {
+    const key = w.id + "/" + id, folder = soundFolder(w, id);
+    if (key !== soundsShown) { stopSound(); soundsShown = key; }
+    if (!folder) return;
+    soundsOf(folder).then(list => {
+      const box = page?.querySelector(".es-col-sounds");
+      if (!box || box.dataset.skin !== key || !list.length) return;
+      box.innerHTML = `<small>Listen</small>${list.map(([k, label, url]) => `<button type="button" class="es-col-sound${url === playingUrl ? " is-on" : ""}" data-sound="${url}" aria-label="Play ${label}">${label}</button>`).join("")}`;
+      box.hidden = false;
+    });
+  }
   const equipped = (w) => {
     let v = null;
     try { v = localStorage.getItem(w.key); } catch {}
@@ -343,6 +421,7 @@
         ${(t => t ? `<span class="es-col-meta" style="--es-tier:${t.color}"><img alt="" src="${t.icon}">${t.name}${t.collection ? ` · ${t.collection} collection` : ""}</span>` : "")(tierOf(w, cur.id))}
         ${levelVariants.length ? `<div class="es-col-swatches" role="radiogroup" aria-label="Level">${levelVariants.map(s => `<button type="button" role="radio" aria-checked="${s.id === cur.id}" class="es-col-variant-text${s.id === cur.id ? ' is-on' : ''}" data-skin="${s.id}">Level ${s.level}</button>`).join('')}</div>` : ''}
         ${fam.length ? `<small>Variant · ${cur.variant}</small><div class="es-col-swatches" role="radiogroup" aria-label="Variant">${swatches.map((s) => `<button type="button" role="radio" aria-label="${s.variant}" aria-checked="${s.id === cur.id}" class="${s.id === cur.id ? "is-on " : ""}${s.swatch ? "" : "es-col-variant-text"}" data-skin="${s.id}" title="${s.variant}"${s.swatch ? ` style="--sw:${s.swatch}"` : ""}>${s.swatchImage ? `<img alt="" src="/aim-ui/collection/${s.swatchImage}" width="14" height="14"> ` : ""}${s.swatch ? "" : s.variant}</button>`).join("")}</div>` : `<small>${isOn ? "Equipped" : "Not equipped"}</small>`}
+        <div class="es-col-sounds" data-skin="${w.id}/${cur.id}" hidden></div>
         <button type="button" class="es-col-equip${isOn ? " is-equipped" : ""}" ${isOn ? "disabled" : ""}>${isOn ? "Equipped" : "Equip"}</button>
       </div>
       <div class="es-col-strip">
@@ -361,12 +440,14 @@
     const row = page.querySelector(".es-col-row");
     row.scrollLeft = scrollLeft;
     enableDragScroll(row);
+    showSounds(w, cur.id);
   }
 
   function onPageClick(e) {
     const t = e.target.closest("button");
     if (!t || !page.contains(t) || busy) return;
     if (t.classList.contains("es-round-back")) { close(); return; }
+    if (t.dataset.sound) { playSound(t); return; }
     const w = WEAPONS.find((x) => x.id === state.weapon);
     if (t.dataset.weapon) { clearFilters(); state.weapon = t.dataset.weapon; state.preview = null; render(); return; }
     if (t.dataset.skin) { if (t.dataset.in) state.weapon = t.dataset.in; state.preview = t.dataset.skin; render(); return; }
@@ -405,6 +486,7 @@
   }
   function close() {
     if (!page) return;
+    stopSound(); soundsShown = "";
     page.remove(); page = null;
     if (pauseDialog) {
       pauseDialog.close(); pauseDialog.remove(); pauseDialog = null;

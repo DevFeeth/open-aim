@@ -54,3 +54,19 @@ test('every skin sound the UI scripts fetch is there', () => {
   }
   assert.deepEqual(missing, []);
 });
+
+test('every skin with a sound folder in the Collection has something to play (collection-sounds-v1)', () => {
+  const src = fs.readFileSync(path.join(APP, 'collection.js'), 'utf8');
+  const WEAPONS = new Function(src.slice(src.indexOf('const IMG ='), src.indexOf('const equipped =')) + ';return WEAPONS')();
+  const { SOUND_FOLDERS, SOUNDS } = new Function(src.slice(src.indexOf('const SOUND_FOLDERS ='), src.indexOf('const soundFolder =')) + ';return { SOUND_FOLDERS, SOUNDS }')();
+  const empty = [];
+  let mapped = 0;
+  for (const w of WEAPONS) for (const s of w.skins) {
+    const folder = SOUND_FOLDERS[w.id]?.find(([prefix]) => s.id === prefix || s.id.startsWith(prefix + '-'))?.[1];
+    if (!folder) continue;
+    mapped++;
+    if (!SOUNDS.some(([, , names]) => names.some(n => find(folder + n)))) empty.push(`${w.id}/${s.id}: ${folder}`);
+  }
+  assert.ok(mapped > 80, `most skins have sounds (${mapped})`);
+  assert.deepEqual(empty, []);
+});

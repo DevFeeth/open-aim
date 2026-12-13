@@ -810,6 +810,14 @@ async function handle(req, res) {
     res.end();
     return;
   }
+  // collection-sounds-v1: the files of one skin sound folder (site/media/<folder>/), so the Collection shows only the
+  // sounds that exist without asking for each one.
+  const mediaList = /^\/api\/local\/media-list\/([a-z0-9-]+)$/.exec(requested);
+  if (mediaList) {
+    const dir = path.join(MODS, "media", mediaList[1]);
+    sendJson(req, res, isDir(dir) ? fs.readdirSync(dir).filter((f) => /\.(wav|mp3|ogg)$/i.test(f)) : []);
+    return;
+  }
   if (requested === "/api/local/account") {
     sendJson(req, res, { success: true, user: null, scoreSync: null });
     return;

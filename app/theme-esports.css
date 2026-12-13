@@ -3406,6 +3406,15 @@ html.es-ml-on .es-col { bottom: 0; }
 .es-col-equip { display: block; width: 100%; height: 46px; margin-top: 22px; border: none; cursor: pointer; background: var(--es-red, #ff4655); color: #fff; font: 700 15px/1 var(--es-head); letter-spacing: .06em; text-transform: uppercase; }
 .es-col-equip:hover:not(:disabled) { background: var(--es-red-2, #ff6b77); }
 .es-col-equip.is-equipped { background: var(--es-raised-2, #1e232d); color: #4ade80; cursor: default; box-shadow: inset 0 0 0 1px rgba(74,222,128,.35); }
+/* collection-sounds-v1: Listen buttons under the variants */
+.es-col-sounds { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 16px; }
+.es-col-sounds[hidden] { display: none; }
+.es-col-sounds small { flex-basis: 100%; margin: 0 0 2px; }
+.es-col-sound { height: 30px; padding: 0 12px 0 26px; border: 1px solid rgba(255,255,255,.14); background: var(--es-raised-2, #1e232d); color: #ece8e1; font: 600 12px/1 var(--es-head); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; position: relative; }
+.es-col-sound::before { content: ""; position: absolute; left: 10px; top: 50%; width: 0; height: 0; margin-top: -5px; border: 5px solid transparent; border-left: 8px solid currentColor; border-right: 0; }
+.es-col-sound:hover { border-color: rgba(255,255,255,.35); }
+.es-col-sound.is-on { border-color: var(--es-red, #ff4655); color: #fff; }
+.es-col-sound.is-on::before { width: 8px; height: 10px; border: 0; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
 .es-col-strip { grid-column: 1 / 3; grid-row: 3; padding: 14px 36px 18px; background: rgba(9,11,15,.88); border-top: 1px solid var(--es-line, #272d39); }
 .es-col-tabs { display: flex; gap: 4px; margin-bottom: 14px; }
 /* collection-search-v1: gun tabs left; search, rarity and Equipped filters right */
