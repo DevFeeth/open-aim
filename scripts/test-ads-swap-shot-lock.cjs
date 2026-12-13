@@ -38,3 +38,31 @@ test('back to the Tour de Force before it can fire again: the scope waits for th
 test('no gun change: the shot lock stays', () => {
   assert.equal(gunChange({ tourdeforce: 1143 }, { $e: 'tourdeforce', M: 'tourdeforce', Mt: 128, O: null, Ae: { tick: 1015 } }), 128);
 });
+
+// v3: the scope comes back after a shot's lock. The patched input pieces, cut from the bundle (as in test-ads-swap-hold).
+function input() {
+  const s = read();
+  const cut = (from, end) => { const i = s.indexOf(from); assert.ok(i >= 0, from); return s.slice(i, s.indexOf(end, i) + end.length); };
+  const helper = cut('let __aimSwapHeld=!1;', '__aimSwapHeld=!1};');
+  const press = cut('K=()=>{l+=1,', '}');
+  return Function(`let A=0,b=1,C=!1,e="hold",l=0,__aimEquipZoomBlocked=!1,__aimZ2Latched=false,__aimScopeOpenedAt=0,held=!1;
+    const re=k=>k==="ads"&&held,__aimZ2KeyOnly=()=>!1;${helper}const ${press};
+    return {${cut('releaseZoom(swap){', '}')},${cut('setZoomBlocked($){', '}')},click:K,get zoom(){return A},hold(v){held=v},mode(m){e=m}};`)();
+}
+const shot = g => { g.releaseZoom(true); g.setZoomBlocked(true); };   // what the shot path does, then the lock frames
+
+test('after a scoped shot the scope comes back when the lock ends: Toggle, and Hold while held', () => {
+  let g = input(); g.mode('toggle'); g.click(); assert.equal(g.zoom, 1);
+  shot(g); assert.equal(g.zoom, 0, 'dropped by the shot'); g.setZoomBlocked(false);
+  assert.equal(g.zoom, 1, 'toggle');
+  g = input(); g.hold(true); g.click(); shot(g); g.setZoomBlocked(false);
+  assert.equal(g.zoom, 1, 'hold, held');
+  g = input(); g.hold(true); g.click(); shot(g); g.hold(false); g.setZoomBlocked(false);
+  assert.equal(g.zoom, 0, 'hold, released during the lock');
+});
+
+test('Toggle: a click during the lock cancels the return', () => {
+  const g = input(); g.mode('toggle'); g.click(); shot(g);
+  g.click(); assert.equal(g.zoom, 0, 'the click itself does not scope');
+  g.setZoomBlocked(false); assert.equal(g.zoom, 0);
+});
