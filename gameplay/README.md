@@ -18,6 +18,7 @@ After an upstream update, `node tools/sync-gameplay-data.cjs --extract` reads th
 | `scoped-recoil.json` | The same, when zoomed with a scope (Operator, Marshal, Outlaw, Tour de Force) |
 | `movement-accuracy.json` | Inaccuracy while moving: `move` = one curve per stance, `land` (after a jump), `decay` |
 | `movement.json` | Player movement: `base` (acceleration, friction, braking in m/s², top speed 6.75 m/s with the knife; each weapon scales it by its run speed), `state` = multipliers of those per stance (0 walk, 1 run, 2 air, 3 crouch, 4 rope), `jump`, `tag` (slowdown when hit) |
+| `run-speed.json` | Run speed per weapon held, in m/s. Only this field of the bundle's weapon table is rewritten: the rest of that table also holds code |
 
 Jump: `launch` (m/s) and `gravity` (m/s²) come from a jump height h = 1.15 m and a jump time t = 0.675 s:
 `launch = 4h/t`, `gravity = 8h/t²`. To change the jump, recompute both from a new h and t.

@@ -18,6 +18,11 @@ const TABLES = {
   // the player movement model (not the legacy `ac` table, whose base has brakingFriction instead of braking)
   'movement.json': /"?base"?:\{"?accel"?:[\d.]+,"?friction"?:[\d.]+,"?frictionMin"?:[\d.]+,"?braking"?:/,
 };
+// file in gameplay/ -> one field of every entry of a table that also holds code (only that field is rewritten)
+const FIELDS = {
+  'run-speed.json': { table: /"?vandal"?:\{"?label"?:/, field: 'baseRunSpeedMetersPerSecond' },
+};
+const FILES = [...Object.keys(TABLES), ...Object.keys(FIELDS)];
 const dataPath = file => path.join(ROOT, 'gameplay', file);
 
 // End of the object or array literal that starts at `start`.
@@ -34,7 +39,7 @@ function literalEnd(s, start) {
 }
 // [start, end) of the one `name={...}` literal whose content starts like the file's pattern
 function locate(file, s) {
-  const re = new RegExp(String.raw`(?<![\w$.])[A-Za-z_$][\w$]*=\{(?=${TABLES[file].source})`, 'g');
+  const re = new RegExp(String.raw`(?<![\w$.])[A-Za-z_$][\w$]*=\{(?=${(TABLES[file] ?? FIELDS[file].table).source})`, 'g');
   const hits = [...s.matchAll(re)];
   if (hits.length !== 1) throw new Error(`${BUNDLE}: expected 1 table for ${file}, got ${hits.length}`);
   const start = hits[0].index + hits[0][0].length - 1;
@@ -54,22 +59,44 @@ function evaluate(text, s, names = {}) {
     }
   }
 }
-const readTable = (file, s) => { const [a, b] = locate(file, s); return evaluate(s.slice(a, b), s); };
+// `id:{...field:value` for each entry of the table, the field sitting before any nested object of the entry
+const fieldRe = file => new RegExp(String.raw`(?<=[{,])"?([A-Za-z_$][\w$]*)"?:\{([^{}]*?"?${FIELDS[file].field}"?:)(-?[\d.]+(?:e[-+]?\d+)?)`, 'g');
+function readTable(file, s) {
+  const [a, b] = locate(file, s);
+  if (!FIELDS[file]) return evaluate(s.slice(a, b), s);
+  const out = {};
+  for (const m of s.slice(a, b).matchAll(fieldRe(file))) { if (m[1] in out) throw new Error(`${file}: ${m[1]} twice`); out[m[1]] = Number(m[3]); }
+  if (!Object.keys(out).length) throw new Error(`${BUNDLE}: no ${FIELDS[file].field} found for ${file}`);
+  return out;
+}
 function writeTables(s, tables) {
-  for (const [file, value] of Object.entries(tables)) { const [a, b] = locate(file, s); s = s.slice(0, a) + JSON.stringify(value) + s.slice(b); }
+  for (const [file, value] of Object.entries(tables)) {
+    const [a, b] = locate(file, s);
+    let text = JSON.stringify(value);
+    if (FIELDS[file]) {
+      const seen = new Set();
+      text = s.slice(a, b).replace(fieldRe(file), (m, id, before) => {
+        if (typeof value[id] !== 'number') throw new Error(`gameplay/${file}: no value for ${id}`);
+        seen.add(id); return `${id}:{${before}${value[id]}`;
+      });
+      const extra = Object.keys(value).filter(id => !seen.has(id));
+      if (extra.length) throw new Error(`gameplay/${file}: not in the game: ${extra.join(', ')}`);
+    }
+    s = s.slice(0, a) + text + s.slice(b);
+  }
   return s;
 }
 // JSON with 2-space indent, but every array or object of plain values (a curve point, a damage band) on one line.
-const oneLine = m => m.replace(/\s+/g, ' ').replace(/([[{]) /, '$1').replace(/ ([\]}])$/, '$1');
+const oneLine = (m, at) => at === 0 ? m : m.replace(/\s+/g, ' ').replace(/([[{]) /, '$1').replace(/ ([\]}])$/, '$1'); // file's own braces stay open
 const pretty = value => JSON.stringify(value, null, 2).replace(/\[[^[\]{}]*\]/g, oneLine).replace(/\{[^[\]{}]*\}/g, oneLine) + '\n';
-const loadData = () => Object.fromEntries(Object.keys(TABLES).map(f => [f, JSON.parse(fs.readFileSync(dataPath(f), 'utf8'))]));
+const loadData = () => Object.fromEntries(FILES.map(f => [f, JSON.parse(fs.readFileSync(dataPath(f), 'utf8'))]));
 
-module.exports = { TABLES, COPIES, locate, readTable, writeTables, pretty, loadData, dataPath };
+module.exports = { TABLES, FIELDS, FILES, COPIES, locate, readTable, writeTables, pretty, loadData, dataPath };
 if (require.main === module) {
   if (process.argv.includes('--extract')) {
     const s = fs.readFileSync(COPIES[0], 'utf8');
     fs.mkdirSync(path.join(ROOT, 'gameplay'), { recursive: true });
-    for (const file of Object.keys(TABLES)) { fs.writeFileSync(dataPath(file), pretty(readTable(file, s))); console.log('extracted', dataPath(file)); }
+    for (const file of FILES) { fs.writeFileSync(dataPath(file), pretty(readTable(file, s))); console.log('extracted', dataPath(file)); }
   } else {
     const data = loadData();
     for (const p of COPIES) { fs.writeFileSync(p, writeTables(fs.readFileSync(p, 'utf8'), data)); console.log('synced', p); }
