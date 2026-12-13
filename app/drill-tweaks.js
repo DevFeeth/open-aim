@@ -1,4 +1,4 @@
-// drill-tweaks-v1 (2 Dec 2026): two per-drill picks from the Match lobby's bottom row (match-lobby.js):
+// drill-tweaks-v1 (2 Dec 2026): per-drill picks from the Match lobby's bottom row (match-lobby.js):
 // round length (seconds) and headshots only (body / leg hits do no damage; tools/patch-headshot-only.cjs).
 // main.js keeps them in <userData>/drill-tweaks.json and applies them here when the game asks for the scene.
 "use strict";
@@ -16,6 +16,16 @@ const TRACK = {
   },
 };
 const TRACK_KEYS = { trSpeed: "speed", trDist: "dist", trMove: "move" };
+// bot-armor-v1 (13 Dec 2026): Bot armor pick. The drill's bots that have the default 150 HP get 100 HP plus this armor
+// (rules.botArmor, applied in the game by tools/patch-bot-armor.cjs with gameplay/armor.json). Bots with their own
+// health (300, 1...) keep it. Like the enemy rank, the sceneHash changes so records stay separate per armor.
+const ARMORS = ["none", "light", "heavy"];
+const DEFAULT_BOT_HP = 150; // what a humanoid bot with no health set gets (QM in BiMsX6Xn.js)
+const armorBots = (doc) => (Array.isArray(doc && doc.actors) ? doc.actors.filter((a) => a && a.body && a.body.shape === "humanoid" && (a.health === undefined || a.health === DEFAULT_BOT_HP)) : []);
+function hasArmorBots(scene) {
+  if (!scene) return false;
+  try { const doc = typeof scene.doc === "string" ? JSON.parse(scene.doc) : scene.doc; return !trackBot(doc) && armorBots(doc).length > 0; } catch { return false; }
+}
 const okCode = (code) => typeof code === "string" && /^[a-z0-9-]{1,64}$/i.test(code);
 
 // { seconds?: one of LENGTHS, heads?: true }; nothing set = the drill as made.
@@ -24,6 +34,7 @@ function clean(t) {
   if (t && typeof t === "object") {
     if (LENGTHS.includes(t.seconds)) out.seconds = t.seconds;
     if (t.heads === true) out.heads = true;
+    if (ARMORS.includes(t.armor)) out.armor = t.armor; // bot-armor-v1
     if (["2", "3", "4", "5"].includes(t.trBots)) out.trBots = t.trBots; // air-tracking-v2: AIR TRACKING bot count
     for (const [k, list] of Object.entries(TRACK_KEYS)) if (typeof t[k] === "string" && Object.hasOwn(TRACK[list], t[k]) && t[k] !== "normal" && t[k] !== "stopgo") out[k] = t[k];
   }
@@ -86,11 +97,18 @@ function apply(scene, tweak) {
   let doc;
   try { doc = typeof scene.doc === "string" ? JSON.parse(scene.doc) : JSON.parse(JSON.stringify(scene.doc)); } catch { return scene; }
   if (!doc || !doc.rules || typeof doc.rules !== "object") return scene;
-  if (!t.seconds && !t.heads && !t.trSpeed && !t.trDist && !t.trMove && !t.trBots) // no picks: only the smoke fix
+  if (!t.seconds && !t.heads && !t.armor && !t.trSpeed && !t.trDist && !t.trMove && !t.trBots) // no picks: only the smoke fix
     return smokeToRoundEnd(doc) ? { ...scene, doc: typeof scene.doc === "string" ? JSON.stringify(doc) : doc } : scene;
   if (t.seconds) doc.rules.duration = t.seconds;
   smokeToRoundEnd(doc);
   if (t.heads && headsAllowed(scene, doc)) doc.rules.headshotOnly = true;
+  let hash = {};
+  const bots = t.armor ? armorBots(doc) : [];
+  if (bots.length) { // bot-armor-v1
+    for (const a of bots) a.health = 100;
+    doc.rules.botArmor = t.armor;
+    hash = { sceneHash: `${scene.sceneHash || "scene"}-a${t.armor}` };
+  }
   const tb = (t.trSpeed || t.trDist || t.trMove || t.trBots) && trackBot(doc);
   if (tb) { // tracking-settings-v1
     const st = tb.strafe, a = tb.actor;
@@ -101,7 +119,7 @@ function apply(scene, tweak) {
         const [x, z] = AIR_SPOTS[i - 1];
         doc.spawners.push({ ...JSON.parse(JSON.stringify(sp)), id: `${sp.id}-x${i}`, name: `${sp.name || "Bot"} ${i + 1}`, position: { ...sp.position, x, z } });
       }
-      return { ...scene, doc: typeof scene.doc === "string" ? JSON.stringify(doc) : doc };
+      return { ...scene, ...hash, doc: typeof scene.doc === "string" ? JSON.stringify(doc) : doc };
     }
     if (t.trSpeed) st.speed = [TRACK.speed[t.trSpeed], TRACK.speed[t.trSpeed]];
     const mv = t.trMove && TRACK.move[t.trMove];
@@ -113,7 +131,7 @@ function apply(scene, tweak) {
       if (mv) st.stopGo = { move: mv.move, stop: mv.stop };
     }
   }
-  return { ...scene, doc: typeof scene.doc === "string" ? JSON.stringify(doc) : doc };
+  return { ...scene, ...hash, doc: typeof scene.doc === "string" ? JSON.stringify(doc) : doc };
 }
 
-module.exports = { LENGTHS, okCode, clean, apply, isTracking, TRACK };
+module.exports = { LENGTHS, ARMORS, okCode, clean, apply, isTracking, hasArmorBots, TRACK };

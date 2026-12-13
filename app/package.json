@@ -9,6 +9,8 @@
   "scripts": {
     "prestart": "node ../scripts/build-scenarios.mjs",
     "start": "electron .",
+    "prestart:worker": "node ../scripts/build-scenarios.mjs",
+    "start:worker": "electron worker-test-main.cjs",
     "prebuild": "node ../scripts/build-scenarios.mjs",
     "build": "electron-builder --win portable nsis",
     "check": "node ../scripts/build-scenarios.mjs --check",

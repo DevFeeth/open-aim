@@ -36,7 +36,8 @@ controls. The preview reports unsupported entries and limitations. This is a
 settings importer, not an asset importer: skins, audio and game assets are not
 copied. All processing is local and the selected files are read without changes.
 
-For contributors: run `npm run test:import` in `app/`. The parser has no Electron
+For contributors: run `npm test` in `app/` (or only this parser's tests with
+`node --test ../scripts/test-valorant-import.cjs`). The parser has no Electron
 dependency. It accepts only the three filenames above (up to 2 MB each), parses
 INI/JSON without executing data, and rejects duplicate filenames so settings from
 two accounts are not silently combined.

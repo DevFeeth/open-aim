@@ -523,13 +523,21 @@
     ["trMove", "Movement", [["stopgo", "Stop-go"], ["smooth", "Smooth"], ["erratic", "Erratic"]], "stopgo", { stopgo: "Runs 1-2 s, stops, turns", smooth: "Never stops", erratic: "Short runs, quick stops, lots of turns" }],
     ["trBots", "Bots", [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"]], "1", { 1: "One bot", 2: "2 bots", 3: "3 bots", 4: "4 bots", 5: "5 bots" }], // air-tracking-v2: AIR TRACKING only
   ];
+  // bot-armor-v1 (13 Dec 2026): Bot armor, for drills whose bots have the default 150 HP (server says armor: true).
+  // Heavy is the drill as made ("default"): its 150 HP bots take exactly as many hits to kill as 100 HP + heavy armor,
+  // so that pick saves nothing and keeps the old records. None / Light give those bots 100 HP plus that armor (app/drill-tweaks.js).
+  const armorCodes = new Set();
+  const ARMOR_ROW = [[["none", "None"], ["light", "Light"], ["default", "Heavy"]], {
+    none: "100 HP, no armor", light: "100 HP + light armor (25, takes 66% of each hit)",
+    default: "100 HP + heavy armor (50, takes 66% of each hit), as the drill was made",
+  }];
   const TWEAK_API = "/api/local/drill-tweaks";
   function tweakOf(code) {
     const have = tweaks.get(code);
     if (have !== undefined) return have instanceof Promise ? null : have;
     tweaks.set(code, (async () => {
       let t = {};
-      try { const j = await getJson(`${TWEAK_API}?code=${encodeURIComponent(code)}`); t = j.tweaks || {}; if (Array.isArray(j.lengths)) LENGTHS = j.lengths; if (j.tracking) trackCodes.set(code, j.tracking === true ? "lane" : j.tracking); } catch {}
+      try { const j = await getJson(`${TWEAK_API}?code=${encodeURIComponent(code)}`); t = j.tweaks || {}; if (Array.isArray(j.lengths)) LENGTHS = j.lengths; if (j.tracking) trackCodes.set(code, j.tracking === true ? "lane" : j.tracking); if (j.armor) armorCodes.add(code); } catch {}
       tweaks.set(code, t);
       if (root && sel()?.code === code) paintStage();
     })());
@@ -539,6 +547,7 @@
     const before = tweakOf(code) || {}, t = { ...before, ...next };
     if (!t.seconds) delete t.seconds;
     if (!t.heads) delete t.heads;
+    if (!t.armor || t.armor === "default") delete t.armor;
     for (const [k, , , def] of TRACK_ROWS) if (!t[k] || t[k] === def) delete t[k];
     tweaks.set(code, t);
     try {
@@ -573,6 +582,18 @@
       sw.title = "Only headshots hurt the bots. Body and leg hits do nothing.";
       sw.append(el("b", "", t.heads ? "On" : "Off"), el("small", "", "Headshots only"));
       out.push(sw);
+    }
+    if (armorCodes.has(g.code)) { // bot-armor-v1
+      const [list, tips] = ARMOR_ROW, now = t.armor && t.armor !== "heavy" ? t.armor : "default", at = Math.max(0, list.findIndex((x) => x[0] === now));
+      const row = el("div", "es-ml-step");
+      const less = btn("", "‹", "armor", list[Math.max(0, at - 1)][0]), more = btn("", "›", "armor", list[Math.min(list.length - 1, at + 1)][0]), mid = el("div"), txt = el("span");
+      less.disabled = at <= 0; more.disabled = at >= list.length - 1;
+      less.setAttribute("aria-label", "Bot armor: less"); more.setAttribute("aria-label", "Bot armor: more");
+      txt.append(el("b", "", list[at][1]), el("small", "", "Bot armor"));
+      mid.append(txt); row.append(less, mid, more);
+      if (now !== "default") row.classList.add("is-changed");
+      row.title = tips[now];
+      out.push(row);
     }
     if (trackCodes.has(g.code)) { // tracking-settings-v1
       const kind = trackCodes.get(g.code), ring = kind === "ring";
@@ -750,12 +771,21 @@
     let all = [];
     try { all = JSON.parse(localStorage.getItem("al-workshop-runs-v1") || "[]"); } catch {}
     const timed = /^s/i.test(g.v.unit || "");
-    return { timed, runs: (Array.isArray(all) ? all : []).filter((r) => r && r.shareCode === g.code && !r.deletedAt && (timed ? r.end === "cleared" && num(r.seconds) : num(r.score))).sort((a, b) => a.createdAt - b.createdAt) };
+    return { timed, runs: (Array.isArray(all) ? all : []).filter((r) => r && r.shareCode === g.code && !r.deletedAt).sort((a, b) => a.createdAt - b.createdAt) };
   }
+  // stats-tabs-v1 (13 Dec 2026): the Stats chart can show the drill's score (or time), accuracy, or Shots standing still
+  // (stillShotRatio, saved by still-shots-history-v1: only runs since then, in drills where you can move).
+  const pct = (n) => `${n.toFixed(0)}%`;
+  const metrics = (timed) => [
+    timed ? { name: "Time", val: (r) => (r.end === "cleared" ? r.seconds : NaN), say: (n) => `${n.toFixed(1)}s`, low: true }
+      : { name: "Score", val: (r) => r.score, say: (n) => Math.round(n).toLocaleString("en-US") },
+    { name: "Accuracy", val: (r) => r.accuracy, say: pct },
+    { name: "Standing still", val: (r) => r.stillShotRatio, say: pct },
+  ];
   const num = (n) => typeof n === "number" && Number.isFinite(n);
-  function chart(runs, timed, bestAll) {
+  function chart(runs, m, bestAll) {
     const W = 520, H = 320, L = 12, R = W - 12, top = 44, low = 262;
-    const val = (r) => (timed ? r.seconds : r.score), say = (n) => (timed ? `${n.toFixed(1)}s` : Math.round(n).toLocaleString("en-US"));
+    const timed = !!m.low, val = m.val, say = m.say;
     const list = runs.slice(-SHOWN), vals = list.map(val), max = Math.max(...vals, bestAll), min = timed ? Math.min(...vals, bestAll) : 0;
     const X = (i) => (list.length === 1 ? W / 2 : L + (i * (R - L)) / (list.length - 1)), span = max - min || 1;
     const Y = (n) => (timed ? top + ((n - min) / span) * (low - top) : low - ((n - min) / span) * (low - top)); // better is always higher
@@ -774,15 +804,24 @@
   }
   function stats(g) {
     document.querySelector(".es-ml-stats")?.remove();
-    const { runs, timed } = runsOf(g), from = document.activeElement;
+    const { runs: all, timed } = runsOf(g), from = document.activeElement;
+    const tabs = metrics(timed).map((m) => ({ m, runs: all.filter((r) => num(m.val(r))) })).filter((t, i) => i === 0 || t.runs.length);
     const wrap = el("div", "es-ml-stats"), pan = el("div", "pan"), x = el("button", "x", "✕");
     wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-label", "Stats");
     x.setAttribute("aria-label", "Close");
-    const shownRuns = Math.min(SHOWN, runs.length);
     const played = window.__aimHours?.get().codes?.[g.code] || 0; // hours-played-v1
-    const sub = !runs.length ? "No runs yet" : shownRuns === 1 ? "1 run" : `Last ${shownRuns} runs`;
-    pan.append(el("h2", "", g.name), el("p", "", played >= 60 ? `${sub} · ${window.__aimHours.say(played)} played` : sub), x);
-    if (runs.length) { const vals = runs.map((r) => (timed ? r.seconds : r.score)); pan.append(chart(runs, timed, timed ? Math.min(...vals) : Math.max(...vals))); }
+    const sub = el("p"), bar = el("div", "tabs"), slot = el("div");
+    const show = (t) => {
+      const { m, runs } = t, shownRuns = Math.min(SHOWN, runs.length);
+      const line = !runs.length ? "No runs yet" : shownRuns === 1 ? "1 run" : `Last ${shownRuns} runs`;
+      sub.textContent = played >= 60 ? `${line} · ${window.__aimHours.say(played)} played` : line;
+      for (const b of bar.children) b.setAttribute("aria-pressed", String(b.textContent === m.name));
+      const vals = runs.map(m.val);
+      slot.replaceChildren(...(runs.length ? [chart(runs, m, m.low ? Math.min(...vals) : Math.max(...vals))] : []));
+    };
+    if (tabs.length > 1) for (const t of tabs) { const b = el("button", "", t.m.name); b.type = "button"; b.addEventListener("click", () => show(t)); bar.append(b); }
+    pan.append(el("h2", "", g.name), sub, ...(tabs.length > 1 ? [bar] : []), slot, x);
+    show(tabs[0]);
     wrap.append(pan);
     const close = () => { wrap.remove(); document.removeEventListener("keydown", keys, true); from?.focus?.({ preventScroll: true }); };
     const keys = (e) => { if (!wrap.isConnected) { document.removeEventListener("keydown", keys, true); return; } if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); } };
@@ -866,6 +905,7 @@
     if (a === "rename") return rename(g);
     if (a === "len") { const p = planOf(g.code), n = Number(val); setTweak(g.code, { seconds: p && n === p.seconds ? 0 : n }); return paintStage(); }
     if (a === "track") { const [k, v] = String(val).split(":"); setTweak(g.code, { [k]: v }); return paintStage(); } // tracking-settings-v1
+    if (a === "armor") { setTweak(g.code, { armor: val }); return paintStage(); } // bot-armor-v1
     if (a === "heads") { const t = tweakOf(g.code); if (t) setTweak(g.code, { heads: !t.heads }); return paintStage(); }
     if (a === "rank") { window.__aimEnemyRank?.set(g.code, val); return paintStage(); }
     if (a === "bots") { const p = window.__aimRushPicks?.get(g.code); if (p) window.__aimRushPicks.change(g.code, { bots: p.bots + Number(val) }); return paintStage(); }

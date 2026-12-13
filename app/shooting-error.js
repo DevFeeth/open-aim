@@ -1,6 +1,7 @@
 // Shooting error graph, like VALORANT's: a thin bar per shot showing how far off the bullet
 // could go, split into firing error (spray/recoil, yellow) and movement error (moving while
-// shooting, blue on top). A clean counter-strafe gives a yellow bar with no blue.
+// shooting, blue on top). A clean counter-strafe gives a yellow bar with no blue. The title row
+// also shows the share of the round's shots with no movement error ("82% still").
 //
 // The numbers are the game's own: main.js patches the game's frame loop to call
 // window.__aimShot(event) for every shot (spreadDeg = total error, firingDeg = spray part).
@@ -27,6 +28,7 @@
 
   const firingErrors = new Float32Array(MAX_SHOTS), movementErrors = new Float32Array(MAX_SHOTS);
   let shotCount = 0, nextSlot = 0; // ring buffer: nextSlot is the next slot to write
+  let roundShots = 0, roundStillShots = 0; // whole round, not just the last MAX_SHOTS
   let canvas = null, context = null, repaintQueued = false, shownMode = "";
 
   window.__aimShot = (shot) => {
@@ -35,6 +37,8 @@
     const firingError = Math.min(totalError, typeof shot.firingDeg === "number" ? Math.max(0, shot.firingDeg) : totalError);
     firingErrors[nextSlot] = firingError;
     movementErrors[nextSlot] = totalError - firingError;
+    roundShots++;
+    if (movementErrors[nextSlot] <= STILL_ERROR_DEG) roundStillShots++;
     nextSlot = (nextSlot + 1) % MAX_SHOTS;
     if (shotCount < MAX_SHOTS) shotCount++;
     queueRepaint();
@@ -82,6 +86,11 @@
 
     context.font = "700 11px Bahnschrift, Segoe UI, sans-serif";
     drawLabel("Shooting Error", 0, 10, "#fff", "left");
+    if (roundShots) {
+      context.font = "700 9px Bahnschrift, Segoe UI, sans-serif";
+      drawLabel(`${Math.round((100 * roundStillShots) / roundShots)}% still`, canvasWidth - 2, 10, "#c9ced6", "right");
+      context.font = "700 11px Bahnschrift, Segoe UI, sans-serif";
+    }
 
     // plot frame and half line
     const plotLeft = AXIS_WIDTH, plotTop = TITLE_HEIGHT, plotBottom = plotTop + PLOT_HEIGHT;
@@ -127,7 +136,7 @@
   let inRound = false;
   function sync() {
     const round = !!document.querySelector(".al-aimlab-root");
-    if (round !== inRound) { inRound = round; shotCount = 0; nextSlot = 0; shownMode = ""; }
+    if (round !== inRound) { inRound = round; shotCount = 0; nextSlot = 0; roundShots = 0; roundStillShots = 0; shownMode = ""; }
     const currentMode = round ? mode() : "off";
     if (currentMode !== "off" && !canvas) createCanvas();
     if (canvas) canvas.style.display = currentMode !== "off" ? "" : "none";
@@ -141,7 +150,7 @@
     if (!anchor || anchor.parentElement.querySelector(".es-shotgraph-setting")) return;
     const row = document.createElement("div");
     row.className = "hall-field es-shotgraph-setting";
-    row.innerHTML = '<span class="hall-field-text"><b>Shooting error graph</b><small>One bar per shot. Yellow: spray. Blue: moving. Aim for no blue.</small></span><div class="es-shotgraph-seg" role="radiogroup"></div>';
+    row.innerHTML = '<span class="hall-field-text"><b>Shooting error graph</b><small>One bar per shot. Yellow: spray. Blue: moving. Aim for no blue. Top right: shots with no blue this round.</small></span><div class="es-shotgraph-seg" role="radiogroup"></div>';
     const buttonGroup = row.querySelector(".es-shotgraph-seg");
     for (const [value, buttonText] of [["off", "Off"], ["graph", "Graph"], ["numbers", "Graph + numbers"]]) {
       const button = document.createElement("button");

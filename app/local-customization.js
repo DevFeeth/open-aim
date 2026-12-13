@@ -349,10 +349,10 @@
     playLegionFinisher: audio => {
       const prefs=audio?.settings?.current;
       if(prefs?.enabled===false||prefs?.killSound===false||prefs?.volume<=0)return;
-      const out=audio?.ensure();
+      const out=audio?.ensure('kills'); // volume-mix-v1: finishers play with the kill sounds
       if(out)play('legion-finisher',out.context,out.master,false,legionSounds.get('finisher'),.65);
     },
-    playAyakashiFinisher: audio => { ayakashiFinisherReady.then(() => { const out = audio?.ensure(); if (out) play('ayakashi-finisher', out.context, out.master, false, ayakashiFinisher, 0.65); }); return true; },
+    playAyakashiFinisher: audio => { ayakashiFinisherReady.then(() => { const out = audio?.ensure('kills'); if (out) play('ayakashi-finisher', out.context, out.master, false, ayakashiFinisher, 0.65); }); return true; },
     playSkinKill: (ctx,destination,count,weapon) => {
       const slot='kill'+((Math.max(1,Math.floor(count))-1)%5+1);
       if(weapon==='vandal'&&isLegion(window.__aimVandalSkin))return play('legion-'+slot,ctx,destination,true,legionSounds.get(slot),.65);

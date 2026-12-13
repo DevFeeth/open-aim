@@ -1,0 +1,69 @@
+{
+  "base": {"accel": 36.75, "friction": 4.75, "frictionMin": 9, "braking": 30, "maxSpeed": 6.75},
+  "state": [
+    {"accel": 0.55, "friction": 0.9, "frictionMin": 1.45, "braking": 0.55, "maxSpeed": 0.6},
+    {"accel": 1, "friction": 1, "frictionMin": 1, "braking": 1, "maxSpeed": 1},
+    {"accel": 4, "friction": 0, "frictionMin": 0, "braking": 0, "maxSpeed": 1.1},
+    {"accel": 0.5, "friction": 1.55, "frictionMin": 1.55, "braking": 1, "maxSpeed": 0.35},
+    {"accel": 1.75, "friction": 2, "frictionMin": 2, "braking": 2, "maxSpeed": 0.5},
+    {"accel": 1, "friction": 1, "frictionMin": 1, "braking": 1, "maxSpeed": 1},
+    {"accel": 1, "friction": 1, "frictionMin": 1, "braking": 1, "maxSpeed": 1}
+  ],
+  "aboveMaxDecay": 13,
+  "jump": {
+    "launch": 6.814814814814814,
+    "gravity": 20.192043895747595,
+    "crouchHop": 0.975,
+    "speedLimit": 0.75,
+    "angleThresholdDeg": 45,
+    "counterSteerMult": 0.5,
+    "counterSteerStartDeg": 150,
+    "airControl": 0.45,
+    "airBoostMult": 2,
+    "airBoostThreshold": 0.25,
+    "minFallForSlow": 0.05,
+    "landSlow": {
+      "duration": 0.5,
+      "intensity": [
+        [0, 0, "Linear", 0, 0],
+        [1, 1, "Linear", 0, 0]
+      ],
+      "curve": [
+        [0, 1, "Cubic", 0, 0],
+        [0.03, 1, "Cubic", 0, -1.6143227],
+        [0.1, 0.5, "Linear", 0, 0],
+        [0.5, 0.5, "Cubic", 0, 0],
+        [1, 1, "Cubic", 2.1377, 0]
+      ]
+    }
+  },
+  "tag": {
+    "modules": {
+      "heavy": {
+        "duration": 0.75,
+        "drag": 0.85,
+        "curve": [
+          [0, 0.275, "Cubic", 0, 0],
+          [1, 1, "Cubic", 1.439593, 1.439592]
+        ]
+      },
+      "shotgunFar": {
+        "duration": 0.5,
+        "drag": 0.85,
+        "curve": [
+          [0, 0.7, "Cubic", 0.056950837, 0.05695083],
+          [1, 1, "Cubic", 0.772504, 0.77250844]
+        ]
+      },
+      "wallPen": {
+        "duration": 0.35,
+        "drag": 0.15,
+        "curve": [
+          [0, 0.75, "Cubic", 0, 0],
+          [1, 1, "Cubic", 0.63453996, 0.63453925]
+        ]
+      }
+    },
+    "shotgunFarM": 10
+  }
+}

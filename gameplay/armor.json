@@ -1,0 +1,5 @@
+{
+  "light": {"points": 25, "absorb": 0.66, "pool": 0},
+  "regen": {"points": 25, "absorb": 1, "pool": 50},
+  "heavy": {"points": 50, "absorb": 0.66, "pool": 0}
+}
