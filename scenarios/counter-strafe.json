@@ -1020,9 +1020,9 @@
        "kind": "respawn",
        "delay": [
         0.4,
-        0.9
+        0.8
        ],
-       "mode": "never"
+       "mode": "reSpawner"
       }
      ],
      "health": 150

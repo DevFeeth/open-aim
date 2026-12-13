@@ -66,6 +66,8 @@ test('the COUNTER-STRAFE drill: one bot at a time in front of the player, Vandal
   const doc = typeof j.scene.doc === 'string' ? JSON.parse(j.scene.doc) : j.scene.doc;
   assert.match(j.item.name, /^counter-strafe$/i); // counter-strafe.js turns on in the drill by this name
   assert.deepStrictEqual(doc.spawners.map((s) => s.maxAlive), [1]);
+  // "never" ends the drill at the first kill: the bot has to come back, somewhere else in the spawner area
+  assert.deepStrictEqual(doc.actors.map((a) => a.behaviors.find((b) => b.kind === "respawn").mode), ["reSpawner"]);
   assert.strictEqual(doc.rules.playerMovable, true);
   assert.strictEqual(doc.rules.weapon, 'vandal');
   const lobby = fs.readFileSync(path.join(__dirname, '../app/match-lobby.js'), 'utf8');
