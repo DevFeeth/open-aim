@@ -201,6 +201,11 @@ html[data-aim-local]:not(#es) body .es-ml-stats h2 { margin: 0; padding-right: 6
 .es-ml .es-ml-stats p { margin: 8px 0 26px; color: #8b919d; }
 html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-stats .x { position: absolute; right: 28px; top: 28px; width: 38px; height: 38px; font-size: 17px !important; color: #fff !important; background: #171b23 !important; }
 html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-stats .x:hover { background: var(--es-red) !important; }
+/* stats-tabs-v1 */
+html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-stats .tabs { display: flex; gap: 6px; margin: -10px 0 22px; }
+html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-stats .tabs button { padding: 7px 14px !important; line-height: 1 !important; font: 600 13px var(--es-head) !important; text-transform: uppercase; color: #8b919d !important; background: #171b23 !important; }
+html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-stats .tabs button:hover { color: #fff !important; }
+html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-stats .tabs button[aria-pressed="true"] { color: #fff !important; background: var(--es-red) !important; }
 .es-ml-stats svg { display: block; width: 100%; overflow: visible; }
 .es-ml-stats text { fill: #8b919d; font: 400 14px var(--es-head); }
 .es-ml-stats text:is(.hi, .tip) { fill: #fff; font-weight: 600; }

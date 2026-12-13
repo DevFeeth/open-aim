@@ -771,12 +771,21 @@
     let all = [];
     try { all = JSON.parse(localStorage.getItem("al-workshop-runs-v1") || "[]"); } catch {}
     const timed = /^s/i.test(g.v.unit || "");
-    return { timed, runs: (Array.isArray(all) ? all : []).filter((r) => r && r.shareCode === g.code && !r.deletedAt && (timed ? r.end === "cleared" && num(r.seconds) : num(r.score))).sort((a, b) => a.createdAt - b.createdAt) };
+    return { timed, runs: (Array.isArray(all) ? all : []).filter((r) => r && r.shareCode === g.code && !r.deletedAt).sort((a, b) => a.createdAt - b.createdAt) };
   }
+  // stats-tabs-v1 (13 Dec 2026): the Stats chart can show the drill's score (or time), accuracy, or Shots standing still
+  // (stillShotRatio, saved by still-shots-history-v1: only runs since then, in drills where you can move).
+  const pct = (n) => `${n.toFixed(0)}%`;
+  const metrics = (timed) => [
+    timed ? { name: "Time", val: (r) => (r.end === "cleared" ? r.seconds : NaN), say: (n) => `${n.toFixed(1)}s`, low: true }
+      : { name: "Score", val: (r) => r.score, say: (n) => Math.round(n).toLocaleString("en-US") },
+    { name: "Accuracy", val: (r) => r.accuracy, say: pct },
+    { name: "Standing still", val: (r) => r.stillShotRatio, say: pct },
+  ];
   const num = (n) => typeof n === "number" && Number.isFinite(n);
-  function chart(runs, timed, bestAll) {
+  function chart(runs, m, bestAll) {
     const W = 520, H = 320, L = 12, R = W - 12, top = 44, low = 262;
-    const val = (r) => (timed ? r.seconds : r.score), say = (n) => (timed ? `${n.toFixed(1)}s` : Math.round(n).toLocaleString("en-US"));
+    const timed = !!m.low, val = m.val, say = m.say;
     const list = runs.slice(-SHOWN), vals = list.map(val), max = Math.max(...vals, bestAll), min = timed ? Math.min(...vals, bestAll) : 0;
     const X = (i) => (list.length === 1 ? W / 2 : L + (i * (R - L)) / (list.length - 1)), span = max - min || 1;
     const Y = (n) => (timed ? top + ((n - min) / span) * (low - top) : low - ((n - min) / span) * (low - top)); // better is always higher
@@ -795,15 +804,24 @@
   }
   function stats(g) {
     document.querySelector(".es-ml-stats")?.remove();
-    const { runs, timed } = runsOf(g), from = document.activeElement;
+    const { runs: all, timed } = runsOf(g), from = document.activeElement;
+    const tabs = metrics(timed).map((m) => ({ m, runs: all.filter((r) => num(m.val(r))) })).filter((t, i) => i === 0 || t.runs.length);
     const wrap = el("div", "es-ml-stats"), pan = el("div", "pan"), x = el("button", "x", "✕");
     wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-label", "Stats");
     x.setAttribute("aria-label", "Close");
-    const shownRuns = Math.min(SHOWN, runs.length);
     const played = window.__aimHours?.get().codes?.[g.code] || 0; // hours-played-v1
-    const sub = !runs.length ? "No runs yet" : shownRuns === 1 ? "1 run" : `Last ${shownRuns} runs`;
-    pan.append(el("h2", "", g.name), el("p", "", played >= 60 ? `${sub} · ${window.__aimHours.say(played)} played` : sub), x);
-    if (runs.length) { const vals = runs.map((r) => (timed ? r.seconds : r.score)); pan.append(chart(runs, timed, timed ? Math.min(...vals) : Math.max(...vals))); }
+    const sub = el("p"), bar = el("div", "tabs"), slot = el("div");
+    const show = (t) => {
+      const { m, runs } = t, shownRuns = Math.min(SHOWN, runs.length);
+      const line = !runs.length ? "No runs yet" : shownRuns === 1 ? "1 run" : `Last ${shownRuns} runs`;
+      sub.textContent = played >= 60 ? `${line} · ${window.__aimHours.say(played)} played` : line;
+      for (const b of bar.children) b.setAttribute("aria-pressed", String(b.textContent === m.name));
+      const vals = runs.map(m.val);
+      slot.replaceChildren(...(runs.length ? [chart(runs, m, m.low ? Math.min(...vals) : Math.max(...vals))] : []));
+    };
+    if (tabs.length > 1) for (const t of tabs) { const b = el("button", "", t.m.name); b.type = "button"; b.addEventListener("click", () => show(t)); bar.append(b); }
+    pan.append(el("h2", "", g.name), sub, ...(tabs.length > 1 ? [bar] : []), slot, x);
+    show(tabs[0]);
     wrap.append(pan);
     const close = () => { wrap.remove(); document.removeEventListener("keydown", keys, true); from?.focus?.({ preventScroll: true }); };
     const keys = (e) => { if (!wrap.isConnected) { document.removeEventListener("keydown", keys, true); return; } if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); } };
