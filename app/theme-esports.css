@@ -4384,3 +4384,8 @@ html[data-aim-local]:not(#es) body.es-rx-on .es-shotgraph { display: none !impor
   html[data-aim-local]:not(#es) body .es-rx-stats tbody th small { display: inline-block !important; margin: 0 0 0 6px !important; }
   html[data-aim-local]:not(#es) body .es-rx-stats td.now { font-size: 17px !important; }
 }
+@media (min-width: 1180px) and (min-height: 680px) {
+  /* Elite and Needs work no longer look alike (both were yellow-orange) */
+  html[data-aim-local]:not(#es) body .es-rx-stats tbody th small.is-elite { color: #c084fc !important; }
+  html[data-aim-local]:not(#es) body .es-rx-stats tbody th small.is-weak { color: #ff5c6a !important; }
+}
