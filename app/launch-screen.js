@@ -1,11 +1,39 @@
 // da-v2-launch (DA v2 board 7): extras on the game's drill loading screen (.al-wkload, restyled in
 // theme-esports.css). Only adds its own elements; the game's own ones are left as they are.
 // - the map name in outline behind the agent (from the minimap's label)
+// - the lobby's picks as chips (weapon, round, bot armor, enemy rank), when the lobby shows this drill
 // - "Step 3 of 6" on the loading bar (data-step, shown by the CSS)
 (() => {
   if (window.__esLaunchScreen) return;
   window.__esLaunchScreen = true;
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const norm = (s) => (s || "").trim().replace(/\s+/g, " ").toLowerCase();
+
+  // The lobby's bottom bar: weapon button, then steppers whose <small> names them. Each chip is a list of
+  // the lobby's own words, kept as separate text so the interface language translates each one.
+  function picks(title) {
+    const lobby = window.__aimLobby?.root?.();
+    const shown = lobby?.querySelector(".es-ml h1, .es-ml h2")?.textContent;
+    if (!lobby || !shown || !norm(title).includes(norm(shown))) return [];
+    const out = [];
+    const gun = lobby.querySelector(".es-ml-gunbtn span");
+    if (gun) out.push([gun.querySelector("b")?.textContent, gun.querySelector("small")?.textContent].filter(Boolean));
+    for (const small of lobby.querySelectorAll(".es-ml small")) {
+      const name = small.textContent.trim(), value = small.previousElementSibling?.textContent.trim();
+      if (!value) continue;
+      if (name === "Round") out.push([value]);
+      else if (name === "Bot armor") out.push([value, name]);
+      else if (name === "Enemy rank") out.push(value === "Off" ? [name, value] : [value]);
+    }
+    return out;
+  }
+
+  function decorate(root) {
+    const head = root.querySelector(".al-wkload-head"), title = head?.querySelector("h1")?.textContent || "";
+    if (!head) return;
+    const chips = picks(title);
+    if (chips.length) { const row = el("div", "es-wl-chips"); for (const c of chips) { const chip = el("span"); c.forEach((word, i) => chip.append(i ? " " : "", word)); row.append(chip); } head.append(row); }
+  }
 
   // The minimap (and its label) can arrive after the first paint.
   function mapName(root) {
@@ -29,6 +57,7 @@
     if (root === current) return;
     inner?.disconnect(); inner = null; current = root;
     if (!root) return;
+    decorate(root);
     mapName(root);
     steps(root);
     inner = new MutationObserver(() => { mapName(root); steps(root); });
