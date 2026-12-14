@@ -141,7 +141,7 @@ html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-go:hover { backgroun
 .es-ml-fanedge { position: absolute; left: calc(var(--slant) - 1px); top: 0; bottom: 0; width: calc(var(--lean) + 6px); z-index: 7; pointer-events: none; background: var(--es-red); clip-path: polygon(calc(100% - 6px) 0, 100% 0, 6px 100%, 0 100%); transform: translateX(var(--far)); visibility: hidden; transition: transform var(--wipe), visibility .45s; }
 .es-ml-scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; visibility: hidden; transition: visibility .45s; background: #10131a; }
 .es-ml.is-fan .es-ml-scene { visibility: visible; transition: none; }
-.es-ml-scene i { position: absolute; inset: 0; background: center / cover no-repeat; transition: background-image .2s; }
+.es-ml-scene > i { position: absolute; inset: 0; background: center / cover no-repeat; transition: background-image .2s; }
 .es-ml-scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(9, 11, 15, .85), rgba(9, 11, 15, 0) 42%); }
 .es-ml-scene[data-id="duel"] i { background-position: center top; }
 .es-ml-scene img { position: absolute; z-index: 1; right: -12%; bottom: -20%; height: 112%; max-width: none; pointer-events: none; }
@@ -438,3 +438,14 @@ html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-go { padding: 0 34px
 .es-ml-gunbtn .gi { width: 64px; }
 .es-ml-act .es-ml-step > div { min-width: 108px; }
 html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-seg button { padding: 0 10px !important; }
+/* da-v2 fixes: the lobby's wipe reaches past its slanted start; the sort menu opens to the right; the picker's x; rolling card names */
+.es-ml { --far: calc(100vw - var(--side) + 2 * var(--lean) + 12px); }
+.es-ml-under .es-ml-menu { left: 0; right: auto; }
+html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-fanx { margin: 0 !important; }
+html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-fanclose { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .16) !important; color: #c9ced6 !important; font-size: 16px !important; }
+html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-fanclose:hover { border-color: #fff !important; color: #fff !important; }
+.es-ml-card .nm { display: block; -webkit-line-clamp: unset; }
+.es-ml-card .nm > span { display: block; will-change: transform; }
+.es-ml-fanq { min-width: 140px; }
+.es-ml-runs .bars span { max-width: 44px; }
+html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-fanhead { flex-wrap: nowrap; padding-right: calc(var(--lean) + 12px) !important; }

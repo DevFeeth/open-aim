@@ -333,12 +333,27 @@
         top1.append(el("small", "", levels(g)));
         rec.append(el("small", "", g.v.best ? "Record" : "Not played"), el("b", g.v.best ? "" : "none", g.v.best || "—"));
         low.append(rec, el("span", "go", "Open ›"));
-        c.append(top1, el("b", "nm", name ? g.name : `${g.v.map} · ${g.name}`), low);
+        const nm = el("b", "nm");
+        nm.append(el("span", "", name ? g.name : `${g.v.map} · ${g.name}`));
+        c.append(top1, nm, low);
         cards.append(c);
       }
       rail.replaceChildren(head, cards);
+      requestAnimationFrame(() => rollNames(cards));
     } else rail.replaceChildren();
     hero.replaceChildren(...out);
+  }
+
+  // da-v2-picker: a name taller than its card scrolls up slowly, stays 1 s at its end, then starts again from the top.
+  function rollNames(box) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (const nm of box.querySelectorAll(".nm")) {
+      const txt = nm.firstElementChild, d = txt.offsetHeight - nm.clientHeight;
+      if (d < 3) continue;
+      const roll = Math.max(1.5, d / 14), all = 1 + roll + 1, at = (t) => t / all, y = `translateY(-${d}px)`;
+      txt.animate([{ transform: "none", offset: 0 }, { transform: "none", offset: at(1) }, { transform: y, offset: at(1 + roll) }, { transform: y, offset: 1 }],
+        { duration: all * 1000, iterations: Infinity });
+    }
   }
 
   function paintFilters() {
@@ -393,8 +408,8 @@
     rows.unshift({ m: "", n: groups.length, id: "all" });
     // da-v2-picker: "Pick a map" and a search, one strip per map (how many drills you played, new ones), then the modes
     // as tiles (Aim Rush, Aim Reflex, Agent duels, My scenarios, Playlists, Create).
-    const head = el("div", "es-ml-fanhead"), close = btn("es-ml-fanx", undefined, "menu", "map"), q = el("label", "es-ml-fanq"), input = el("input");
-    close.append(el("span", "", "Pick a map"));
+    const head = el("div", "es-ml-fanhead"), close = btn("es-ml-fanclose", "✕", "menu", "map"), q = el("label", "es-ml-fanq"), input = el("input");
+    close.setAttribute("aria-label", "Close"); close.title = "Close";
     input.type = "text"; input.placeholder = "Search maps and drills"; input.setAttribute("aria-label", "Search maps and drills"); input.spellcheck = false; input.value = fanQ;
     q.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="6" r="4.4"/><path d="m9.4 9.4 4 4"/></svg>';
     q.append(input);
@@ -404,11 +419,11 @@
       if (e.key === "Escape" && input.value) { e.preventDefault(); e.stopPropagation(); input.value = fanQ = ""; filterFan(); return; }
       if (!/^(ArrowUp|ArrowDown|Escape)$/.test(e.key)) e.stopPropagation();
     });
-    head.append(close, q);
+    head.append(el("h2", "es-ml-fanx", "Pick a map"), q, close);
     const strip = (r, cls, id, name, n, mode) => {
       const b = btn(`es-ml-band${cls}${r !== null && S.map === r ? " on" : ""}`, undefined, r === null ? "create" : "map", r ?? undefined);
       if (r !== null) b.setAttribute("aria-pressed", String(S.map === r));
-      const show = () => scene(r ?? "Create", id, n);
+      const show = () => { for (const x of root.querySelectorAll(".es-ml-fan .es-ml-band.on")) x.classList.remove("on"); b.classList.add("on"); scene(r ?? "Create", id, n); };
       b.addEventListener("pointerenter", show);
       b.addEventListener("focus", show);
       b.dataset.find = `${name} ${r === null || id === "playlists" ? "" : mapStats(r).list.map((g) => g.name).join(" ")}`.toLowerCase();
@@ -1065,7 +1080,7 @@
     root.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-act]");
       if (b && !b.disabled) act(b);
-      else if (menu && !e.target.closest(".es-ml-guns")) { menu = ""; paintFilters(); }
+      else if (menu && !e.target.closest(".es-ml-guns") && !(menu === "map" && e.target.closest(".es-ml-fan, .es-ml-scene"))) { menu = ""; paintFilters(); }
     });
     root.addEventListener("dblclick", (e) => { if (e.target.closest(".es-ml-row")) root.querySelector(".es-ml-go")?.click(); });
     view.append(root);
