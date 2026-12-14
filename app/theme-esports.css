@@ -1855,7 +1855,8 @@ html[data-aim-local]:not(#es) body .al-wkload-agent img { height: 100% !importan
 /* the map name in outline, behind the agent (launch-screen.js) */
 html[data-aim-local]:not(#es) body .al-wkload .es-wl-map {
   position: absolute; right: 40px; bottom: calc(var(--wl-bar) - 16px); z-index: 1; pointer-events: none;
-  font: 700 clamp(120px, 13.5vw, 260px)/0.8 var(--es-head) !important; font-stretch: 75% !important; letter-spacing: 0.02em; text-transform: uppercase;
+  /* a static font: Bahnschrift is variable, its glyphs are overlapping pieces and the stroke draws every one */
+  font: 400 clamp(130px, 14.5vw, 280px)/0.8 Impact, "Arial Black", sans-serif !important; letter-spacing: 0.02em; text-transform: uppercase;
   color: transparent !important; -webkit-text-stroke: 2px rgba(255, 255, 255, 0.35) !important;
 }
 
