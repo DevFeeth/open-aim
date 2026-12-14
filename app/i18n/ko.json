@@ -4357,5 +4357,10 @@
  "Video › Smoothness": "비디오 › 부드러움",
  "Visuals › Enemy outlines": "비주얼 › 적 윤곽선",
  "190px · zoom ×1.5": "190px · 확대 ×1.5",
- "Ascent HOLD A SITE": "어센트 A 사이트 지키기"
+ "Ascent HOLD A SITE": "어센트 A 사이트 지키기",
+ "Tip: Playlists starts with the 5-min warm-up, five 1-minute drills in a row.": "팁: 플레이리스트 맨 위의 5분 워밍업은 1분짜리 드릴 다섯 개를 연달아 플레이해요.",
+ "Tip: in a drill's lobby, Bot armor gives the bots 100 HP plus real armor.": "팁: 드릴 로비의 봇 방어구(Bot armor)를 켜면 봇이 체력 100에 실제 방어구를 입어요.",
+ "Tip: Settings › Video › Smoothness › Performance turns off the glass blur and looping animations.": "팁: 설정 › 비디오 › 스무딩 › 성능을 고르면 유리 블러와 반복 애니메이션이 꺼져요.",
+ "Tip: Import VALORANT settings, in Settings, brings in your sensitivity, crosshair and key binds.": "팁: 설정의 VALORANT 설정 가져오기로 감도, 조준선, 키 설정을 불러올 수 있어요.",
+ "Tip: Tools › Backups keeps your last 10 launch backups and can restore any of them.": "팁: 도구 › 백업에는 최근 실행 백업 10개가 남아 있고, 어느 것이든 복원할 수 있어요."
 }

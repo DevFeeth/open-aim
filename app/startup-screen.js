@@ -3,13 +3,11 @@
 // page started, interface in place, training list filled. Never stays longer than
 // MAX_MS, and never shows on later in-page navigation (only on a page load).
 //
-// Look: a small target in the middle closes in around a red V (lock-on), with the
-// current step underneath. Behind it:
-//  - normal start: one of three backgrounds, picked at random (never the same twice in a row):
-//    H map cycle (map covers fade one into the next, an agent on each side),
-//    I strips (every map as a slanted strip with an agent, one lit at a time),
-//    J agent wall (every agent's face as a tilted wall, a map band across the middle);
-//  - coming back with the Studio's Lobby button: the Studio home's wall art, with STUDIO above the step.
+// Look (da-v2-startup, DA v2 board 8): a target in the middle closes in around a red V (lock-on), the
+// OPENVAIM wordmark, a 4-step bar with the current step, and a tip. Behind it:
+//  - normal start: every map as a slanted strip with its agent and name, one lit at a time
+//    (all still in Performance mode, Settings > Video > Smoothness);
+//  - coming back with the Studio's Lobby button: the Studio home's wall art, with CREATOR above the step.
 // Pictures are the game's own: /aim-maps/<map>.cover.webp, /images/agent-art/, /studio/icons/agents/.
 (() => {
   if (window.__aimStartupScreen) return;
@@ -32,52 +30,42 @@
 body:has(.al-wkload,.tl-wait) .es-startup.su-launch{display:none}
 .es-startup .su-corner{position:absolute;left:56px;top:40px;z-index:6;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.15em}
 .es-startup .su-corner i{width:5px;height:17px;background:var(--es-red,#ff4655);transform:skew(-16deg)}
-/* lock-on centre */
-.es-startup .su-lock{position:absolute;left:50%;top:50%;z-index:5;width:220px;height:220px;transform:translate(-50%,-50%)}
+/* lock-on centre: target, wordmark, step bar, tip */
+.es-startup .su-mid{position:absolute;left:50%;top:50%;z-index:5;transform:translate(-50%,-54%);display:flex;flex-direction:column;align-items:center;gap:26px}
+.es-startup .su-lock{position:relative;width:260px;height:260px}
 .es-startup .su-lock svg{width:100%;height:100%;overflow:visible}
-.es-startup .su-ring{transform-origin:110px 110px;animation:su-close 2.2s cubic-bezier(.6,0,.3,1) infinite}
+.es-startup .su-ring{transform-origin:150px 150px;animation:su-close 2.2s cubic-bezier(.6,0,.3,1) infinite}
 .es-startup .su-ring.b{animation-delay:.18s}.es-startup .su-ring.c{animation-delay:.36s}
-.es-startup .su-brk{transform-origin:110px 110px;animation:su-snap 2.2s cubic-bezier(.6,0,.3,1) infinite}
-.es-startup .su-v{position:absolute;left:50%;top:50%;width:62px;transform:translate(-50%,-52%);animation:su-pop 2.2s cubic-bezier(.6,0,.3,1) infinite}
-.es-startup .su-v svg{display:block;width:100%;height:auto}
-@keyframes su-close{0%{transform:scale(2.4);opacity:0}35%{opacity:1}70%,100%{transform:scale(1);opacity:.9}}
-@keyframes su-snap{0%,45%{transform:scale(1.5);opacity:.2}70%,100%{transform:scale(1);opacity:1}}
-@keyframes su-pop{0%,55%{transform:translate(-50%,-52%) scale(.6);opacity:.35}72%{transform:translate(-50%,-52%) scale(1.08);opacity:1}100%{transform:translate(-50%,-52%) scale(1);opacity:1}}
-.es-startup .su-lock-txt{position:absolute;left:50%;top:calc(50% + 150px);z-index:5;transform:translateX(-50%);text-align:center;white-space:nowrap}
-.es-startup .su-lock-tag{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;color:#c9ced6;font-size:12px;font-weight:700;letter-spacing:.18em}
-.es-startup .su-lock-tag i{width:4px;height:15px;background:var(--es-red,#ff4655);transform:skew(-16deg)}
-.es-startup .su-lock-step{color:var(--es-muted,#9aa1ae);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-stretch:75%}
-.es-startup .su-grid{position:absolute;inset:0;z-index:2;pointer-events:none;background-image:linear-gradient(#7ba8b70f 1px,transparent 1px),linear-gradient(90deg,#7ba8b70f 1px,transparent 1px);background-size:48px 48px}
-.es-startup .su-vig{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,#07090d55 0%,#07090dcc 62%,#07090d 100%)}
+.es-startup .su-brk{transform-origin:150px 150px;animation:su-snap 2.2s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes su-close{0%{transform:scale(1.5);opacity:0}40%{opacity:.8}70%,100%{transform:scale(1);opacity:.55}}
+@keyframes su-snap{0%{transform:scale(1.25)}60%,100%{transform:scale(1)}}
+.es-startup .su-word{font-size:56px;font-weight:700;font-stretch:75%;line-height:1;letter-spacing:.04em}
+.es-startup .su-word span{color:var(--es-red,#ff4655)}
+.es-startup .su-tag{display:flex;align-items:center;gap:10px;margin-bottom:-12px;color:#c9ced6;font-size:13px;font-weight:700;letter-spacing:.18em}
+.es-startup .su-tag i{width:4px;height:15px;background:var(--es-red,#ff4655);transform:skew(-16deg)}
+.es-startup .su-bar{width:420px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.es-startup .su-segs{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.es-startup .su-segs i{position:relative;height:6px;overflow:hidden;background:#ffffff26}
+.es-startup .su-segs i.done{background:#f4f5f7}
+.es-startup .su-segs i.now:after{content:"";position:absolute;left:0;top:0;bottom:0;background:var(--es-red,#ff4655);animation:su-fill 2.6s linear infinite}
+@keyframes su-fill{from{width:0}to{width:100%}}
+.es-startup .su-lock-step{font-size:20px;color:#e6e8ec;white-space:nowrap}
+.es-startup .su-lock-step small{font-size:inherit;color:var(--es-muted,#9aa1ae)}
+.es-startup .su-tip{max-width:520px;margin:6px 0 0;text-align:center;font-size:16px;line-height:1.45;color:#c9ced6}
+.es-startup .su-vig{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse 620px 420px at 50% 52%,#07090de6 0%,#07090dbf 45%,#07090d00 100%)}
 /* Studio: the Studio home's wall art */
 .es-startup.su-studio{background:#08111b}
 .es-startup .sw-wall{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-/* H: map cycle */
-.es-startup .h-map{position:absolute;inset:-2%;background:center/cover no-repeat;opacity:0;transition:opacity 1.2s ease;filter:saturate(.55) brightness(.42);animation:su-drift 14s linear infinite alternate}
-.es-startup .h-map.on{opacity:1}
-@keyframes su-drift{from{transform:scale(1.04)}to{transform:scale(1.1) translateX(-1.5%)}}
-.es-startup .h-agent{position:absolute;right:-4%;bottom:-6%;z-index:4;height:104%;aspect-ratio:760/690;background:right bottom/contain no-repeat;opacity:0;transition:opacity 1.2s ease;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 35%)}
-.es-startup .h-agent.on{opacity:.9}
-.es-startup .h-agent.left{left:-4%;right:auto;background-position:left bottom;-webkit-mask-image:linear-gradient(270deg,transparent 0%,#000 35%)}
-.es-startup .h-name{position:absolute;left:56px;bottom:46px;z-index:5;font:italic 800 clamp(40px,5vw,84px)/1 var(--es-head,"Bahnschrift",sans-serif);font-stretch:condensed;letter-spacing:-.02em;color:#ffffff1c;text-transform:uppercase}
-/* I: strips */
-.es-startup .i-strips{position:absolute;inset:0 -6%;display:flex;gap:6px;transform:skewX(-12deg)}
-.es-startup .i-strip{position:relative;flex:1;overflow:hidden;background:#0c0f14}
-.es-startup .i-strip .m{position:absolute;inset:0 -40%;transform:skewX(12deg);background:center/cover no-repeat;filter:saturate(.5) brightness(.38);transition:filter .4s}
-.es-startup .i-strip .a{position:absolute;left:-40%;right:-40%;bottom:-4%;height:86%;transform:skewX(12deg);background:center bottom/auto 100% no-repeat;filter:brightness(.55) saturate(.7);transition:filter .4s}
-.es-startup .i-strip.hi .m{filter:saturate(.9) brightness(.6)}
-.es-startup .i-strip.hi .a{filter:none}
-.es-startup .i-strip.hi:after{content:"";position:absolute;inset:0;border:2px solid var(--es-red,#ff4655)}
-.es-startup .i-strip b{position:absolute;left:0;right:0;top:9%;transform:skewX(12deg);text-align:center;font:italic 800 clamp(13px,1.3vw,22px)/1 var(--es-head,"Bahnschrift",sans-serif);color:#ffffff66;letter-spacing:.03em}
-.es-startup .i-strip.hi b{color:#fff}
-.es-startup.su-i .su-vig{background:radial-gradient(ellipse at center,#07090d30 0%,#07090d99 55%,#07090df0 100%)}
-/* J: agent wall */
-.es-startup .j-faces{position:absolute;inset:-40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;transform:rotate(-8deg) scale(1.15);opacity:.32;filter:grayscale(.75)}
-.es-startup .j-faces img{width:100%;aspect-ratio:1;object-fit:cover;background:#10131a}
-.es-startup .j-band{position:absolute;left:0;right:0;top:50%;z-index:2;height:260px;overflow:hidden;transform:translateY(-50%) skewY(-4deg);border-top:2px solid var(--es-red,#ff4655);border-bottom:1px solid #ffffff1a}
-.es-startup .j-band div{position:absolute;inset:-30px 0;transform:skewY(4deg);background:center/cover no-repeat;filter:saturate(.6) brightness(.45)}
-.es-startup.su-j .su-vig{background:radial-gradient(ellipse at center,#07090d40 0%,#07090db0 60%,#07090d 100%)}
-@media(prefers-reduced-motion:reduce){.es-startup .su-ring,.es-startup .su-brk,.es-startup .su-v,.es-startup .h-map{animation:none}}`;
+/* map strips */
+.es-startup .i-strips{position:absolute;left:-140px;top:-40px;bottom:-40px;display:flex;gap:6px}
+.es-startup .i-strip{position:relative;width:196px;height:100%;overflow:hidden;transform:skewX(-12deg);filter:brightness(.38) saturate(.55);transition:filter .3s}
+.es-startup .i-strip .m{position:absolute;inset:0 -120px;transform:skewX(12deg);background:center/cover no-repeat}
+.es-startup .i-strip .a{position:absolute;left:-60%;right:-60%;bottom:0;height:74%;transform:skewX(12deg);background:center bottom/contain no-repeat}
+.es-startup .i-strip:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#07090dbf 0,#07090d00 26%,#07090d00 70%,#07090dcc 100%)}
+.es-startup .i-strip b{position:absolute;z-index:2;left:0;right:0;bottom:84px;transform:skewX(12deg);text-align:center;font-size:24px;font-weight:700;font-stretch:75%;letter-spacing:.06em}
+.es-startup .i-strip.hi{filter:brightness(1.05) saturate(1.1)}
+.es-startup .i-strip.hi:after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:60px;height:5px;background:var(--es-red,#ff4655)}
+@media(prefers-reduced-motion:reduce){.es-startup .su-ring,.es-startup .su-brk,.es-startup .su-segs i.now:after{animation:none}}`;
   document.head.append(style);
   const pageStyle = style;
 
@@ -91,19 +79,30 @@ body:has(.al-wkload,.tl-wait) .es-startup.su-launch{display:none}
   let launching = fromCreatorPlay || (onLobby && /[?&]pw=/.test(location.search));
   try { if (onLobby && sessionStorage.getItem("review-play")) launching = true; } catch {}
 
-  const MAPS = [["ascent", "Ascent"], ["bonsai", "Split"], ["canyon", "Fracture"], ["duality", "Bind"], ["jam", "Lotus"], ["juliett", "Sunset"], ["pitt", "Pearl"], ["plummet", "Summit"], ["port", "Icebox"], ["rook", "Corrode"], ["triad", "Haven"]];
-  const AGENTS = ["astra", "breach", "brimstone", "chamber", "clove", "cypher", "deadlock", "fade", "gekko", "harbor", "iso", "jett", "kayo", "killjoy", "miks", "neon", "omen", "phoenix", "raze", "reyna", "sage", "skye", "sova", "tejo", "veto", "viper", "vyse", "waylay", "yoru"];
+  // Each map with the same agent every time (DA v2 board 8).
+  const MAPS = [["ascent", "Ascent", "astra"], ["bonsai", "Split", "jett"], ["triad", "Haven", "sage"], ["plummet", "Summit", "sova"], ["jam", "Lotus", "viper"], ["rook", "Corrode", "chamber"], ["duality", "Bind", "raze"], ["juliett", "Sunset", "neon"], ["pitt", "Pearl", "harbor"], ["port", "Icebox", "killjoy"], ["canyon", "Fracture", "breach"]];
   const cover = (m) => `/local/loading/maps/${m}.cover.webp`;
-  const art = (a) => `/local/loading/agents/${a === "kayo" ? "kay-o" : a}.webp`;
-  const face = (a) => `/local/loading/faces/${a}.png`;
-  const shuffled = (list) => list.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+  const art = (a) => `/local/loading/agents/${a}.webp`;
+  // One at random under the step bar. Only things the app really has: check them again when a feature moves.
+  const TIPS = [
+    "Tip: Playlists starts with the 5-min warm-up, five 1-minute drills in a row.",
+    "Tip: in a drill's lobby, Bot armor gives the bots 100 HP plus real armor.",
+    "Tip: Settings › Video › Smoothness › Performance turns off the glass blur and looping animations.",
+    "Tip: Import VALORANT settings, in Settings, brings in your sensitivity, crosshair and key binds.",
+    "Tip: Tools › Backups keeps your last 10 launch backups and can restore any of them.",
+  ];
+  let still = false; // Performance mode: nothing loops but the lock-on
+  try { still = localStorage.getItem("es-ui-mode") === "performance"; } catch {}
 
-  const LOCK = (tag) =>
-    '<div class="su-lock" aria-hidden="true"><svg viewBox="0 0 220 220">' +
-    '<g fill="none" stroke="#8bcbd7" stroke-opacity=".45" stroke-width="2"><circle class="su-ring" cx="110" cy="110" r="96"/><circle class="su-ring b" cx="110" cy="110" r="64"/><circle class="su-ring c" cx="110" cy="110" r="34"/></g>' +
-    '<g class="su-brk" fill="none" stroke="#ff4655" stroke-width="3"><path d="M62 40H40v22M158 40h22v22M62 180H40v-22M158 180h22v-22"/></g></svg>' +
-    '<div class="su-v"><svg viewBox="0 0 100 100"><polygon points="4,10 30,10 62,90 47,90" fill="#ff4655"/><polygon points="96,10 70,10 52,55 64,72" fill="#ff4655" fill-opacity=".72"/></svg></div></div>' +
-    '<div class="su-lock-txt">' + (tag ? `<div class="su-lock-tag"><i></i>${tag}</div>` : "") + '<div class="su-lock-step"></div></div>';
+  const LOCK = (tag) => '<div class="su-mid">' +
+    (tag ? `<div class="su-tag"><i></i>${tag}</div>` : "") +
+    '<div class="su-lock" aria-hidden="true"><svg viewBox="0 0 300 300">' +
+    '<g fill="none" stroke="#f4f5f7" stroke-width="2"><circle class="su-ring" cx="150" cy="150" r="130"/><circle class="su-ring b" cx="150" cy="150" r="88"/><circle class="su-ring c" cx="150" cy="150" r="46"/></g>' +
+    '<g class="su-brk" fill="none" stroke="#ff4655" stroke-width="4"><path d="M88 58H58v30M212 58h30v30M88 242H58v-30M212 242h30v-30"/></g>' +
+    '<g transform="translate(110 112) scale(.8)"><polygon points="4,10 30,10 62,90 47,90" fill="#ff4655"/><polygon points="96,10 70,10 52,55 64,72" fill="#ff4655" fill-opacity=".72"/></g></svg></div>' +
+    '<b class="su-word">OPEN<span>VAIM</span></b>' +
+    '<div class="su-bar"><div class="su-segs"><i></i><i></i><i></i><i></i></div><div class="su-lock-step"></div></div>' +
+    (tag ? "" : `<p class="su-tip">${TIPS[Math.floor(Math.random() * TIPS.length)]}</p>`) + '</div>';
   const CORNER = '<div class="su-corner"><i></i>OPENVAIM</div>';
 
   // The Studio home's wall art (site/local/workshop-wall.svg), without its big target.
@@ -132,6 +131,7 @@ body:has(.al-wkload,.tl-wait) .es-startup.su-launch{display:none}
     cover.setAttribute("role", "status");
     cover.innerHTML = STUDIO_WALL + LOCK("CREATOR");
     cover.querySelector(".su-lock-step").textContent = "Opening the Creator · 1/4";
+    cover.querySelector(".su-segs i").className = "now";
     document.body.append(cover);
     // If the page is still here after a while (the jump didn't happen), take it away again.
     setTimeout(() => { cover.classList.add("is-done"); setTimeout(() => cover.remove(), 320); }, 9000);
@@ -165,40 +165,14 @@ body:has(.al-wkload,.tl-wait) .es-startup.su-launch{display:none}
     root.classList.add("su-studio");
     root.innerHTML = STUDIO_WALL + LOCK("CREATOR");
   } else {
-    // Pick H, I or J, never the one shown last time.
-    const KEY = "es-startup-look";
-    let last = "";
-    try { last = localStorage.getItem(KEY) || ""; } catch {}
-    const look = shuffled(["h", "i", "j"].filter((x) => x !== last))[0];
-    try { localStorage.setItem(KEY, look); } catch {}
-    root.classList.add("su-" + look);
-    const maps = shuffled(MAPS), agents = shuffled(AGENTS);
-
-    if (look === "h") {
-      root.innerHTML = maps.map(([m]) => `<div class="h-map" style="background-image:url(${cover(m)})"></div>`).join("") +
-        '<div class="h-agent"></div><div class="h-agent left"></div><div class="su-grid"></div><div class="su-vig"></div><div class="h-name"></div>' + CORNER + LOCK("");
-      let k = 0;
-      every(2600, () => {
-        root.querySelectorAll(".h-map").forEach((el, i) => el.classList.toggle("on", i === k % maps.length));
-        root.querySelector(".h-name").textContent = maps[k % maps.length][1];
-        root.querySelectorAll(".h-agent").forEach((el, side) => {
-          el.classList.remove("on");
-          setTimeout(() => { el.style.backgroundImage = `url(${art(agents[(k * 2 + side) % agents.length])})`; el.classList.add("on"); }, 350);
-        });
-        k++;
-      });
-    } else if (look === "i") {
-      root.innerHTML = '<div class="i-strips">' +
-        maps.map(([m, name], i) => `<div class="i-strip"><div class="m" style="background-image:url(${cover(m)})"></div><div class="a" style="background-image:url(${art(agents[i % agents.length])})"></div><b>${name.toUpperCase()}</b></div>`).join("") +
-        '</div><div class="su-grid"></div><div class="su-vig"></div>' + CORNER + LOCK("");
-      let k = 0;
-      every(900, () => { root.querySelectorAll(".i-strip").forEach((el, i) => el.classList.toggle("hi", i === k % maps.length)); k++; });
-    } else {
-      root.innerHTML = '<div class="j-faces">' + Array.from({ length: 140 }, (_, i) => `<img src="${face(agents[i % agents.length])}" alt="">`).join("") +
-        '</div><div class="j-band"><div></div></div><div class="su-vig"></div>' + CORNER + LOCK("");
-      let k = 0;
-      every(1400, () => { root.querySelector(".j-band div").style.backgroundImage = `url(${cover(maps[k % maps.length][0])})`; k++; });
-    }
+    root.classList.add("su-i");
+    root.innerHTML = '<div class="i-strips">' +
+      MAPS.map(([m, name, agent]) => `<div class="i-strip"><div class="m" style="background-image:url(${cover(m)})"></div><div class="a" style="background-image:url(${art(agent)})"></div><b>${name.toUpperCase()}</b></div>`).join("") +
+      '</div><div class="su-vig"></div>' + CORNER + LOCK("");
+    const strips = root.querySelectorAll(".i-strip");
+    let k = 0;
+    if (still) strips[0].classList.add("hi");
+    else every(900, () => { strips.forEach((el, i) => el.classList.toggle("hi", i === k % strips.length)); k++; });
   }
   document.body.append(root);
   performance.mark("aim-startup-screen");
@@ -210,7 +184,10 @@ body:has(.al-wkload,.tl-wait) .es-startup.su-launch{display:none}
   function show(n) {
     if (n <= step) return;
     step = n;
-    root.querySelector(".su-lock-step").textContent = `${TITLES[Math.min(n, 3)]} · ${Math.min(n + 1, 4)}/4`;
+    const at = Math.min(n, 3), line = root.querySelector(".su-lock-step");
+    // Two parts so the step's name finds its translation; "· 3/4" has no words.
+    line.replaceChildren(TITLES[at], Object.assign(document.createElement("small"), { textContent: ` · ${at + 1}/4` }));
+    root.querySelectorAll(".su-segs i").forEach((seg, i) => { seg.className = i < at || n >= 3 ? "done" : i === at ? "now" : ""; });
   }
   show(0);
 

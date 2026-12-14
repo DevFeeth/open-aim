@@ -1620,5 +1620,10 @@
   "Your tracer thickness": "Толщина ваших трассеров",
   "Your VALORANT sensitivity in other games": "Чувствительность из VALORANT в других играх",
   "Your weapon": "Ваше оружие",
-  "{} body hits": "Попадания в корпус: {}"
+  "{} body hits": "Попадания в корпус: {}",
+ "Tip: Playlists starts with the 5-min warm-up, five 1-minute drills in a row.": "Совет: в плейлистах первой идёт 5-минутная разминка — пять минутных дрилов подряд.",
+ "Tip: in a drill's lobby, Bot armor gives the bots 100 HP plus real armor.": "Совет: в лобби дрила Bot armor даёт ботам 100 HP и настоящую броню.",
+ "Tip: Settings › Video › Smoothness › Performance turns off the glass blur and looping animations.": "Совет: Настройки › Видео › Плавность › Performance отключает размытие стекла и зацикленные анимации.",
+ "Tip: Import VALORANT settings, in Settings, brings in your sensitivity, crosshair and key binds.": "Совет: Import VALORANT settings в настройках переносит вашу чувствительность, прицел и клавиши.",
+ "Tip: Tools › Backups keeps your last 10 launch backups and can restore any of them.": "Совет: Tools › Backups хранит 10 последних резервных копий при запуске, любую можно восстановить."
 }

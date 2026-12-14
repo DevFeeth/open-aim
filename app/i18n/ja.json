@@ -4284,5 +4284,10 @@
  "Video › Smoothness": "ビデオ › なめらかさ",
  "Visuals › Enemy outlines": "ビジュアル › 敵の輪郭",
  "190px · zoom ×1.5": "190px · ズーム ×1.5",
- "Ascent HOLD A SITE": "アセント Aサイト防衛"
+ "Ascent HOLD A SITE": "アセント Aサイト防衛",
+ "Tip: Playlists starts with the 5-min warm-up, five 1-minute drills in a row.": "ヒント：プレイリストの先頭にある5分ウォームアップでは、1分のドリルを5本続けてプレイします。",
+ "Tip: in a drill's lobby, Bot armor gives the bots 100 HP plus real armor.": "ヒント：ドリルのロビーでBot armorを選ぶと、ボットはHP 100と本物のアーマーになります。",
+ "Tip: Settings › Video › Smoothness › Performance turns off the glass blur and looping animations.": "ヒント：設定 › ビデオ › 平滑性 › パフォーマンスで、ガラスのぼかしとループするアニメーションがオフになります。",
+ "Tip: Import VALORANT settings, in Settings, brings in your sensitivity, crosshair and key binds.": "ヒント：設定の「VALORANTの設定を読み込む」で、感度・クロスヘア・キー設定を取り込めます。",
+ "Tip: Tools › Backups keeps your last 10 launch backups and can restore any of them.": "ヒント：ツール › バックアップには直近10回の起動時バックアップが残り、どれでも復元できます。"
 }
