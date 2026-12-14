@@ -1,30 +1,75 @@
-// result-coach-v1 (14 Dec 2026): da-v2 board 5. On the full-screen result (.al-result-overlay.es-has-pm), a Coach panel
-// sits in the left column: what to keep (the stats rated Elite or Great) and what to work on (the ones rated Needs work),
-// read from the game's own stat strip (.al-run-strip: label, value, tier). The "vs your best" column (.es-run-side,
-// best-run.js and counter-strafe.js) moves under it, so nothing covers the score. Nothing is saved.
+// result-coach-v1 (14 Dec 2026): da-v2 board 5. On the full-screen result (.al-result-overlay.es-has-pm) the left column
+// is ours: a Coach panel (stats rated Elite / Great to keep, Needs work to work on) and one stats table with the board's
+// columns: This run, vs last, Best. "This run", "vs last" and the rating come from the game's stat strip (.al-run-strip,
+// hidden in this layout); "Best" comes from best-run.js's "vs your best" table (.es-best, hidden too). Other panels of
+// the side column (.es-run-side, e.g. the counter-strafe summary) move under the table. Nothing is saved.
 (() => {
   if (window.__aimResultCoach) return;
   window.__aimResultCoach = true;
   const TIER = { elite: 3, great: 2, good: 1, weak: 0 };
+  const SAY = { elite: "Elite", great: "Great", good: "Good", weak: "Needs work" };
+  const BEST_LABEL = { "Headshot rate": "Headshots" }; // strip label -> best-run label, when they differ
   const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
 
-  // [{ label, value, tier }] from the stat strip; stats without a tier are left out
+  // [{ label, value, delta, deltaCls, tier }] from the game's stat strip
   function stats(overlay) {
     return [...overlay.querySelectorAll(".al-run-strip > div")].map((d) => {
+      const b = d.querySelector("b"), i = b?.querySelector("i");
+      const v = b?.cloneNode(true);
+      v?.querySelector("i")?.remove();
       const tier = [...(d.querySelector(".al-run-tier")?.classList || [])].find((c) => c.startsWith("is-"))?.slice(3);
-      const b = d.querySelector("b")?.cloneNode(true);
-      b?.querySelector("i")?.remove(); // the "vs last" arrow
-      return { label: d.querySelector("span")?.textContent.trim() || "", value: b?.textContent.trim() || "", tier };
-    }).filter((s) => s.label && s.tier in TIER);
+      return { label: d.querySelector("span")?.textContent.trim() || "", value: v?.textContent.trim() || "", delta: i?.textContent.trim() || "", deltaCls: i?.className || "", tier: tier in TIER ? tier : "" };
+    }).filter((s) => s.label);
+  }
+  // label -> best value, from best-run.js's table
+  function bests() {
+    const out = {};
+    for (const tr of document.querySelectorAll(".es-best tr")) {
+      const th = tr.querySelector("th"), was = tr.querySelector("td.was");
+      if (th && was) out[th.textContent.trim()] = was.textContent.trim();
+    }
+    return out;
   }
 
-  // the lines the panel shows: up to 2 strengths, up to 2 things to work on
-  function lines(list) {
+  function coachLines(list) {
     const keep = list.filter((s) => TIER[s.tier] >= 2).sort((a, b) => TIER[b.tier] - TIER[a.tier]).slice(0, 2)
-      .map((s) => ({ kind: "keep", text: `${s.label} ${s.value}: ${s.tier === "elite" ? "elite level" : "great"}, keep it up.` }));
+      .map((s) => ({ kind: "keep", text: `${s.label} ${s.value}. ${s.tier === "elite" ? "Elite level" : "Great"}: keep doing what you did.` }));
     const work = list.filter((s) => s.tier === "weak").slice(0, 2)
-      .map((s) => ({ kind: "work", text: `${s.label} ${s.value}: this is where the most points are.` }));
+      .map((s) => ({ kind: "work", text: `${s.label} ${s.value}. This is where your next points are.` }));
     return [...keep, ...work];
+  }
+
+  function coach(list) {
+    const todo = coachLines(list);
+    if (!todo.length) return null;
+    const box = el("section", "es-coach");
+    box.setAttribute("aria-label", "Coach");
+    box.append(el("h3", "", "Coach"));
+    for (const l of todo) {
+      const row = el("div", `es-coach-row is-${l.kind}`), txt = el("span");
+      txt.append(el("b", "", l.kind === "keep" ? "▲ Keep it" : "▼ Work on"), el("span", "", l.text));
+      row.append(txt);
+      box.append(row);
+    }
+    return box;
+  }
+
+  function table(list, best) {
+    const box = el("section", "es-rx-stats"), t = el("table"), head = el("tr");
+    box.setAttribute("aria-label", "Stats");
+    for (const h of ["Stat", "This run", "vs last", "Best"]) { const th = el("th", "", h); th.scope = "col"; head.append(th); }
+    t.append(el("thead"), el("tbody"));
+    t.tHead.append(head);
+    for (const s of list) {
+      const tr = el("tr"), th = el("th", "", s.label);
+      th.scope = "row";
+      if (s.tier) th.append(el("small", `is-${s.tier}`, SAY[s.tier]));
+      const b = best[BEST_LABEL[s.label] || s.label];
+      tr.append(th, el("td", "now", s.value), el("td", `vs ${s.deltaCls}`, s.delta || "—"), el("td", "best", b && b !== "—" ? b : "—"));
+      t.tBodies[0].append(tr);
+    }
+    box.append(t);
+    return box;
   }
 
   let shown = "";
@@ -35,22 +80,14 @@
     if (!left) { left = el("div", "es-rx-left"); overlay.append(left); shown = ""; }
     const side = document.querySelector(".es-run-side");
     if (side && side.parentElement !== left) left.append(side);
-    const todo = lines(stats(overlay));
-    const key = JSON.stringify(todo);
+    const list = stats(overlay), best = bests();
+    const key = JSON.stringify([list, best]);
     if (key === shown) return;
     shown = key;
-    left.querySelector(".es-coach")?.remove();
-    if (!todo.length) return;
-    const box = el("section", "es-coach");
-    box.setAttribute("aria-label", "Coach");
-    box.append(el("h3", "", "Coach"));
-    for (const l of todo) {
-      const row = el("div", `es-coach-row is-${l.kind}`), txt = el("span");
-      txt.append(el("b", "", l.kind === "keep" ? "▲ Keep it" : "▼ Work on"), el("span", "", l.text));
-      row.append(txt);
-      box.append(row);
-    }
-    left.prepend(box);
+    left.querySelectorAll(":scope > .es-coach, :scope > .es-rx-stats").forEach((n) => n.remove());
+    const c = coach(list), t = list.length ? table(list, best) : null;
+    if (t) left.prepend(t);
+    if (c) left.prepend(c);
   }
   setInterval(sync, 400);
 })();
