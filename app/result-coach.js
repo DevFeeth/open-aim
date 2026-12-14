@@ -9,6 +9,14 @@
   const TIER = { elite: 3, great: 2, good: 1, weak: 0 };
   const SAY = { elite: "Elite", great: "Great", good: "Good", weak: "Needs work" };
   const BEST_LABEL = { "Headshot rate": "Headshots" }; // strip label -> best-run label, when they differ
+  // stat-history-v1: the game compares only some stats with the last run and keeps none of the newer ones in its
+  // history, so we keep each run's stat values per drill (es-rx-stats-v1) for "vs last" and "Best" when it gives none.
+  const HIST_KEY = "es-rx-stats-v1", HIST_MAX = 30;
+  const SKIP = new Set(["Bots killed"]);
+  const LOWER = new Set(["Avg. kill time", "Overflick", "Shooting mid-flick"]); // lower is better
+  const num = (v) => { const n = parseFloat(String(v).replace(/[^\d.+-]/g, "")); return Number.isFinite(n) ? n : null; };
+  const unitOf = (v) => (/%/.test(v) ? "%" : /ms/.test(v) ? "ms" : "");
+  const readHist = () => { try { return JSON.parse(localStorage.getItem(HIST_KEY) || "{}") || {}; } catch { return {}; } };
   const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
 
   // [{ label, value, delta, deltaCls, tier }] from the game's stat strip
@@ -54,6 +62,44 @@
     return box;
   }
 
+  // fill "vs last" and "Best" from our own history where the game and best-run.js give nothing
+  function fillFromHistory(list, best, earlier) {
+    for (const s of list) {
+      if (SKIP.has(s.label)) continue;
+      const now = num(s.value), unit = unitOf(s.value);
+      if (now == null) continue;
+      const past = earlier.map((e) => e[s.label]).filter((v) => Number.isFinite(v));
+      if (!past.length) continue;
+      const low = LOWER.has(s.label), digits = /\.\d/.test(s.value) ? 1 : 0;
+      if (!s.delta) {
+        const d = now - past[past.length - 1], r = Math.round(d * 10 ** digits) / 10 ** digits;
+        s.delta = r === 0 ? "±0" : `${r > 0 ? "+" : "−"}${Math.abs(r).toFixed(digits)}`;
+        s.deltaCls = r === 0 ? "is-flat" : (r < 0) === low ? "is-up" : "is-down";
+      }
+      const key = BEST_LABEL[s.label] || s.label;
+      if (!best[key] || best[key] === "—") {
+        const b = low ? Math.min(...past) : Math.max(...past);
+        best[key] = `${b.toFixed(digits)}${unit === "ms" ? " ms" : unit}`;
+      }
+    }
+  }
+  // the drill the result is for: the lobby's pick. shortcut: ignores the lobby picks (round time, armor...); key on sceneHash if that matters.
+  function record(overlay, list) {
+    const code = window.__aimLobby?.current?.()?.code;
+    if (!code) return [];
+    const all = readHist(), runs = Array.isArray(all[code]) ? all[code] : [];
+    if (!overlay.dataset.esRxAt) { // first look at this result: save it once
+      const vals = {};
+      for (const s of list) { const n = num(s.value); if (!SKIP.has(s.label) && n != null) vals[s.label] = n; }
+      if (!Object.keys(vals).length) return runs;
+      overlay.dataset.esRxAt = String(Date.now());
+      all[code] = [...runs, { at: Number(overlay.dataset.esRxAt), ...vals }].slice(-HIST_MAX);
+      try { localStorage.setItem(HIST_KEY, JSON.stringify(all)); } catch {}
+      return runs;
+    }
+    return runs.filter((r) => r.at < Number(overlay.dataset.esRxAt));
+  }
+
   function table(list, best) {
     const box = el("section", "es-rx-stats"), t = el("table"), head = el("tr");
     box.setAttribute("aria-label", "Stats");
@@ -94,6 +140,7 @@
     const side = document.querySelector(".es-run-side");
     if (side && side.parentElement !== left) left.append(side);
     const list = stats(overlay), best = bests();
+    fillFromHistory(list, best, record(overlay, list));
     const key = JSON.stringify([list, best]);
     if (key === shown) return;
     shown = key;
