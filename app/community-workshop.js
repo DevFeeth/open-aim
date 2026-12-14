@@ -1612,14 +1612,7 @@
       if (drawer.dataset.esCode === code) paintBoard(box, data);
     }).catch(() => { if (drawer.dataset.esCode === code && !boards[code]) paintBoard(box, null); });
   }
-  function scoreToast(text, good) {
-    document.querySelector(".es-score-toast")?.remove();
-    const toast = document.createElement("div");
-    toast.className = "es-score-toast" + (good ? " is-good" : "");
-    toast.textContent = text;
-    document.body.append(toast);
-    setTimeout(() => toast.remove(), 4500);
-  }
+  const scoreToast = (text, good) => window.esToast(text, good ? "ok" : "err");
   window.addEventListener("aim-local-result", (event) => {
     const detail = event.detail, record = detail?.record;
     // workshop-download-v1: a downloaded drill played from VALORANT Training (source "workshop") counts too

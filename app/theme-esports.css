@@ -3918,15 +3918,6 @@ html[data-aim-local]:not(#es) body .es-board-row.is-me { background: rgba(255, 7
 html[data-aim-local]:not(#es) body .es-board-gap { text-align: center; color: var(--es-dim); font: 800 12px/1 var(--es-head); letter-spacing: .3em; padding: 2px 0; }
 html[data-aim-local]:not(#es) body .es-board-note { margin: 10px 0 0; color: var(--es-muted); font: 600 12px var(--es-head); }
 html[data-aim-local]:not(#es) body .es-board-note:empty { display: none; }
-/* "New best" note after a community round (shown over the result screen for a few seconds). */
-.es-score-toast {
-  position: fixed; top: 84px; left: 50%; z-index: 2147483600; transform: translateX(-50%); pointer-events: none;
-  padding: 10px 18px; background: #10131af2; border: 1px solid #343b4a; border-top: 2px solid #9aa1ae;
-  color: white; font: 800 14px "Bahnschrift", "Segoe UI", sans-serif; letter-spacing: .04em; box-shadow: 0 10px 30px #0009;
-  animation: es-score-toast 4.5s ease-out forwards;
-}
-.es-score-toast.is-good { border-top-color: #ff4655; }
-@keyframes es-score-toast { 0% { opacity: 0; transform: translate(-50%, -8px); } 8%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
 
 /* Map-less drills use the Creator's Training range picture (BPUvDycd.js marker aim-range-card-picture);
    brightened like the Creator shows it. */

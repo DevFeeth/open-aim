@@ -191,6 +191,8 @@ const BRAND_NAME_JS = fs.readFileSync(path.join(__dirname, "brand-name.js"), "ut
 // game's English lines to that language, and i18n/runtime.js swaps them in on the page. Game
 // pages load both at the top of their <head> (LANG_HEAD), before the game starts.
 const LANGUAGE_JS = fs.readFileSync(path.join(__dirname, "language.js"), "utf-8");
+// DA v2 toasts (window.esToast) and tooltips, used by the scripts after it.
+const UI_KIT_JS = fs.readFileSync(path.join(__dirname, "ui-kit.js"), "utf-8");
 const LANG_CODES = ["en", "ko", "ja", "zh", "ru"];
 const LANG_PACK = "/_aim_lang/";
 const LANG_DIR = path.join(__dirname, "i18n");
@@ -216,6 +218,7 @@ const UI_SCRIPTS = [
   ["PAGE WATCH", PAGE_WATCH_JS],
   ["HAS CLASSES", HAS_CLASSES_JS],
   ["LANGUAGE", LANGUAGE_JS],
+  ["UI KIT", UI_KIT_JS],
   ["SNIPER SCOPES", SNIPER_SCOPES_JS],
   ["FAN AUDIO", FAN_AUDIO_JS],
   ["ADVANCED TRACERS", ADVANCED_TRACERS_JS],
