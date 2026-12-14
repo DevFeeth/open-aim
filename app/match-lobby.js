@@ -297,7 +297,9 @@
     const say = (k, one, many) => (k === 1 ? `1 ${one}` : `${k} ${many}`);
     const eyebrow = id === "create" ? "Make your own drill" : id === "playlists" ? `Mode · ${say(n, "playlist", "playlists")}`
       : !name ? `${say(n, "drill", "drills")} · ${say(maps, "map", "maps")}` : `${MODE_IDS.has(id) ? "Mode" : "Map"} · ${say(n, "drill", "drills")}`;
-    const out = [el("span", "ey", eyebrow), el("h2", "", name || "All maps")];
+    const title = el("h2", "", name || "All maps");
+    title.style.setProperty("--len", (name || "All maps").length); // the CSS shrinks long names to stay on one line
+    const out = [el("span", "ey", eyebrow), title];
     if (st && st.list.length) {
       const types = new Map();
       for (const g of st.list) types.set(g.v.type, (types.get(g.v.type) || 0) + 1);

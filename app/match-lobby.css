@@ -470,3 +470,5 @@ html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-act .es-ml-step > bu
 html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-act .es-ml-step > button:not(:disabled):hover { color: #fff !important; background: rgba(255, 255, 255, .1) !important; }
 /* "or press Enter" centred under Start training */
 .es-ml-act > .es-ml-gowrap { align-items: center; }
+/* the picker's big name stays on one line: a long one (Agent duels) gets smaller to fit the hero column */
+html[data-aim-local]:not(#es) body .es-ml-scene .es-ml-hero h2 { white-space: nowrap; font-size: min(clamp(76px, 8.75vw, 168px), calc(min(820px, 100vw - var(--side) - 120px) / (var(--len, 6) * .56))) !important; }
