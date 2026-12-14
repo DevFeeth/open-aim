@@ -4370,3 +4370,17 @@ html[data-aim-local]:not(#es) body.es-rx-on .es-shotgraph { display: none !impor
   html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-tile.is-skip .al-ps-nums > * { width: auto !important; font: 600 14px/1.2 var(--es-head) !important; font-stretch: 75% !important; color: #9aa1ae !important; white-space: nowrap; }
   html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-tile.is-skip .al-ps-pts.is-why::before { content: "· "; }
 }
+@media (min-width: 1180px) and (min-height: 680px) {
+  /* the left column holds every stat without scrolling: tighter Coach, rating beside the stat name (wraps, never cut) */
+  html[data-aim-local]:not(#es) body .es-rx-left { gap: 12px !important; }
+  html[data-aim-local]:not(#es) body .es-coach { gap: 8px !important; padding: 14px 18px !important; }
+  html[data-aim-local]:not(#es) body .es-coach h3 { font-size: 20px !important; }
+  html[data-aim-local]:not(#es) body .es-coach-row > span { flex-direction: row !important; flex-wrap: wrap; align-items: baseline; column-gap: 8px !important; }
+  html[data-aim-local]:not(#es) body .es-coach-row b { font-size: 14px !important; white-space: nowrap; }
+  html[data-aim-local]:not(#es) body .es-coach-row > span > span { font-size: 14px !important; line-height: 1.3 !important; }
+  html[data-aim-local]:not(#es) body .es-rx-stats { padding: 12px 18px 8px !important; }
+  html[data-aim-local]:not(#es) body .es-rx-stats tbody :is(th, td) { padding: 4px 0 !important; }
+  html[data-aim-local]:not(#es) body .es-rx-stats tbody th { font-size: 15px; }
+  html[data-aim-local]:not(#es) body .es-rx-stats tbody th small { display: inline-block !important; margin: 0 0 0 6px !important; }
+  html[data-aim-local]:not(#es) body .es-rx-stats td.now { font-size: 17px !important; }
+}
