@@ -67,9 +67,15 @@
     }
   }
 
-  // The minimap (and its label) can arrive after the first paint.
+  // The minimap's label only shows once the minimap is ready (step 3 or 4), so the name comes first from the
+  // background art, there from the first paint: its file is named after the map id, which a lobby drill names.
+  function artMap(root) {
+    const src = root.querySelector(".al-wkload-art img")?.getAttribute("src") || "";
+    const file = decodeURIComponent(src.split(/[?#]/)[0].split("/").pop() || "");
+    return window.__aimLobby?.drills?.().find((d) => d.mapId && d.map && file.startsWith(d.mapId + "."))?.map;
+  }
   function mapName(root) {
-    const map = root.querySelector(".al-wkload-plan-top b")?.textContent.trim();
+    const map = (root.querySelector(".al-wkload-plan-top b")?.textContent || artMap(root) || "").trim();
     if (map && !root.querySelector(".es-wl-map")) { const b = el("b", "es-wl-map", map); b.setAttribute("aria-hidden", "true"); root.append(b); }
   }
 
