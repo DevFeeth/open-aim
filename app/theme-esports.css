@@ -4364,3 +4364,9 @@ html[data-aim-local]:not(#es) body.es-rx-on .es-shotgraph { display: none !impor
   html[data-aim-local]:not(#es) body .es-rx-stats tbody th small.is-good { color: #7fb8ff !important; }
   html[data-aim-local]:not(#es) body .es-rx-stats tbody th small.is-weak { color: #ffb84d !important; }
 }
+@media (min-width: 1180px) and (min-height: 680px) {
+  /* a target that is not scored: "Not scored · Appeared mid-fight" on one line */
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-tile.is-skip .al-ps-nums { display: flex !important; align-items: baseline; gap: 8px; white-space: nowrap; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-tile.is-skip .al-ps-nums > * { width: auto !important; font: 600 14px/1.2 var(--es-head) !important; font-stretch: 75% !important; color: #9aa1ae !important; white-space: nowrap; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-tile.is-skip .al-ps-pts.is-why::before { content: "· "; }
+}
