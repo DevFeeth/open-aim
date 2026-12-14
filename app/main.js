@@ -163,6 +163,8 @@ const ENEMY_RANK_CARDS_JS = fs.readFileSync(path.join(__dirname, "enemy-rank-car
 // aim-rush-bots-v1: BOTS < n > row under the rank badge on the Aim Rush Layout 1 / 2 cards (aim-rush-bots-ui.js).
 const AIM_RUSH_BOTS_JS = fs.readFileSync(path.join(__dirname, "aim-rush-bots-ui.js"), "utf-8");
 const PLAYER_TOOLS_JS = fs.readFileSync(path.join(__dirname, "player-tools.js"), "utf-8");
+// da-v2-settings: the Settings page's right-hand panel (real distance, mixer, tips).
+const SETTINGS_PANEL_JS = fs.readFileSync(path.join(__dirname, "settings-panel.js"), "utf-8");
 
 // The Studio (studio/ folder, served at /studio/) replaces the site's own scenario editor:
 // /aim/studio redirects there. studio-launch.js lets the Studio start a drill in the lobby.
@@ -229,6 +231,7 @@ const UI_SCRIPTS = [
   ["VOLUME MIX", VOLUME_MIX_JS],
   ["ANGLE AIDS", ANGLE_AIDS_JS],
   ["PLAYER TOOLS", PLAYER_TOOLS_JS],
+  ["SETTINGS PANEL", SETTINGS_PANEL_JS],
   ["INTERFACE MODE", INTERFACE_MODE_JS],
   ["EXIT BUTTON", EXIT_BUTTON_JS],
   // Normal gameplay skips recording; the diagnostic launcher sets AIM_FRAME_LOG=1.
