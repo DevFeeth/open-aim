@@ -308,7 +308,7 @@ html[data-es-ui="performance"] .es-ml-card { backdrop-filter: none !important; b
 @media (max-width: 1500px) { .es-ml-rail .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } .es-ml-rail .es-ml-card:nth-child(5) { display: none; } }
 .es-ml-fanhead { flex-wrap: wrap; row-gap: 10px; padding-right: calc(var(--lean) + 12px); }
 .es-ml-fanq { flex: 0 1 300px; min-width: 200px; width: auto; }
-.es-ml-fan .es-ml-modes .es-ml-band .nm b { white-space: normal; overflow: visible; }
+.es-ml-fan .es-ml-modes .es-ml-band .nm b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: clamp(14px, 1.7vh, 17px); }
 
 /* ================= da-v2-lobby (DA v2 board 4): a drill's lobby ================= */
 /* left: slanted panel (the picker's slant) with a red edge: back + search, the map's banner, type tabs, drills */
@@ -442,8 +442,6 @@ html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-seg button { padding
 .es-ml { --far: calc(100vw - var(--side) + 2 * var(--lean) + 12px); }
 .es-ml-under .es-ml-menu { left: 0; right: auto; }
 html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-fanx { margin: 0 !important; }
-html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-fanclose { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .16) !important; color: #c9ced6 !important; font-size: 16px !important; }
-html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-fanclose:hover { border-color: #fff !important; color: #fff !important; }
 .es-ml-card .nm { display: block; -webkit-line-clamp: unset; }
 .es-ml-card .nm > span { display: block; will-change: transform; }
 .es-ml-fanq { min-width: 140px; }

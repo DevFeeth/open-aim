@@ -408,8 +408,7 @@
     rows.unshift({ m: "", n: groups.length, id: "all" });
     // da-v2-picker: "Pick a map" and a search, one strip per map (how many drills you played, new ones), then the modes
     // as tiles (Aim Rush, Aim Reflex, Agent duels, My scenarios, Playlists, Create).
-    const head = el("div", "es-ml-fanhead"), close = btn("es-ml-fanclose", "✕", "menu", "map"), q = el("label", "es-ml-fanq"), input = el("input");
-    close.setAttribute("aria-label", "Close"); close.title = "Close";
+    const head = el("div", "es-ml-fanhead"), q = el("label", "es-ml-fanq"), input = el("input");
     input.type = "text"; input.placeholder = "Search maps and drills"; input.setAttribute("aria-label", "Search maps and drills"); input.spellcheck = false; input.value = fanQ;
     q.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="6" r="4.4"/><path d="m9.4 9.4 4 4"/></svg>';
     q.append(input);
@@ -419,7 +418,7 @@
       if (e.key === "Escape" && input.value) { e.preventDefault(); e.stopPropagation(); input.value = fanQ = ""; filterFan(); return; }
       if (!/^(ArrowUp|ArrowDown|Escape)$/.test(e.key)) e.stopPropagation();
     });
-    head.append(el("h2", "es-ml-fanx", "Pick a map"), q, close);
+    head.append(el("h2", "es-ml-fanx", "Pick a map"), q); // a map or Escape closes the picker
     const strip = (r, cls, id, name, n, mode) => {
       const b = btn(`es-ml-band${cls}${r !== null && S.map === r ? " on" : ""}`, undefined, r === null ? "create" : "map", r ?? undefined);
       if (r !== null) b.setAttribute("aria-pressed", String(S.map === r));
