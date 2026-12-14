@@ -20,11 +20,15 @@
     const overlay = shell ? shell.querySelector(".al-result-overlay") : document.querySelector(".al-result-overlay");
     set(shell, "es-has-result", !!overlay); // was .al-trainer-shell:has(.al-result-overlay)
     if (overlay) {
-      let pm = null, splash = false;
+      let pm = null, splash = false, side = null;
       for (const child of overlay.children) {
         if (child.classList.contains("al-pm")) pm = child;
         else if (child.classList.contains("al-result-verdict-splash")) splash = true;
+        else if (!child.classList.contains("al-result-modal") && !child.classList.contains("es-rx-left")) side = child;
       }
+      // da-v2 board 5: the bots-left card (time out / died with no pre-aim map) gets the same full-screen layout
+      if (!pm && side && overlay.classList.contains("has-bots-card")) pm = side;
+      set(pm, "es-rx-side", !!pm);
       set(overlay, "es-has-pm", !!pm); // was .al-result-overlay:has(> .al-pm)
       set(overlay, "es-has-splash", splash); // was :has(> .al-result-verdict-splash)
       const tl = !!overlay.querySelector(".al-tl-bar:not(.is-off)");

@@ -4204,3 +4204,72 @@ html[data-aim-local]:not(#es) body .es-tool-wide .es-tool-actions button:not(.es
 .es-tool-wide .es-tool-list:not(.es-sens-table) .es-tool-row > div span { font-size: 13px; }
 html[data-aim-local]:not(#es) body .es-tool-wide .es-tool-row button[data-act="restore"] { height: 38px; padding: 0 16px !important; border: 1px solid rgba(255, 255, 255, .3) !important; background: transparent !important; color: #f4f5f7 !important; }
 html[data-aim-local]:not(#es) body .es-tool-wide .es-tool-row button[data-act="export-one"] { height: 38px; padding: 0 14px !important; border: 0 !important; background: transparent !important; color: #c9ced6 !important; }
+
+/* ===== da-v2 board 5 (14 Dec 2026): the result screen as the board lays it out =====
+   Top: drill name and verdict on the left, the score on the right. Left: Coach (result-coach.js), the
+   "vs your best" column and the stats as a list. Centre: the map with the replay (or the bots left
+   standing). Right: the pre-aim score. Bottom: a full-width bar with Back and Play again.
+   The time-out / died card without a pre-aim map gets the same layout (has-classes.js: es-rx-side). */
+@media (min-width: 1180px) and (min-height: 680px) {
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm {
+    grid-template-columns: clamp(320px, 23vw, 440px) minmax(0, 1fr) clamp(340px, 29vw, 560px) !important;
+    grid-template-rows: auto auto auto 1fr auto !important;
+    grid-template-areas:
+      "head head hero"
+      "left map  ps"
+      "strip map ps"
+      "note map  ps"
+      "acts acts acts" !important;
+    gap: 16px 24px !important;
+    padding: 28px 48px 0 !important;
+    background:
+      linear-gradient(180deg, rgba(11, 13, 17, .55) 0, rgba(11, 13, 17, .92) 300px, #0b0d11 100%),
+      rgba(7, 9, 12, .96) !important;
+  }
+  /* header: no plate, big uppercase title like the board */
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-result-head { background: none !important; box-shadow: none !important; clip-path: none !important; padding: 8px 0 0 !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-result-head::after { content: none !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-result-head h2 { font-size: clamp(44px, 4.4vw, 84px) !important; line-height: .92 !important; font-style: normal !important; }
+
+  /* score: top right, no plate; the trend chart stays in the drill lobby */
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-run-hero { align-self: end; padding: 0 !important; background: none !important; box-shadow: none !important; clip-path: none !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-run-hero::before { top: 0; right: auto; left: 0; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-run-hero .al-run-score { padding-top: 22px; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-run-chart { display: none !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-big-score { font-size: clamp(64px, 5.4vw, 104px) !important; font-style: normal !important; }
+
+  /* left column: Coach and "vs your best" */
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm > .es-rx-left { grid-area: left; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  html[data-aim-local]:not(#es) body .es-rx-left .es-run-side { position: static !important; inset: auto !important; width: auto !important; max-width: none !important; display: flex; flex-direction: column; gap: 16px; }
+  html[data-aim-local]:not(#es) body .es-rx-left .es-run-side > * { margin: 0 !important; }
+  html[data-aim-local]:not(#es) body .es-coach { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; background: rgba(17, 20, 26, .9); border: 1px solid #2a303c; }
+  html[data-aim-local]:not(#es) body .es-coach h3 { margin: 0; font: 700 24px/1 var(--es-head); font-stretch: 75%; text-transform: uppercase; color: #f4f5f7; }
+  html[data-aim-local]:not(#es) body .es-coach-row { display: flex; gap: 12px; }
+  html[data-aim-local]:not(#es) body .es-coach-row::before { content: ""; flex: none; width: 4px; background: var(--es-green, #4ade80); }
+  html[data-aim-local]:not(#es) body .es-coach-row.is-work::before { background: #ffb84d; }
+  html[data-aim-local]:not(#es) body .es-coach-row > span { display: flex; flex-direction: column; gap: 3px; }
+  html[data-aim-local]:not(#es) body .es-coach-row b { font: 700 15px/1.1 var(--es-head); font-stretch: 75%; letter-spacing: .1em; text-transform: uppercase; color: var(--es-green, #4ade80); }
+  html[data-aim-local]:not(#es) body .es-coach-row.is-work b { color: #ffb84d; }
+  html[data-aim-local]:not(#es) body .es-coach-row > span > span { font-size: 15px; line-height: 1.4; color: #e6e8ec; }
+
+  /* stats: one list, label left, value right, like the board's table */
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-run-strip { align-self: start; grid-template-columns: 1fr !important; gap: 0 !important; padding: 10px 20px !important; background: rgba(17, 20, 26, .9) !important; border: 1px solid #2a303c !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-run-strip > div { display: grid !important; grid-template-columns: 1fr auto; grid-template-areas: "l v" "t v"; align-items: center; padding: 7px 0 !important; background: none !important; border: 0 !important; border-top: 1px solid #222833 !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-run-strip > div:first-child { border-top: 0 !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-run-strip > div:hover { background: rgba(255, 255, 255, .04) !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-run-strip span { grid-area: l; margin: 0 !important; font: 400 15px/1.3 var(--es-body, inherit) !important; letter-spacing: 0 !important; text-transform: none !important; color: #c9ced6 !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-run-strip b { grid-area: v; font: 700 19px/1 var(--es-head) !important; font-style: normal !important; font-stretch: 75% !important; text-align: right; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-run-strip em { grid-area: t; font: 700 12px/1.2 var(--es-head) !important; font-stretch: 75%; letter-spacing: .06em; text-transform: uppercase; font-style: normal; }
+
+  /* centre: the map card (or the bots-left card) */
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm > :is(.al-pm, .es-rx-side) { grid-area: map; align-self: start !important; width: min(100%, calc(100vh - 340px)) !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm > .es-rx-side:not(.al-pm) { justify-self: center; box-sizing: border-box; padding: 16px 20px !important; background: rgba(11, 13, 17, .85) !important; border: 1px solid rgba(255, 255, 255, .12) !important; border-radius: 0 !important; overflow: hidden auto; }
+
+  /* right: pre-aim score, a plain plate */
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps { align-self: start; background: rgba(17, 20, 26, .9) !important; box-shadow: inset 0 0 0 1px #2a303c !important; clip-path: none !important; }
+
+  /* bottom bar: Back on the left, Play again big on the right */
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-run-actions { flex-direction: row !important; justify-content: space-between !important; align-items: center !important; margin: 8px -48px 0 !important; padding: 18px 48px !important; background: rgba(11, 13, 17, .92) !important; border-top: 1px solid rgba(255, 255, 255, .1) !important; position: sticky !important; bottom: 0 !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-run-actions .al-secondary-btn { min-height: 52px !important; padding: 0 22px !important; font-size: 18px !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-run-actions .al-primary-btn { min-height: 72px !important; padding: 0 56px !important; font-size: 28px !important; clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%); }
+}

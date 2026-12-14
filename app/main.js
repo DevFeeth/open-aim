@@ -187,6 +187,7 @@ const SHOT_GRAPH_JS = fs.readFileSync(path.join(__dirname, "shooting-error.js"),
 const COUNTER_STRAFE_JS = fs.readFileSync(path.join(__dirname, "counter-strafe.js"), "utf-8");
 // best-run-v1: "vs your best" on the result screen (best-run.js).
 const BEST_RUN_JS = fs.readFileSync(path.join(__dirname, "best-run.js"), "utf-8");
+const RESULT_COACH_JS = fs.readFileSync(path.join(__dirname, "result-coach.js"), "utf-8"); // result-coach-v1
 // DA v2 drill loading screen: map name, lobby picks, record, step count.
 const LAUNCH_SCREEN_JS = fs.readFileSync(path.join(__dirname, "launch-screen.js"), "utf-8");
 // App name: "openVaim" in the lobby's top-left and the window title (brand-name.js).
@@ -257,6 +258,7 @@ const UI_SCRIPTS = [
   ["SHOT GRAPH", SHOT_GRAPH_JS],
   ["COUNTER-STRAFE", COUNTER_STRAFE_JS],
   ["BEST RUN", BEST_RUN_JS],
+  ["RESULT COACH", RESULT_COACH_JS],
   ["LAUNCH SCREEN", LAUNCH_SCREEN_JS],
   ["RELEASE UPDATES", RELEASE_UPDATES_JS],
   ["VALORANT IMPORT", VALORANT_IMPORT_JS],
