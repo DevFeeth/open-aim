@@ -882,7 +882,7 @@
     }
   }
 
-  // da-v2-lobby: Record, Last run and Runs tiles, then the last 10 runs as bars (gold = record, white = last run).
+  // da-v2-lobby: Record, Last run and Runs tiles.
   function paintRuns(g) {
     const box = root.querySelector(".es-ml-runs");
     if (!box) return;
@@ -901,21 +901,7 @@
       })()),
       tile("Runs", String(all.length), el("small", "", "on this drill")),
     );
-    const trend = el("div", "trend"), top = el("span", "hd");
-    top.append(el("small", "lbl", "Last 10 runs"), el("small", "", runs.length ? "Gold = record · white = last run" : ""));
-    trend.append(top);
-    if (runs.length) {
-      const bars = el("div", "bars"), list = vals.slice(-10), hi = Math.max(...list), lo = Math.min(...list);
-      list.forEach((v, i) => {
-        const b = el("span"), share = timed ? lo / v : hi ? v / hi : 0;
-        b.style.height = `${Math.max(8, Math.round(share * 100))}%`;
-        if (v === best) b.className = "pb"; else if (i === list.length - 1) b.className = "last";
-        b.title = m.say(v);
-        bars.append(b);
-      });
-      trend.append(bars);
-    } else trend.append(el("div", "empty", "Your first run sets the record. No pressure."));
-    box.replaceChildren(tiles, trend);
+    box.replaceChildren(tiles); // the "Last 10 runs" bars were removed (14 Dec 2026)
   }
 
   function paintStage() {
