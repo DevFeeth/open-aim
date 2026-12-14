@@ -269,19 +269,76 @@
     return pics.get(src);
   };
   const warm = (id) => Promise.all([decoded(sceneArt(id)), decoded(AGENT[id] && `/local/loading/agents/${AGENT[id]}.webp`)]);
-  let wanted = "";
-  async function scene(name, id, n) {
+  // da-v2-picker (DA v2 board 3): the hovered map's drills. Eyebrow, name, drill types, how many you played, a button to
+  // the next one to play, All N drills, and up to 5 drill cards (new first). Clicking one opens the lobby on it.
+  let wanted = "", sceneType = "";
+  const MODE_IDS = new Set(["aimrush1", "fastreflex", "duel", "range", "playlists", "create"]);
+  const isNew = (g) => !g.played && !!rank.cards?.get(g.code)?.isNew;
+  const levels = (g) => (g.vers.length > 1 ? g.vers.map((x) => x.label).join(" · ") : "One level");
+  function mapStats(m) {
+    const list = groups.filter((g) => !m || g.v.map === m), played = list.filter((g) => g.played).length, fresh = list.filter(isNew).length;
+    return { list, played, fresh, share: `${Math.round((100 * played) / Math.max(1, list.length))}%` };
+  }
+  const bar = (share) => { const b = el("span", "pg"), i = el("i"); i.style.width = share; b.append(i); return b; };
+  async function scene(name, id, n, force) {
     wanted = id;
     if (root.classList.contains("is-fan")) { await warm(id); if (wanted !== id || !root) return; }
     const box = root.querySelector(".es-ml-scene");
-    if (box.dataset.id === id && box.dataset.n === String(n)) return;
-    box.dataset.id = id; box.dataset.n = n;
+    if (!force && box.dataset.id === id && box.dataset.n === String(n)) return;
+    if (box.dataset.id !== id) sceneType = "";
+    box.dataset.id = id; box.dataset.n = n; box.dataset.map = name;
     const src = sceneArt(id), who = AGENT[id], img = box.querySelector("img");
     box.querySelector("i").style.backgroundImage = src ? `url("${src}")` : "none";
     img.hidden = !who;
     if (who) img.src = `/local/loading/agents/${who}.webp`;
-    box.querySelector("h2").textContent = name || "All maps";
-    box.querySelector("p").textContent = id === "create" ? "Make your own drill" : id === "playlists" ? (n === 1 ? "1 playlist" : `${n} playlists`) : n === 1 ? "1 drill" : `${n} drills`;
+    const hero = box.querySelector(".es-ml-hero"), rail = box.querySelector(".es-ml-rail");
+    const drills = id !== "create" && id !== "playlists";
+    const st = drills ? mapStats(name) : null, maps = new Set(groups.map((g) => g.v.map)).size;
+    const say = (k, one, many) => (k === 1 ? `1 ${one}` : `${k} ${many}`);
+    const eyebrow = id === "create" ? "Make your own drill" : id === "playlists" ? `Mode · ${say(n, "playlist", "playlists")}`
+      : !name ? `${say(n, "drill", "drills")} · ${say(maps, "map", "maps")}` : `${MODE_IDS.has(id) ? "Mode" : "Map"} · ${say(n, "drill", "drills")}`;
+    const out = [el("span", "ey", eyebrow), el("h2", "", name || "All maps")];
+    if (st && st.list.length) {
+      const types = new Map();
+      for (const g of st.list) types.set(g.v.type, (types.get(g.v.type) || 0) + 1);
+      const chips = el("div", "chips");
+      for (const [t, k] of types) if (t) { const c = el("span", "", t); c.append(el("b", "", String(k))); chips.append(c); }
+      const prog = el("div", "prog");
+      prog.append(bar(st.share), el("span", "", `${st.played} of ${st.list.length} drills played${st.fresh ? ` · ${st.fresh} new` : ""}`));
+      const recent = st.list.filter((g) => g.last).sort((a, b) => b.last - a.last)[0];
+      const next = st.list.find(isNew) || st.list.find((g) => !g.played) || recent || st.list[0];
+      const go = btn("es-ml-cta", undefined, "open", next.key), cta = el("div", "cta"), all = btn("es-ml-alldr", `All ${st.list.length} drills`, "map", name);
+      go.dataset.map = name;
+      go.append(el("small", "", isNew(next) ? "New drill" : !next.played ? "Not played yet" : "Continue"), el("b", "", `${name ? "" : `${next.v.map} · `}${next.name}`));
+      cta.append(go, all);
+      out.push(chips, prog, cta);
+      // the rail: All + the three most common types
+      const head = el("div", "hd"), tabs = el("div", "tabs");
+      head.append(el("h3", "", name ? "Drills" : "New drills"), tabs);
+      const top = [...types].filter(([t]) => t).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t]) => t);
+      if (!top.includes(sceneType)) sceneType = "";
+      for (const [label, val] of [["All", ""], ...top.map((t) => [t, t])]) {
+        const t = btn(sceneType === val ? "on" : "", label, "stype", val);
+        t.setAttribute("aria-pressed", String(sceneType === val));
+        tabs.append(t);
+      }
+      const cards = el("div", "cards");
+      const pickFrom = st.list.filter((g) => !sceneType || g.v.type === sceneType);
+      const order = (g) => (isNew(g) ? 0 : !g.played ? 1 : 2);
+      for (const g of pickFrom.slice().sort((a, b) => order(a) - order(b) || a.order - b.order).slice(0, 5)) {
+        const c = btn(`es-ml-card${isNew(g) ? " is-new" : ""}`, undefined, "open", g.key), top1 = el("span", "t"), low = el("span", "l"), rec = el("span", "r");
+        c.dataset.map = name;
+        top1.append(el("em", "", g.v.type || "Drill"));
+        if (isNew(g)) top1.append(el("em", "nw", "NEW"));
+        top1.append(el("small", "", levels(g)));
+        rec.append(el("small", "", g.v.best ? "Record" : "Not played"), el("b", g.v.best ? "" : "none", g.v.best || "—"));
+        low.append(rec, el("span", "go", "Open ›"));
+        c.append(top1, el("b", "nm", name ? g.name : `${g.v.map} · ${g.name}`), low);
+        cards.append(c);
+      }
+      rail.replaceChildren(head, cards);
+    } else rail.replaceChildren();
+    hero.replaceChildren(...out);
   }
 
   function paintFilters() {
@@ -326,37 +383,59 @@
     if (open && !was) scene(S.map, id, n);
     root.classList.toggle("is-fan", open);
     fan.inert = !open;
+    root.querySelector(".es-ml-scene").inert = !open;
     root.querySelector(".es-ml-side").inert = root.querySelector(".es-ml-stage").inert = open;
     if (!open) return;
     const rows = [...maps].map(([m, c]) => ({ m, n: c, id: ids.get(m) })).sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99));
     rows.unshift({ m: "", n: groups.length, id: "all" });
-    const head = btn("es-ml-fanhead", undefined, "menu", "map");
-    head.append(el("span", "", "Pick a map"));
-    fan.replaceChildren(head, ...rows.map((r) => {
-      const b = btn(`es-ml-band${S.map === r.m ? " on" : ""}`, undefined, "map", r.m);
-      b.setAttribute("aria-pressed", String(S.map === r.m));
-      b.addEventListener("pointerenter", () => scene(r.m, r.id, r.n));
-      b.addEventListener("focus", () => scene(r.m, r.id, r.n));
-      b.append(mapPic(r.id), mapIcon(r.id), el("span", "nm", r.m || "All maps"), el("span", "n", String(r.n)));
+    // da-v2-picker: "Pick a map" and a search, one strip per map (how many drills you played, new ones), then the modes
+    // as tiles (Aim Rush, Aim Reflex, Agent duels, My scenarios, Playlists, Create).
+    const head = el("div", "es-ml-fanhead"), close = btn("es-ml-fanx", undefined, "menu", "map"), q = el("label", "es-ml-fanq"), input = el("input");
+    close.append(el("span", "", "Pick a map"));
+    input.type = "text"; input.placeholder = "Search maps and drills"; input.setAttribute("aria-label", "Search maps and drills"); input.spellcheck = false; input.value = fanQ;
+    q.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="6" r="4.4"/><path d="m9.4 9.4 4 4"/></svg>';
+    q.append(input);
+    input.addEventListener("input", () => { fanQ = input.value; filterFan(); });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); fan.querySelector(".es-ml-band:not([hidden])")?.click(); }
+      if (e.key === "Escape" && input.value) { e.preventDefault(); e.stopPropagation(); input.value = fanQ = ""; filterFan(); return; }
+      if (!/^(ArrowUp|ArrowDown|Escape)$/.test(e.key)) e.stopPropagation();
+    });
+    head.append(close, q);
+    const strip = (r, cls, id, name, n, mode) => {
+      const b = btn(`es-ml-band${cls}${r !== null && S.map === r ? " on" : ""}`, undefined, r === null ? "create" : "map", r ?? undefined);
+      if (r !== null) b.setAttribute("aria-pressed", String(S.map === r));
+      const show = () => scene(r ?? "Create", id, n);
+      b.addEventListener("pointerenter", show);
+      b.addEventListener("focus", show);
+      b.dataset.find = `${name} ${r === null || id === "playlists" ? "" : mapStats(r).list.map((g) => g.name).join(" ")}`.toLowerCase();
+      if (id !== "create") b.append(mapPic(id));
+      b.append(mapIcon(id));
+      const txt = el("span", "nm");
+      txt.append(el("b", "", name));
+      if (mode) { txt.append(el("small", "", id === "create" ? "Make a drill" : id === "playlists" ? (n === 1 ? "1 playlist" : `${n} playlists`) : n === 1 ? "1 drill" : `${n} drills`)); b.append(txt); return b; }
+      const st = mapStats(r);
+      txt.append(bar(st.share));
+      b.append(txt);
+      if (st.fresh && r) b.append(el("em", "nw", `${st.fresh} NEW`));
+      b.append(el("span", "n", r ? `${st.played} / ${st.list.length}` : String(n)));
       return b;
-    }));
-    // playlist-v1: Playlists strip above Create (playlist.js owns the page).
-    if (window.__aimPlaylist) {
-      const pl = btn(`es-ml-band is-playlists${S.map === PL ? " on" : ""}`, undefined, "map", PL);
-      pl.setAttribute("aria-pressed", String(S.map === PL));
-      const showPl = () => scene(PL, "playlists", PLX()?.count() || 0);
-      pl.addEventListener("pointerenter", showPl);
-      pl.addEventListener("focus", showPl);
-      pl.append(mapPic("playlists"), mapIcon("playlists"), el("span", "nm", "Playlists"), el("span", "n", String(PLX()?.count() || 0)));
-      fan.append(pl);
-    }
-    // lobby-create-v1: the Creator is the last strip (it left the Tools menu).
-    const make = btn("es-ml-band is-create", undefined, "create");
-    const show = () => scene("Create", "create", 0);
-    make.addEventListener("pointerenter", show);
-    make.addEventListener("focus", show);
-    make.append(mapIcon("create"), el("span", "nm", "Create"));
-    fan.append(make);
+    };
+    const mapsBox = el("div", "es-ml-maps"), modes = el("div", "es-ml-modes");
+    rows.forEach((r, i) => {
+      if (MODE_IDS.has(r.id)) modes.append(strip(r.m, " is-tile", r.id, r.m, r.n, true));
+      else { const b = strip(r.m, "", r.id, r.m || "All maps", r.n, false); b.style.setProperty("--i", i); mapsBox.append(b); }
+    });
+    // playlist-v1: Playlists next to Create (playlist.js owns the page). lobby-create-v1: the Creator is the last one.
+    if (window.__aimPlaylist) modes.append(strip(PL, " is-tile is-playlists", "playlists", "Playlists", PLX()?.count() || 0, true));
+    modes.append(strip(null, " is-tile is-create", "create", "Create", 0, true));
+    fan.replaceChildren(head, mapsBox, el("div", "es-ml-modeshd", "Modes"), modes);
+    filterFan();
+  }
+  let fanQ = "";
+  function filterFan() {
+    const q = fanQ.trim().toLowerCase();
+    for (const b of root.querySelectorAll(".es-ml-fan .es-ml-band")) b.hidden = !!q && !b.dataset.find.includes(q);
   }
 
   function paintList() {
@@ -864,6 +943,7 @@
 
   function act(b) {
     const { act: a, val } = b.dataset, g = sel();
+    if (a === "stype") { sceneType = val; const box = root.querySelector(".es-ml-scene"); scene(box.dataset.map ?? "", box.dataset.id, Number(box.dataset.n), true); return; } // da-v2-picker
     const had = menu;
     if (a !== "menu") menu = "";
     if (a === "create") return location.assign("/studio/");
@@ -883,8 +963,10 @@
     if (a === "pick") { S.sel = val; S.at[S.map] = val; full = false; save(); if (had) paintFilters(); root.querySelectorAll(".es-ml-row").forEach((r) => r.classList.toggle("on", r.dataset.val === val)); paintStage(); return; }
     // Picking a map: the picker slides away and the list shows that map (no leftover search or filter), with the drill
     // picked there last time, or its first one, ready on the right.
-    if (a === "map") {
-      S.map = val; S.type = S.only = S.q = ""; S.sel = S.at[val] || ""; full = false;
+    if (a === "map" || a === "open") { // da-v2-picker: open = a drill card or the picker's main button
+      const m = a === "open" ? b.dataset.map : val;
+      S.map = m; S.type = S.only = S.q = ""; S.sel = a === "open" ? val : S.at[m] || ""; full = false;
+      if (a === "open") S.at[m] = val;
       root.querySelector(".es-ml-search input").value = "";
       paint(false);
       save();
@@ -918,7 +1000,7 @@
 <div class="es-ml-side"><button type="button" class="es-ml-banner" data-act="menu" data-val="map"></button><div class="es-ml-tabs"></div><div class="es-ml-list"></div>
 <div class="es-ml-under"><label class="es-ml-search"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="6" r="4.4"/><path d="m9.4 9.4 4 4"/></svg><input type="text" placeholder="Search drills" aria-label="Search drills" spellcheck="false"></label><div class="es-ml-sort"></div></div></div>
 <section class="es-ml-stage"><div class="es-ml-plan"></div><div class="es-ml-foot"></div></section>
-<div class="es-ml-scene" aria-hidden="true"><i></i><img alt="" draggable="false" hidden><div><h2></h2><p></p></div></div><div class="es-ml-fanedge"></div><div class="es-ml-fan" inert></div>`;
+<div class="es-ml-scene"><i></i><img alt="" draggable="false" hidden><div class="es-ml-hero"></div><div class="es-ml-rail"></div></div><div class="es-ml-fanedge"></div><div class="es-ml-fan" inert></div>`;
     root.querySelector(".es-ml-banner").addEventListener("pointerenter", () => {
       const g = S.map && groups.find((x) => x.v.map === S.map);
       warm(g ? mapKey(g.v) : "all");
