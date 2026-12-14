@@ -4314,3 +4314,53 @@ html[data-aim-local]:not(#es) body .es-tool-wide .es-tool-row button[data-act="e
   html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-run-actions .al-secondary-btn { min-height: 52px !important; padding: 0 22px !important; font-size: 18px !important; }
   html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-run-actions .al-primary-btn { min-height: 76px !important; padding: 0 56px !important; font-size: 30px !important; clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%); }
 }
+
+/* ===== da-v2 board 5, second pass ===== */
+html[data-aim-local]:not(#es) body.es-rx-on .es-shotgraph { display: none !important; }
+@media (min-width: 1180px) and (min-height: 680px) {
+  /* the map's picture behind the top of the screen, fading to black (result-coach.js sets --rx-art) */
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm {
+    background:
+      linear-gradient(180deg, rgba(11, 13, 17, .55) 0, rgba(11, 13, 17, .92) 300px, #0b0d11 100%),
+      linear-gradient(rgba(11, 13, 17, .55), rgba(11, 13, 17, .55)),
+      var(--rx-art, none) center 40% / cover no-repeat,
+      #0b0d11 !important;
+  }
+  /* chip "Map · Type" with the round facts beside it, then the title */
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-result-head > div:first-child { flex-direction: row !important; flex-wrap: wrap !important; align-items: center !important; column-gap: 14px !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-result-head h2 { order: 2 !important; flex-basis: 100%; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-result-head .al-result-sub { order: 1 !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-result-head :is(.al-result-paused, .al-result-dirty-note, .al-run-ranked) { order: 3 !important; flex-basis: 100%; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-result-head .al-eyebrow[data-es-ey] { font-size: 0 !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-result-head .al-eyebrow[data-es-ey]::after { content: attr(data-es-ey); font-size: 15px; }
+
+  /* the map card fits the screen: the game sizes the map from the card's width */
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm > :is(.al-pm, .es-rx-side) { width: min(100%, calc(100vh - 560px)) !important; overflow: hidden !important; gap: 8px !important; padding: 12px 18px !important; }
+
+  /* pre-aim score head, compact like the board: label + aids chip + How it works / score, tier, vs last / the two placements on one line */
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-head { display: flex !important; flex-wrap: wrap !important; align-items: baseline !important; gap: 6px 12px !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-label { order: 0; font: 700 13px/1 var(--es-head) !important; letter-spacing: .14em !important; text-transform: uppercase; color: #9aa1ae !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-chip { order: 1; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-parts { order: 6; display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px 18px !important; flex-basis: 100%; margin: 0 !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-parts > * { display: inline-flex !important; align-items: baseline; gap: 6px; padding: 0 !important; background: none !important; box-shadow: none !important; font-size: 15px !important; color: #c9ced6 !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-parts b { display: inline !important; margin: 0 !important; font: 700 17px/1 var(--es-head) !important; font-stretch: 75% !important; font-style: normal !important; color: #f4f5f7 !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-stack { width: 80px !important; align-self: center; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-how-btn { position: static !important; margin-left: auto !important; height: 30px; padding: 0 12px !important; border: 1px solid rgba(255, 255, 255, .2) !important; background: transparent !important; color: #d6d9df !important; font-size: 14px !important; text-decoration: none !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-num { order: 3; font: 700 56px/.9 var(--es-head) !important; font-style: normal !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-num small { font: 400 22px/1 var(--es-head) !important; color: #9aa1ae !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-tier { order: 4; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-delta { order: 5; flex: 1 1 160px !important; flex-basis: auto !important; font: 700 17px/1.2 var(--es-head) !important; font-stretch: 75% !important; color: #c9ced6 !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-head::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-tile { min-height: 32px !important; padding: 3px 20px !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-tiles { margin-top: 10px !important; }
+  html[data-aim-local]:not(#es) body .al-result-overlay.es-has-pm .al-ps-tiles::before { content: "#  Where"; display: flex; padding: 8px 20px 4px; font: 700 13px/1 var(--es-head); font-stretch: 75%; letter-spacing: .14em; text-transform: uppercase; color: #9aa1ae; white-space: pre; }
+
+  /* stats table: ratings on their own line, in colour, never cut */
+  html[data-aim-local]:not(#es) body .es-rx-stats thead th:not(:first-child) { width: 66px; }
+  html[data-aim-local]:not(#es) body .es-rx-stats tbody th { white-space: normal !important; overflow: visible !important; line-height: 1.25; }
+  html[data-aim-local]:not(#es) body .es-rx-stats tbody th small { display: block; margin: 3px 0 0 !important; white-space: nowrap; }
+  html[data-aim-local]:not(#es) body .es-rx-stats tbody th small.is-elite { color: #f5c451 !important; }
+  html[data-aim-local]:not(#es) body .es-rx-stats tbody th small.is-great { color: #4ade80 !important; }
+  html[data-aim-local]:not(#es) body .es-rx-stats tbody th small.is-good { color: #7fb8ff !important; }
+  html[data-aim-local]:not(#es) body .es-rx-stats tbody th small.is-weak { color: #ffb84d !important; }
+}

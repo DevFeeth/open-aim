@@ -72,10 +72,23 @@
     return box;
   }
 
+  // the chip above the title says "Map · Type" (the drill picked in the lobby); the map's picture shows behind the screen
+  function dress(overlay) {
+    const d = window.__aimLobby?.current?.();
+    const ey = overlay.querySelector(".al-result-head .al-eyebrow");
+    const say = d ? [d.map, d.type].filter(Boolean).join(" · ") : "";
+    if (ey && say && ey.dataset.esEy !== say) ey.dataset.esEy = say;
+    const art = d?.art ? `url("${d.art}")` : "none";
+    if (overlay.style.getPropertyValue("--rx-art") !== art) overlay.style.setProperty("--rx-art", art);
+  }
+
   let shown = "";
   function sync() {
-    const overlay = document.querySelector(".al-result-overlay.es-has-pm");
+    const any = document.querySelector(".al-result-overlay.es-has-pm");
+    document.body.classList.toggle("es-rx-on", !!any); // hides the in-round shot graph over the result
+    const overlay = any;
     if (!overlay) { shown = ""; return; }
+    dress(overlay);
     let left = overlay.querySelector(":scope > .es-rx-left");
     if (!left) { left = el("div", "es-rx-left"); overlay.append(left); shown = ""; }
     const side = document.querySelector(".es-run-side");
