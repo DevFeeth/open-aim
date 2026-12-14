@@ -26,7 +26,7 @@
       : [n.textContent.trim(), n.previousElementSibling?.textContent.trim()])); // in the bar's order
     for (const [name, value] of pairs) {
       if (!value) continue;
-      if (name === "Round") out.push([value]);
+      if (name === "Round time") out.push([value]);
       else if (name === "Bot armor") out.push([value, name]);
       else if (name === "Enemy rank") out.push(value === "Off" ? [name, value] : [value]);
     }

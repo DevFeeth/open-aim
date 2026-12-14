@@ -675,7 +675,7 @@
     const out = [];
     if (p.seconds) {
       const list = [...new Set([...LENGTHS, p.seconds])].sort((a, b) => a - b), now = t.seconds || p.seconds;
-      const row = segs("Round", list.map((n) => [String(n), n >= 120 && n % 60 === 0 ? `${n / 60} min` : `${n} s`]), String(now), "len", null, now !== p.seconds); // red = not the drill's own length
+      const row = segs("Round time", list.map((n) => [String(n), n >= 120 && n % 60 === 0 ? `${n / 60} min` : `${n} s`]), String(now), "len", null, now !== p.seconds); // red = not the drill's own length
       row.title = `Drill default: ${sayLen(p.seconds)}`;
       out.push(row);
     }

@@ -447,3 +447,26 @@ html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-fanx { margin: 0 !im
 .es-ml-fanq { min-width: 140px; }
 .es-ml-runs .bars span { max-width: 44px; }
 html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-fanhead { flex-wrap: nowrap; padding-right: calc(var(--lean) + 12px) !important; }
+
+/* ===== da-v2 board 26: the Tools menu and the drill lobby's launch options ===== */
+/* Tools menu: 300 px, rows of 58 px with an icon tile, the name and what it opens */
+.es-tools-menu { right: 0; top: calc(100% - 4px); width: 300px; min-width: 0; padding: 6px; background: #11141a; border-top: 4px solid var(--es-red); box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
+html[data-aim-local]:not(#es) body .es-tools-menu .es-bar-btn { display: grid !important; grid-template-columns: 30px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px !important; row-gap: 2px; align-content: center; min-height: 58px; height: auto !important; padding: 8px 12px 8px 8px !important; border: 0 !important; border-left: 4px solid transparent !important; background: transparent !important; color: #f4f5f7 !important; text-align: left; text-decoration: none; }
+html[data-aim-local]:not(#es) body .es-tools-menu .es-bar-btn:is(:hover, :focus-visible) { border-left-color: var(--es-red) !important; background: rgba(255, 70, 85, .1) !important; outline: none; }
+.es-tools-menu .es-bar-btn > svg { grid-row: 1 / 3; box-sizing: content-box; width: 16px; height: 16px; padding: 7px; background: rgba(255, 255, 255, .06); }
+html[data-aim-local]:not(#es) body .es-tools-menu .es-bar-btn > span { grid-column: 2; font: 700 19px/1.05 var(--es-head) !important; font-stretch: 75% !important; text-transform: uppercase !important; letter-spacing: .02em; }
+.es-tools-menu .es-bar-btn > small { grid-column: 2; font-size: 12px; line-height: 1.3; color: #9aa1ae; }
+/* the launch bar sits on the map's fade, not in a box (like the map picker) */
+.es-ml-foot { background: linear-gradient(0deg, rgba(11, 13, 17, .9) 55%, rgba(11, 13, 17, 0)); backdrop-filter: none; border-top: 0; }
+html[data-es-ui="performance"] .es-ml-foot { background: linear-gradient(0deg, rgba(11, 13, 17, .9) 55%, rgba(11, 13, 17, 0)); }
+.es-ml-stage::before { background: linear-gradient(90deg, #0b0d11 0, rgba(11, 13, 17, .9) 25%, rgba(11, 13, 17, .62) 60%, rgba(11, 13, 17, .75) 100%), linear-gradient(0deg, #0b0d11 0, rgba(11, 13, 17, .92) 12vh, rgba(11, 13, 17, .4) 30vh, rgba(11, 13, 17, 0) 52vh); }
+/* segments slanted as on the board; the rank as one framed box */
+html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-seg button { clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%) !important; border: 0 !important; border-radius: 0 !important; }
+.es-ml-act .es-ml-step { display: flex; align-items: stretch; }
+.es-ml-act .es-ml-step > div { min-width: 96px; border: 1px solid rgba(255, 255, 255, .18); border-inline: 0; }
+html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-act .es-ml-step > button { width: 34px; height: 46px; padding: 0 !important; border-radius: 0 !important; color: #9aa1ae !important; }
+html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-act .es-ml-step > button:first-of-type { border-right: 0 !important; }
+html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-act .es-ml-step > button:last-of-type { border-left: 0 !important; }
+html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-act .es-ml-step > button:not(:disabled):hover { color: #fff !important; background: rgba(255, 255, 255, .1) !important; }
+/* "or press Enter" centred under Start training */
+.es-ml-act > .es-ml-gowrap { align-items: center; }

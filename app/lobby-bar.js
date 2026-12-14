@@ -9,6 +9,14 @@
 
   const FEEDBACK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>';
   const SHORT_LABELS = { favorites: "Favorites", "open-studio-guide": "Manual" };
+  // da-v2 board 26: each Tools menu entry says what it opens
+  const TOOL_SUBS = {
+    Manual: "How drills, the Creator and the Workshop work",
+    "Sens tools": "eDPI, cm/360, convert from other games",
+    Backups: "Back up, restore, export or import",
+    Feedback: "Report an issue or share an idea on Discord",
+  };
+  const withSub = (button, label) => { if (TOOL_SUBS[label]) { const sub = document.createElement("small"); sub.textContent = TOOL_SUBS[label]; button.appendChild(sub); } };
   const GAUGE_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/></svg>';
 
   const SENS_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>';
@@ -257,6 +265,7 @@
       const labelSpan = document.createElement("span");
       labelSpan.textContent = SHORT_LABELS[key] || label;
       button.appendChild(labelSpan);
+      if (key !== "favorites") withSub(button, labelSpan.textContent);
       button.addEventListener("click", () => {
         const liveItem = sidebarItems().find((candidate, candidateIndex) => itemKey(candidate, candidateIndex) === key);
         if (liveItem) liveItem.click();
@@ -282,6 +291,7 @@
       const labelSpan = document.createElement("span");
       labelSpan.textContent = label;
       button.appendChild(labelSpan);
+      withSub(button, label);
       button.addEventListener("click", () => window.__aimTools?.[toolMethod]());
       toolsMenu.appendChild(button);
     }
@@ -297,6 +307,7 @@
       const labelSpan = document.createElement("span");
       labelSpan.textContent = "Feedback";
       link.appendChild(labelSpan);
+      withSub(link, "Feedback");
       toolsMenu.appendChild(link);
     }
 

@@ -18,7 +18,7 @@
     closePanel();
     const shade = document.createElement("div");
     shade.className = "es-tool-shade";
-    shade.innerHTML = `<section class="es-tool" role="dialog" aria-label="${title}">
+    shade.innerHTML = `<section class="es-tool es-tool-wide" role="dialog" aria-label="${title}">
       <header class="es-tool-head"><div><h2>${title}</h2><p>${subtitle}</p></div>
       <button type="button" class="es-tool-x" aria-label="Close">✕</button></header>
       <div class="es-tool-body"></div></section>`;
@@ -182,15 +182,16 @@
         <div><span>inches / 360°</span><b data-o="in">–</b></div>
       </div>
       <h3>Convert from another game</h3>
-      <div class="es-sens-grid">
-        <label>Game<select data-f="game">${GAMES.filter((game) => game.id !== "valorant").map((game) => `<option value="${game.id}">${game.name}</option>`).join("")}</select></label>
+      <div class="es-sens-games" role="radiogroup" aria-label="Game">${GAMES.filter((game) => game.id !== "valorant").map((game, index) => `<button type="button" role="radio" data-game="${game.id}" aria-checked="${index === 0}">${game.name}</button>`).join("")}</div>
+      <div class="es-sens-convert">
         <label>Sensitivity in that game<input type="number" min="0.001" max="100" step="0.001" data-f="other" placeholder="e.g. 1.2"></label>
+        <i aria-hidden="true">→</i>
+        <div><span>VALORANT equivalent</span><b data-o="conv">–</b></div>
+        <button type="button" class="es-tool-primary" data-act="use-conv">Use in trainer</button>
       </div>
-      <div class="es-sens-convert"><span>VALORANT equivalent</span><b data-o="conv">–</b><button type="button" class="es-tool-primary" data-act="use-conv">Use in trainer</button></div>
       <h3>Your VALORANT sensitivity in other games</h3>
       <div class="es-tool-list es-sens-table"></div>
-      <div class="es-tool-actions"><button type="button" class="es-tool-primary" data-act="use-val">Use this sensitivity in the trainer</button></div>
-      <p class="es-tool-status" role="status"></p>`;
+      <div class="es-sens-foot"><p class="es-tool-status" role="status"></p><button type="button" data-act="use-val">Use this sensitivity in the trainer</button></div>`;
     const field = (name) => body.querySelector(`[data-f="${name}"]`);
     const output = (name) => body.querySelector(`[data-o="${name}"]`);
     const status = body.querySelector(".es-tool-status");
@@ -204,7 +205,7 @@
       output("edpi").textContent = mouseDpi > 0 && valorantSens > 0 ? formatNumber(mouseDpi * valorantSens, 1) : "–";
       output("cm").textContent = mouseDpi > 0 && valorantSens > 0 ? formatNumber(inches * 2.54, 1) : "–";
       output("in").textContent = mouseDpi > 0 && valorantSens > 0 ? formatNumber(inches, 2) : "–";
-      const selectedGame = GAMES.find((game) => game.id === field("game").value);
+      const selectedGame = GAMES.find((game) => game.id === body.querySelector("[data-game][aria-checked=\"true\"]").dataset.game);
       const otherSens = parseFloat(field("other").value);
       output("conv").textContent = otherSens > 0 ? formatNumber((otherSens * selectedGame.yaw) / 0.07) : "–";
       body.querySelector(".es-sens-table").innerHTML = GAMES.filter((game) => game.id !== "valorant")
@@ -215,6 +216,12 @@
     body.addEventListener("input", updateResults);
     body.addEventListener("change", updateResults);
     body.addEventListener("click", (event) => {
+      const gameChip = event.target.closest("button[data-game]");
+      if (gameChip) {
+        for (const chip of body.querySelectorAll("button[data-game]")) chip.setAttribute("aria-checked", String(chip === gameChip));
+        updateResults();
+        return;
+      }
       const button = event.target.closest("button[data-act]");
       if (!button) return;
       const value = button.dataset.act === "use-conv" ? parseFloat(output("conv").textContent) : parseFloat(field("val").value);
