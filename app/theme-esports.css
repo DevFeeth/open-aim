@@ -4017,7 +4017,7 @@ html[data-aim-local]:not(#es) body .al-wk-feat .al-wk-diff { display: none !impo
 /* ================= da-v2-header (DA v2 header) ================= */
 /* 72 px tall; every layout under it reads --es-top */
 :root { --es-top: 72px; }
-html[data-aim-local]:not(#es) body .hall-topnav { height: var(--es-top) !important; min-height: var(--es-top) !important; align-items: stretch !important; background: rgba(11, 13, 17, .96) !important; }
+html[data-aim-local]:not(#es) body .hall-topnav { height: var(--es-top) !important; min-height: var(--es-top) !important; align-items: stretch !important; padding-right: 40px !important; background: linear-gradient(180deg, rgba(11, 13, 17, .95), rgba(11, 13, 17, .6)) !important; }
 html[data-aim-local]:not(#es) body .hall-topnav .hall-brand { padding: 0 36px 0 40px !important; }
 html[data-aim-local]:not(#es) body .hall-brand > .hall-brand-logo { height: 26px !important; }
 html[data-aim-local]:not(#es) body .hall-topnav .hall-tabs { gap: 4px; }
@@ -4025,21 +4025,30 @@ html[data-aim-local]:not(#es) body .hall-topnav .hall-tabs { gap: 4px; }
 html[data-aim-local]:not([data-aim-lang]):not(#es) body .hall-tab[data-short] { font-size: 0 !important; letter-spacing: 0 !important; }
 html[data-aim-local]:not([data-aim-lang]):not(#es) body .hall-tab[data-short]::after { content: attr(data-short) !important; display: block !important; position: static !important; width: auto !important; height: auto !important; background: none !important; box-shadow: none !important; transform: none !important; font-size: 18px; letter-spacing: .04em; }
 html[data-aim-local]:not([data-aim-lang]):not(#es) body .hall-tab[data-short] > * { font-size: 18px; }
-/* right side: 5-min warm-up, Sensitivity, Feedback (then Exit) */
-html[data-aim-local]:not(#es) body .hall-topnav :is(.es-warmup, .es-feedback) { flex: none; align-self: center; display: inline-flex; align-items: center; height: 40px; padding: 0 18px !important; font: 700 16px/1 var(--es-head) !important; font-stretch: 75% !important; letter-spacing: .04em !important; text-transform: uppercase !important; white-space: nowrap; text-decoration: none; cursor: pointer; border-radius: 0 !important; }
-html[data-aim-local]:not(#es) body .hall-topnav .es-warmup { margin-right: 14px; border: 1px solid rgba(255, 255, 255, .4) !important; background: rgba(255, 255, 255, .06) !important; color: #f4f5f7 !important; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+/* right side as on board 29: 5-min warm-up, Sensitivity, Favorites, Updates, Tools, Exit */
+html[data-aim-local]:not(#es) body .hall-topnav .es-warmup { order: 2 !important; margin-left: auto !important; }
+html[data-aim-local]:not(#es) body .hall-topnav .hall-topnav-right { order: 3 !important; margin-left: 14px !important; }
+html[data-aim-local]:not(#es) body .hall-topnav .es-bar { order: 4 !important; gap: 10px !important; margin: 0 0 0 14px !important; }
+html[data-aim-local]:not(#es) body .hall-topnav .es-exit-btn { order: 5 !important; margin: 0 0 0 10px !important; }
+html[data-aim-local]:not(#es) body .hall-topnav .es-warmup { flex: none; align-self: center; display: inline-flex; align-items: center; height: 40px; padding: 0 18px !important; border: 1px solid rgba(255, 255, 255, .4) !important; border-radius: 0 !important; background: rgba(255, 255, 255, .06) !important; color: #f4f5f7 !important; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); font: 700 16px/1 var(--es-head) !important; font-stretch: 75% !important; letter-spacing: .04em !important; text-transform: uppercase !important; white-space: nowrap; cursor: pointer; }
 html[data-aim-local]:not(#es) body .hall-topnav .es-warmup:hover { background: var(--es-red) !important; border-color: var(--es-red) !important; }
-html[data-aim-local]:not(#es) body .hall-topnav .es-feedback { margin: 0 6px 0 14px; padding: 0 16px !important; border: 1px solid rgba(255, 255, 255, .16); background: transparent; color: #c9ced6 !important; }
-html[data-aim-local]:not(#es) body .hall-topnav .es-feedback:hover { border-color: #fff; color: #fff !important; }
+/* Favorites and Updates: 40 px framed icons; Tools and Exit: framed words */
+html[data-aim-local]:not(#es) body .hall-topnav :is(.es-bar > .es-bar-btn, .es-tools-btn, .es-exit-btn) { height: 40px !important; border: 1px solid rgba(255, 255, 255, .16) !important; background: transparent !important; color: #c9ced6 !important; }
+html[data-aim-local]:not(#es) body .hall-topnav .es-bar > .es-bar-btn:not(.es-exit-btn) { width: 40px; padding: 0 !important; justify-content: center; }
+html[data-aim-local]:not(#es) body .hall-topnav .es-bar > .es-bar-btn:not(.es-exit-btn) span { display: none; }
+html[data-aim-local]:not(#es) body .hall-topnav :is(.es-tools-btn, .es-exit-btn) { padding: 0 16px !important; font-size: 16px !important; color: #f4f5f7 !important; }
+html[data-aim-local]:not(#es) body .hall-topnav :is(.es-bar > .es-bar-btn, .es-tools-btn, .es-exit-btn):hover { border-color: #fff !important; color: #fff !important; }
+html[data-aim-local]:not(#es) body .hall-topnav .es-exit-btn span { display: inline !important; }
 html[data-aim-local]:not(#es) body .hall-topnav .hall-topnav-right { align-self: center; margin-right: 0 !important; }
 html[data-aim-local]:not(#es) body .hall-topnav .hall-sens { height: 40px !important; gap: 10px !important; padding: 0 6px 0 14px !important; background: rgba(255, 255, 255, .06) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12) !important; border-radius: 0 !important; }
 html[data-aim-local]:not(#es) body .hall-topnav .hall-sens::before { content: "Sensitivity" !important; font: 700 13px/1 var(--es-head) !important; font-stretch: 75% !important; letter-spacing: .14em; text-transform: uppercase; color: #9aa1ae !important; white-space: nowrap; }
 html[data-aim-local]:not(#es) body .hall-topnav .hall-sens-value { font: 700 20px/1 var(--es-head) !important; font-stretch: 75% !important; color: #f4f5f7 !important; }
 @media (max-width: 1600px) {
   html[data-aim-local]:not(#es) body .hall-topnav .hall-brand { padding: 0 20px 0 24px !important; }
-  html[data-aim-local]:not(#es) body .hall-topnav :is(.es-warmup, .es-feedback) { padding: 0 12px !important; font-size: 15px !important; }
-  html[data-aim-local]:not(#es) body .hall-topnav .es-warmup { margin-right: 10px; }
-  html[data-aim-local]:not(#es) body .hall-topnav .es-feedback { margin-left: 10px; }
+  html[data-aim-local]:not(#es) body .hall-topnav .es-warmup { padding: 0 12px !important; font-size: 15px !important; }
+  html[data-aim-local]:not(#es) body .hall-topnav { padding-right: 16px !important; }
+  html[data-aim-local]:not(#es) body .hall-topnav :is(.hall-topnav-right, .es-bar) { margin-left: 10px !important; }
+  html[data-aim-local]:not(#es) body .hall-topnav .es-bar { gap: 6px !important; }
 }
 @media (max-width: 1440px) {
   html[data-aim-local]:not([data-aim-lang]):not(#es) body .hall-tab[data-short]::after, html[data-aim-local]:not([data-aim-lang]):not(#es) body .hall-tab[data-short] > * { font-size: 15px; }

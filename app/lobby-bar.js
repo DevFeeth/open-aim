@@ -7,6 +7,7 @@
   if (window.__aimLobbyBar) return;
   window.__aimLobbyBar = true;
 
+  const FEEDBACK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>';
   const SHORT_LABELS = { favorites: "Favorites", "open-studio-guide": "Manual" };
   const GAUGE_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/></svg>';
 
@@ -168,10 +169,20 @@
     return bar;
   }
 
-  // da-v2-header (DA v2 header): short tab names (English only, translations keep theirs, see theme-esports.css),
-  // a 5-min warm-up button before the sensitivity and Feedback (the openVaim Discord server) after it. Feedback replaces
-  // the Discord panel that floated over the bottom right corner.
+  // da-v2-header (DA v2 board 29): short tab names (English only, translations keep theirs, see theme-esports.css),
+  // a 5-min warm-up button before the sensitivity. Feedback (the openVaim Discord server) is in the Tools menu; it
+  // replaces the Discord panel that floated over the bottom right corner.
   const TAB_SHORT = { "VALORANT Training": "Training", "Community Workshop": "Community", "Training history": "History" };
+  // da-v2-header: the sensitivity keeps at most 3 decimals (0.123, not 0.123456). The cut happens on the document in
+  // the capture phase, before the game's own listeners read the field, so the game only ever sees and saves the cut value.
+  const setInputValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+  const cutSens = (value) => /^(-?\d*[.,]\d{3})\d+$/.exec(value)?.[1] ?? value;
+  document.addEventListener("input", (event) => {
+    const input = event.target;
+    if (!input.matches?.(".hall-sens input")) return;
+    const cut = cutSens(input.value);
+    if (cut !== input.value) setInputValue.call(input, cut);
+  }, true);
   function syncHeader(topnavRight) {
     for (const tab of document.querySelectorAll(".hall-topnav .hall-tab")) {
       const short = TAB_SHORT[tab.textContent.trim()];
@@ -187,16 +198,16 @@
       warm.addEventListener("click", () => window.__aimPlaylist?.start("warmup"));
       topnavRight.before(warm);
     }
-    if (!nav.querySelector(":scope > .es-feedback")) {
-      const link = document.createElement("a");
-      link.className = "es-feedback";
-      // discord-server-v1 (14 Nov 2026): the openVaim Discord server (permanent invite)
-      link.href = "https://discord.gg/W2RWG392Rm";
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Feedback";
-      link.title = "Join the openVaim Discord server to report an issue or share feedback";
-      topnavRight.after(link);
+    // A saved sensitivity with more decimals is cut once, through the game's own input path so it saves it too.
+    const sens = topnavRight.querySelector(".hall-sens input");
+    if (sens && !sens.dataset.esDigits && document.activeElement !== sens) {
+      sens.dataset.esDigits = "3";
+      if (cutSens(sens.value) !== sens.value) {
+        setInputValue.call(sens, sens.value);
+        sens.dispatchEvent(new Event("input", { bubbles: true }));
+        sens.dispatchEvent(new Event("change", { bubbles: true }));
+        sens.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+      }
     }
   }
 
@@ -273,6 +284,20 @@
       button.appendChild(labelSpan);
       button.addEventListener("click", () => window.__aimTools?.[toolMethod]());
       toolsMenu.appendChild(button);
+    }
+    {
+      const link = document.createElement("a");
+      link.className = "es-bar-btn";
+      // discord-server-v1 (14 Nov 2026): the openVaim Discord server (permanent invite)
+      link.href = "https://discord.gg/W2RWG392Rm";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.title = "Join the openVaim Discord server to report an issue or share feedback";
+      link.innerHTML = FEEDBACK_ICON;
+      const labelSpan = document.createElement("span");
+      labelSpan.textContent = "Feedback";
+      link.appendChild(labelSpan);
+      toolsMenu.appendChild(link);
     }
 
     // Check for updates (release-updates-ui.js), in the installed and portable apps.
