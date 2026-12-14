@@ -59,8 +59,9 @@ body:has(.al-wkload,.tl-wait) .es-startup.su-launch{display:none}
 /* map strips */
 .es-startup .i-strips{position:absolute;left:-140px;top:-40px;bottom:-40px;display:flex;gap:6px}
 .es-startup .i-strip{position:relative;width:196px;height:100%;overflow:hidden;transform:skewX(-12deg);filter:brightness(.38) saturate(.55);transition:filter .3s}
-.es-startup .i-strip .m{position:absolute;inset:0 -120px;transform:skewX(12deg);background:center/cover no-repeat}
-.es-startup .i-strip .a{position:absolute;left:-60%;right:-60%;bottom:0;height:74%;transform:skewX(12deg);background:center bottom/contain no-repeat}
+.es-startup .i-strip .m{position:absolute;inset:0 -120px;transform:skewX(12deg);background:center/cover no-repeat;transition:opacity .35s}
+.es-startup .i-strip .a{position:absolute;left:-60%;right:-60%;bottom:0;height:74%;transform:skewX(12deg);background:center bottom/contain no-repeat;transition:opacity .35s}
+.es-startup .i-strip.wait .m,.es-startup .i-strip.wait .a{opacity:0}
 .es-startup .i-strip:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#07090dbf 0,#07090d00 26%,#07090d00 70%,#07090dcc 100%)}
 .es-startup .i-strip b{position:absolute;z-index:2;left:0;right:0;bottom:84px;transform:skewX(12deg);text-align:center;font-size:24px;font-weight:700;font-stretch:75%;letter-spacing:.06em}
 .es-startup .i-strip.hi{filter:brightness(1.05) saturate(1.1)}
@@ -81,8 +82,9 @@ body:has(.al-wkload,.tl-wait) .es-startup.su-launch{display:none}
 
   // Each map with the same agent every time (DA v2 board 8).
   const MAPS = [["ascent", "Ascent", "astra"], ["bonsai", "Split", "jett"], ["triad", "Haven", "sage"], ["plummet", "Summit", "sova"], ["jam", "Lotus", "viper"], ["rook", "Corrode", "chamber"], ["duality", "Bind", "raze"], ["juliett", "Sunset", "neon"], ["pitt", "Pearl", "harbor"], ["port", "Icebox", "killjoy"], ["canyon", "Fracture", "breach"]];
-  const cover = (m) => `/local/loading/maps/${m}.cover.webp`;
-  const art = (a) => `/local/loading/agents/${a}.webp`;
+  // Small copies cut for the narrow strips (tools/make-loading-thumbs.cjs): about 1 MB instead of 5.
+  const cover = (m) => `/local/loading/thumbs/maps/${m}.cover.webp`;
+  const art = (a) => `/local/loading/thumbs/agents/${a}.webp`;
   // One at random under the step bar. Only things the app really has: check them again when a feature moves.
   const TIPS = [
     "Tip: Playlists starts with the 5-min warm-up, five 1-minute drills in a row.",
@@ -167,9 +169,14 @@ body:has(.al-wkload,.tl-wait) .es-startup.su-launch{display:none}
   } else {
     root.classList.add("su-i");
     root.innerHTML = '<div class="i-strips">' +
-      MAPS.map(([m, name, agent]) => `<div class="i-strip"><div class="m" style="background-image:url(${cover(m)})"></div><div class="a" style="background-image:url(${art(agent)})"></div><b>${name.toUpperCase()}</b></div>`).join("") +
+      MAPS.map(([m, name, agent]) => `<div class="i-strip wait"><div class="m" style="background-image:url(${cover(m)})"></div><div class="a" style="background-image:url(${art(agent)})"></div><b>${name.toUpperCase()}</b></div>`).join("") +
       '</div><div class="su-vig"></div>' + CORNER + LOCK("");
     const strips = root.querySelectorAll(".i-strip");
+    // Each strip fades in once both its pictures are decoded, instead of showing them half drawn.
+    MAPS.forEach(([m, , agent], i) => {
+      const ready = (url) => { const img = new Image(); img.src = url; return img.decode().catch(() => {}); };
+      Promise.all([ready(cover(m)), ready(art(agent))]).then(() => strips[i].classList.remove("wait"));
+    });
     let k = 0;
     if (still) strips[0].classList.add("hi");
     else every(900, () => { strips.forEach((el, i) => el.classList.toggle("hi", i === k % strips.length)); k++; });
