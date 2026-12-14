@@ -1,6 +1,6 @@
 // da-v2-settings (DA v2 board 12): the right-hand panel of the Settings page.
 // General: your sensitivity as a real distance (cm per 360° at your mouse DPI), eDPI, counts per turn, and the
-// VALORANT import. Audio: the mixer, one bar per volume of the list. Controls, Video, Visuals, Language: a tip.
+// VALORANT import. Audio: the mixer, one bar per volume of the list. Controls, Video, Visuals: a tip.
 // Crosshair keeps its own lab on top of the list, so it has no panel. Reads the page, changes nothing but the DPI.
 (() => {
   if (window.__aimSettingsPanel) return;
@@ -13,7 +13,6 @@
     controls: ["Same defaults as VALORANT", "Click a key, then press the new one. Esc cancels."],
     video: ["Stutter? Lower 3D render scale first", "The training view FOV is fixed at 103°, like VALORANT. Frame rate and latency are what you feel the most."],
     range: ["What you see in VALORANT", "Outlines, tracers and hit effects use the same options as the game, so your eyes train on what they'll see in a match."],
-    language: ["More languages", "Translations come from the community. Missing text falls back to English."],
   };
   const MIX_NAMES = { "Master volume": "Master", "Your weapons": "Weapons", Footsteps: "Steps", "Hit sounds": "Hits", Interface: "UI" };
 
