@@ -1812,187 +1812,204 @@ html[data-es-ui="performance"]:not(#es) body .al-scene-start::after { animation:
   }
 }
 
-/* ================= workshop loading screen: split layout =================
+/* ================= drill loading screen (da-v2-launch, DA v2 board 7) =================
    The game's loader (WorkshopLoading in ChJ6FlD4.js) keeps its markup and logic; this restyles it.
-   Its own composition, not the stock one:
-     left:  a solid column with everything to read: label, title, minimap, then the current step
-            with its percentage, a progress line, and the steps as a numbered checklist
-     right: the map art as a picture filling the rest, with the agent standing in it
-   No diagonal wipe, no moving edge line, no scanlines. */
+     back:   the map art over the whole screen, the agent standing on the right
+     left:   a dark glass panel with a slanted right edge and a red line along it: label, title,
+             description, then the minimap where the bots light up as they are placed
+     bottom: a bar across the screen: the steps as segments with their names, and "Step 3 of 6"
+   launch-screen.js adds the map name in outline, the lobby's picks as chips, your record, and the
+   step count (data-step). No diagonal wipe, no scanlines, nothing drifts. */
 html[data-aim-local]:not(#es) body .al-wkload {
-  --wl-col: clamp(400px, 34vw, 600px);
-  --wl-pad: clamp(32px, 3.6vw, 64px);
-  font-family: var(--es-head) !important;
-  background: #0b0d12 !important;
-}
-html[data-aim-local]:not(#es) body .al-wkload :is(.al-wkload-veil, .al-wkload-edge, .al-wkload-lines) { display: none !important; }
-
-/* right: the art */
-html[data-aim-local]:not(#es) body .al-wkload-art { left: var(--wl-col) !important; width: auto !important; right: 0 !important; overflow: hidden; }
-html[data-aim-local]:not(#es) body .al-wkload-art img { filter: saturate(0.95) brightness(0.8) !important; }
-html[data-aim-local]:not(#es) body .al-wkload-scrim {
-  left: var(--wl-col) !important;
-  background:
-    linear-gradient(90deg, rgba(11, 13, 18, 0.7) 0, rgba(11, 13, 18, 0) 140px),
-    linear-gradient(0deg, rgba(11, 13, 18, 0.55) 0, rgba(11, 13, 18, 0) 30%) !important;
-}
-/* the seam between column and art */
-html[data-aim-local]:not(#es) body .al-wkload-scrim::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, 0.08); }
-html[data-aim-local]:not(#es) body .al-wkload-agent {
-  left: auto !important;
-  right: calc((100vw - var(--wl-col)) * 0.12) !important;
-  height: min(94%, 900px) !important;
-  -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 99%);
-  mask-image: linear-gradient(180deg, #000 80%, transparent 99%);
-}
-html[data-aim-local]:not(#es) body .al-wkload-agent::before { content: none !important; }
-html[data-aim-local]:not(#es) body .al-wkload-agent img { filter: drop-shadow(0 24px 50px rgba(0, 0, 0, 0.55)) !important; }
-
-/* left column: label, title, minimap */
-html[data-aim-local]:not(#es) body .al-wkload-side {
-  top: var(--wl-pad) !important;
-  left: var(--wl-pad) !important;
-  width: calc(var(--wl-col) - 2 * var(--wl-pad));
-  max-width: none;
-}
-html[data-aim-local]:not(#es) body .al-wkload-head { max-width: none !important; }
-html[data-aim-local]:not(#es) body .al-wkload-kicker { font: 600 12px/1 var(--es-head) !important; letter-spacing: 0.16em !important; color: var(--es-muted) !important; }
-html[data-aim-local]:not(#es) body .al-wkload-kicker::after { content: " / Loading"; color: var(--es-red); }
-html[data-aim-local]:not(#es) body .al-wkload-head h1 {
-  margin-top: 16px !important;
-  font: 700 clamp(28px, 2.5vw, 44px)/1.05 var(--es-head) !important;
-  letter-spacing: 0 !important;
-  text-shadow: none !important;
-}
-html[data-aim-local]:not(#es) body .al-wkload-meta { margin-top: 12px !important; font-size: 14px !important; line-height: 1.5; color: var(--es-muted) !important; text-shadow: none !important; }
-html[data-aim-local]:not(#es) body .al-wkload-meta i { display: none !important; }
-html[data-aim-local]:not(#es) body .al-wkload-plan {
-  width: min(100%, 34vh) !important;
-  margin-top: clamp(20px, 4vh, 40px) !important;
-  padding: 0 !important;
-  background: none !important;
-  border: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-html[data-aim-local]:not(#es) body .al-wkload-plan-top { margin-bottom: 8px !important; }
-html[data-aim-local]:not(#es) body .al-wkload-plan-top b { font: 600 12px/1 var(--es-head) !important; letter-spacing: 0.12em; text-transform: uppercase; color: var(--es-muted); }
-html[data-aim-local]:not(#es) body .al-wkload-plan-top em { display: none; }
-html[data-aim-local]:not(#es) body .al-wkload-plan-box { background: #07090c !important; outline: 1px solid rgba(255, 255, 255, 0.06); }
-html[data-aim-local]:not(#es) body .al-wkload-plan-box img { opacity: 0.75 !important; filter: invert(1) grayscale(1) contrast(1.3) !important; }
-html[data-aim-local]:not(#es) body .al-wkload-pin { background: rgba(255, 255, 255, 0.22) !important; box-shadow: none !important; }
-html[data-aim-local]:not(#es) body .al-wkload-pin.on { background: var(--es-red) !important; box-shadow: none !important; }
-html[data-aim-local]:not(#es) body .al-wkload-plan-foot { margin-top: 8px !important; font-size: 12px !important; color: var(--es-dim) !important; }
-
-/* left column, bottom: current step + %, progress line, numbered checklist */
-html[data-aim-local]:not(#es) body .al-wkload-foot {
-  left: 0 !important;
-  right: auto !important;
-  width: var(--wl-col);
-  padding: 0 var(--wl-pad) var(--wl-pad) !important;
-}
-html[data-aim-local]:not(#es) body .al-wkload-line { align-items: baseline !important; margin-bottom: 12px !important; }
-html[data-aim-local]:not(#es) body .al-wkload-stage { font: 700 17px/1.2 var(--es-head) !important; }
-html[data-aim-local]:not(#es) body .al-wkload-sub { margin-top: 4px !important; font-size: 13px !important; color: var(--es-muted) !important; }
-html[data-aim-local]:not(#es) body .al-wkload-hint { color: var(--es-dim) !important; }
-html[data-aim-local]:not(#es) body .al-wkload-pct { font: 700 30px/1 var(--es-head) !important; letter-spacing: 0 !important; text-shadow: none !important; }
-html[data-aim-local]:not(#es) body .al-wkload-pct small { margin-left: 2px !important; font-size: 15px !important; color: var(--es-muted) !important; }
-html[data-aim-local]:not(#es) body .al-wkload-track { height: 2px !important; background: rgba(255, 255, 255, 0.1) !important; }
-html[data-aim-local]:not(#es) body .al-wkload-track > i { box-shadow: none !important; }
-
-html[data-aim-local]:not(#es) body .al-wkload-ticks {
-  display: grid !important;
-  gap: 0 !important;
-  margin-top: 18px !important;
-  counter-reset: wl-step;
-  font: 500 13px/1 var(--es-head) !important;
-  color: var(--es-dim) !important;
-}
-html[data-aim-local]:not(#es) body .al-wkload-ticks span {
-  display: grid !important;
-  grid-template-columns: 30px 1fr auto;
-  align-items: center;
-  gap: 0 !important;
-  padding: 8px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  counter-increment: wl-step;
-}
-html[data-aim-local]:not(#es) body .al-wkload-ticks span::before { content: counter(wl-step, decimal-leading-zero); grid-column: 1; grid-row: 1; font-size: 11px; color: var(--es-dim); font-variant-numeric: tabular-nums; }
-/* the dot element becomes the status word on the right */
-html[data-aim-local]:not(#es) body .al-wkload-ticks span > i {
-  grid-column: 3; grid-row: 1;
-  width: auto !important; height: auto !important;
-  background: none !important; box-shadow: none !important; border-radius: 0 !important;
-  font: 500 11px/1 var(--es-head); font-style: normal; color: var(--es-dim);
-}
-html[data-aim-local]:not(#es) body .al-wkload-ticks span.done { color: var(--es-muted); }
-html[data-aim-local]:not(#es) body .al-wkload-ticks span.done > i::after { content: "Done"; }
-html[data-aim-local]:not(#es) body .al-wkload-ticks span.active { color: #fff; }
-html[data-aim-local]:not(#es) body .al-wkload-ticks span.active::before { color: var(--es-red); }
-html[data-aim-local]:not(#es) body .al-wkload-ticks span.active > i::after { content: "Now"; color: var(--es-red); }
-html[data-aim-local]:not(#es) body .al-wkload-ticks span.failed { color: var(--es-red-2); }
-html[data-aim-local]:not(#es) body .al-wkload-ticks span.failed > i::after { content: "Failed"; color: var(--es-red-2); }
-html[data-aim-local]:not(#es) body .al-wkload-back { border-radius: 0 !important; font: 600 12px/1 var(--es-head) !important; }
-html[data-aim-local]:not(#es) body .al-wkload-back.is-quiet { justify-self: start; margin: 14px 0 0 !important; }
-html[data-aim-local]:not(#es) body .al-wkload-failed { flex-direction: column; align-items: flex-start !important; gap: 14px !important; }
-html[data-aim-local]:not(#es) body .al-wkload-failed p { font: 700 17px/1.4 var(--es-head) !important; }
-
-/* loading-layout-v1 (20 Nov 2026): the top block (title, minimap, "Building targets") was pinned to the top and
-   the steps to the bottom, so a long / translated title or a short window pushed one over the other. Now the
-   column is a grid: top block, then the steps under it; the minimap shrinks to the room that is left. The art,
-   agent and scrim stay absolute and are not grid items. */
-html[data-aim-local]:not(#es) body .al-wkload {
+  --wl-col: clamp(560px, 44.8vw, 860px);
+  --wl-pad: clamp(32px, 3.3vw, 64px);
+  --wl-bar: 112px;
+  --wl-slant: 120px;
   display: grid !important;
   grid-template-columns: var(--wl-col) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) var(--wl-bar);
+  font-family: var(--es-head) !important;
+  background: #0b0d11 !important;
 }
+html[data-aim-local]:not(#es) body .al-wkload :is(.al-wkload-veil, .al-wkload-lines) { display: none !important; }
+
+/* back: art and agent */
+html[data-aim-local]:not(#es) body .al-wkload-art { inset: 0 !important; width: auto !important; overflow: hidden; z-index: 0 !important; }
+html[data-aim-local]:not(#es) body .al-wkload-art img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center 35% !important; filter: none !important; }
+html[data-aim-local]:not(#es) body .al-wkload-art::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(0deg, #0b0d11 0, rgba(11, 13, 17, 0.6) 140px, rgba(11, 13, 17, 0) 420px),
+    linear-gradient(90deg, rgba(11, 13, 17, 0.4) 0%, rgba(11, 13, 17, 0.05) 60%, rgba(11, 13, 17, 0.3) 100%);
+}
+html[data-aim-local]:not(#es) body .al-wkload-agent {
+  left: auto !important; top: auto !important;
+  right: calc((100vw - var(--wl-col)) * 0.1) !important;
+  bottom: var(--wl-bar) !important;
+  height: min(calc(100vh - var(--wl-bar) - 60px), 900px) !important;
+  z-index: 2 !important;
+  -webkit-mask-image: none; mask-image: none;
+}
+html[data-aim-local]:not(#es) body .al-wkload-agent::before { content: none !important; }
+html[data-aim-local]:not(#es) body .al-wkload-agent img { height: 100% !important; width: auto !important; filter: drop-shadow(0 0 60px rgba(0, 0, 0, 0.6)) !important; }
+/* the map name in outline, behind the agent (launch-screen.js) */
+html[data-aim-local]:not(#es) body .al-wkload .es-wl-map {
+  position: absolute; right: 40px; bottom: calc(var(--wl-bar) - 16px); z-index: 1; pointer-events: none;
+  font: 700 clamp(120px, 13.5vw, 260px)/0.8 var(--es-head) !important; font-stretch: 75% !important; letter-spacing: 0.02em; text-transform: uppercase;
+  color: transparent !important; -webkit-text-stroke: 2px rgba(255, 255, 255, 0.35) !important;
+}
+
+/* left: the glass panel (the scrim) and the red line along its slanted edge (the edge) */
+html[data-aim-local]:not(#es) body .al-wkload-scrim {
+  inset: 0 auto var(--wl-bar) 0 !important; width: var(--wl-col) !important; z-index: 3 !important;
+  background: rgba(11, 13, 17, 0.86) !important;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--wl-slant)) 100%, 0 100%);
+}
+html[data-aim-local]:not(#es) body .al-wkload-edge {
+  display: block !important;
+  left: calc(var(--wl-col) - 2px) !important; top: 0 !important; bottom: auto !important; right: auto !important;
+  width: 4px !important; height: hypot(var(--wl-slant), calc(100vh - var(--wl-bar))) !important;
+  transform: rotate(atan2(var(--wl-slant), calc(100vh - var(--wl-bar)))) !important; transform-origin: 50% 0 !important;
+  background: var(--es-red) !important; box-shadow: 0 0 0 7px rgba(255, 70, 85, 0.18) !important; opacity: 1 !important;
+  z-index: 4 !important; animation: none !important;
+}
+
+/* left: label, title, description, chips, record, minimap */
 html[data-aim-local]:not(#es) body .al-wkload-side {
   position: relative !important;
   grid-column: 1; grid-row: 1;
   top: auto !important; left: auto !important;
-  width: auto !important;
-  min-height: 0;
-  margin: var(--wl-pad) var(--wl-pad) 16px;
-  align-items: stretch !important;
+  width: auto !important; max-width: none !important; min-height: 0;
+  margin: 48px calc(var(--wl-slant) + 40px) 24px var(--wl-pad);
+  display: flex !important; flex-direction: column; align-items: stretch !important; gap: 22px;
   z-index: 7;
 }
-html[data-aim-local]:not(#es) body .al-wkload-head { flex: none; }
+html[data-aim-local]:not(#es) body .al-wkload-head { flex: none; max-width: none !important; display: flex; flex-direction: column; gap: 18px; }
+html[data-aim-local]:not(#es) body .al-wkload-kicker { font: 700 16px/1 var(--es-head) !important; letter-spacing: 0.16em !important; text-transform: uppercase; color: var(--es-red) !important; }
+html[data-aim-local]:not(#es) body .al-wkload-head h1 {
+  margin: 0 !important;
+  font: 700 clamp(44px, 4.4vw, 84px)/0.9 var(--es-head) !important; font-stretch: 75% !important;
+  letter-spacing: 0 !important; text-transform: uppercase !important; text-shadow: none !important; color: #f4f5f7 !important;
+}
+html[data-aim-local]:not(#es) body .al-wkload-meta { margin: 0 !important; max-width: 620px; font: 400 clamp(17px, 1.15vw, 22px)/1.45 var(--es-head) !important; color: #e6e8ec !important; text-shadow: none !important; }
+html[data-aim-local]:not(#es) body .al-wkload-meta i { display: none !important; }
+html[data-aim-local]:not(#es) body .al-wkload .es-wl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+html[data-aim-local]:not(#es) body .al-wkload .es-wl-chips span {
+  height: 34px; padding: 0 14px; display: flex; align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.05);
+  font: 700 16px/1 var(--es-head); font-stretch: 75%; text-transform: uppercase; color: #f4f5f7;
+}
+html[data-aim-local]:not(#es) body .al-wkload .es-wl-record { display: flex; align-items: center; gap: 18px; padding: 14px 18px; background: rgba(245, 196, 81, 0.08); border-left: 4px solid #f5c451; }
+html[data-aim-local]:not(#es) body .al-wkload .es-wl-record > span { display: flex; flex-direction: column; gap: 4px; flex: none; }
+html[data-aim-local]:not(#es) body .al-wkload .es-wl-record small { font: 700 13px/1 var(--es-head); letter-spacing: 0.14em; text-transform: uppercase; color: var(--es-muted); white-space: nowrap; }
+html[data-aim-local]:not(#es) body .al-wkload .es-wl-record b { font: 700 36px/1 var(--es-head); font-stretch: 75%; color: #f5c451; font-variant-numeric: tabular-nums; }
+html[data-aim-local]:not(#es) body .al-wkload .es-wl-record p { margin: 0; font: 400 17px/1.4 var(--es-head); color: #e6e8ec; }
+
 html[data-aim-local]:not(#es) body .al-wkload-plan {
-  flex: 1 1 0;
-  min-height: 0;
-  max-height: calc(34vh + 60px);
+  position: relative !important;
+  flex: 1 1 0; min-height: 0; max-height: 380px;
+  width: auto !important; margin: 0 !important; padding: 0 !important;
+  background: none !important; border: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   container-type: size;
 }
-html[data-aim-local]:not(#es) body .al-wkload-plan-box { width: min(100%, calc(100cqh - 52px)) !important; }
+html[data-aim-local]:not(#es) body .al-wkload-plan-top { display: none !important; }
+html[data-aim-local]:not(#es) body .al-wkload-plan-box {
+  width: min(100%, 100cqh) !important;
+  background: #0b0d11 !important; outline: none !important; border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+html[data-aim-local]:not(#es) body .al-wkload-plan-box img { opacity: 0.6 !important; filter: invert(1) grayscale(1) contrast(1.15) !important; }
+html[data-aim-local]:not(#es) body .al-wkload-pin { width: 10px !important; height: 10px !important; background: rgba(255, 255, 255, 0.25) !important; box-shadow: none !important; }
+html[data-aim-local]:not(#es) body .al-wkload-pin.on { background: var(--es-red) !important; box-shadow: 0 0 12px rgba(255, 70, 85, 0.9) !important; }
+/* "Building 3/14 targets" sits in the minimap's top-left corner, with a red dot */
+html[data-aim-local]:not(#es) body .al-wkload-plan-foot {
+  position: absolute; left: 12px; top: 10px; margin: 0 !important;
+  display: flex; align-items: center; gap: 8px;
+  font: 700 15px/1 var(--es-head) !important; font-stretch: 75%; text-transform: uppercase; color: #f4f5f7 !important;
+}
+html[data-aim-local]:not(#es) body .al-wkload-plan-foot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--es-red); animation: es-wl-pulse 1.2s ease-in-out infinite; }
+@keyframes es-wl-pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+html[data-es-ui="performance"] .al-wkload-plan-foot::before { animation: none !important; }
+
+/* bottom: the bar across the screen. Steps as segments in the middle, "Step 3 of 6" on the right. */
 html[data-aim-local]:not(#es) body .al-wkload-foot {
   position: relative !important;
-  grid-column: 1; grid-row: 2;
-  left: auto !important; right: auto !important; bottom: auto !important;
-  width: auto !important;
+  grid-column: 1 / -1; grid-row: 2;
+  left: auto !important; right: auto !important; bottom: auto !important; width: auto !important;
+  display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 40px;
+  padding: 0 var(--wl-pad) !important;
+  background: rgba(11, 13, 17, 0.95) !important; border-top: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 8;
 }
+html[data-aim-local]:not(#es) body .al-wkload-foot > .aim-scenario-loading { grid-column: 1; grid-row: 1; margin: 0 !important; }
+html[data-aim-local]:not(#es) body .al-wkload-ticks { grid-column: 2; grid-row: 1; }
+html[data-aim-local]:not(#es) body .al-wkload-line { grid-column: 3; grid-row: 1; }
+html[data-aim-local]:not(#es) body .al-wkload-track { display: none !important; }
+html[data-aim-local]:not(#es) body .al-wkload-line {
+  display: flex !important; flex-direction: column; align-items: flex-end !important; gap: 4px; margin: 0 !important; min-width: 220px; text-align: right;
+}
+html[data-aim-local]:not(#es) body .al-wkload-line > div:first-child { display: flex; flex-direction: column; align-items: flex-end; }
+html[data-aim-local]:not(#es) body .al-wkload-line[data-step]::before { content: attr(data-step); font: 700 40px/1 var(--es-head); font-stretch: 75%; color: #f4f5f7; white-space: nowrap; }
+html[data-aim-local]:not(#es) body .al-wkload-line[data-step] .al-wkload-stage { display: none; }
+html[data-aim-local]:not(#es) body .al-wkload-stage { font: 700 24px/1.1 var(--es-head) !important; }
+html[data-aim-local]:not(#es) body .al-wkload-sub { margin: 0 !important; font: 400 15px/1.3 var(--es-head) !important; color: var(--es-muted) !important; }
+html[data-aim-local]:not(#es) body .al-wkload-hint { font: 400 13px/1.3 var(--es-head) !important; color: var(--es-dim) !important; }
+html[data-aim-local]:not(#es) body .al-wkload-pct { font: 700 15px/1 var(--es-head) !important; color: var(--es-muted) !important; letter-spacing: 0 !important; text-shadow: none !important; }
+html[data-aim-local]:not(#es) body .al-wkload-pct small { font-size: inherit !important; color: inherit !important; }
+html[data-aim-local]:not(#es) body .al-wkload-foot:has(.al-wkload-track.is-unknown) .al-wkload-pct { display: none !important; }
 
-/* short windows: the column has no room for the minimap, so it moves to the top-right corner of
-   the art as a small framed inset */
+html[data-aim-local]:not(#es) body .al-wkload-ticks {
+  display: flex !important; gap: 6px !important; margin: 0 !important; counter-reset: none;
+}
+html[data-aim-local]:not(#es) body .al-wkload-ticks span {
+  flex: 1 1 0; min-width: 0;
+  display: grid !important; grid-template-columns: auto minmax(0, 1fr); align-content: start; align-items: start !important; gap: 8px 5px !important; padding: 0 !important; border: 0 !important;
+  font: 700 14px/1.15 var(--es-head) !important; font-stretch: 75%; letter-spacing: 0.06em; text-transform: uppercase; color: #5b6270;
+}
+html[data-aim-local]:not(#es) body .al-wkload-ticks span::before {
+  content: "" !important; display: block; grid-column: 1 / -1; height: 6px; background: rgba(255, 255, 255, 0.12);
+}
+html[data-aim-local]:not(#es) body .al-wkload-ticks span > i { display: none !important; }
+html[data-aim-local]:not(#es) body .al-wkload-ticks span.done > i { display: inline !important; position: static !important; width: auto !important; height: auto !important; background: none !important; box-shadow: none !important; font-style: normal; }
+html[data-aim-local]:not(#es) body .al-wkload-ticks span.done > i::before { content: "✓"; }
+html[data-aim-local]:not(#es) body .al-wkload-ticks span.done { color: var(--es-muted); }
+html[data-aim-local]:not(#es) body .al-wkload-ticks span.done::before { background: #f4f5f7; }
+html[data-aim-local]:not(#es) body .al-wkload-ticks span.done::after { content: none; }
+html[data-aim-local]:not(#es) body .al-wkload-ticks span.active { color: #f4f5f7; }
+html[data-aim-local]:not(#es) body .al-wkload-ticks span.active::before {
+  background: linear-gradient(90deg, var(--es-red) 0 40%, rgba(255, 255, 255, 0.12) 40% 100%);
+  background-size: 250% 100%; animation: es-wl-fill 2.6s linear infinite;
+}
+@keyframes es-wl-fill { from { background-position: 100% 0; } to { background-position: 0 0; } }
+html[data-es-ui="performance"] .al-wkload-ticks span.active::before { animation: none !important; background: var(--es-red) !important; }
+html[data-aim-local]:not(#es) body .al-wkload-ticks span.failed { color: var(--es-red-2); }
+html[data-aim-local]:not(#es) body .al-wkload-ticks span.failed::before { background: var(--es-red-2); }
+/* Back (when the game offers it): first, on the left of the bar */
+html[data-aim-local]:not(#es) body .al-wkload-back {
+  height: 44px; padding: 0 18px !important; border: 1px solid rgba(255, 255, 255, 0.3) !important; border-radius: 0 !important;
+  background: transparent !important; color: #f4f5f7 !important;
+  font: 700 16px/1 var(--es-head) !important; font-stretch: 75%; text-transform: uppercase; cursor: pointer;
+}
+html[data-aim-local]:not(#es) body .al-wkload-back:hover { background: rgba(255, 255, 255, 0.08) !important; }
+html[data-aim-local]:not(#es) body .al-wkload-back.is-quiet { flex: none; order: -1; align-self: center; margin: 0 34px 0 0 !important; }
+html[data-aim-local]:not(#es) body .al-wkload-failed { grid-column: 1 / -1; flex-direction: row; align-items: center !important; gap: 24px !important; }
+html[data-aim-local]:not(#es) body .al-wkload-failed p { margin: 0; font: 700 20px/1.4 var(--es-head) !important; color: var(--es-red-2); }
+
+/* short windows: the minimap leaves the panel for a small framed inset in the top-right corner */
 @media (max-height: 900px) and (min-width: 901px) {
   html[data-aim-local]:not(#es) body .al-wkload-plan {
-    position: absolute !important;
-    top: 0;
-    left: calc(100vw - 2 * var(--wl-pad) + var(--wl-pad) - 32px - 210px);
-    width: 210px !important;
-    margin: 0 !important;
-    padding: 10px !important;
-    background: rgba(11, 13, 18, 0.82) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    /* loading-layout-v1: out of the column here, so normal sizing */
-    flex: none; max-height: none; container-type: normal;
+    position: fixed !important; top: 24px; right: 24px; left: auto;
+    width: 240px !important; height: 240px; max-height: none; flex: none;
+    padding: 0 !important; background: rgba(11, 13, 17, 0.82) !important;
   }
   html[data-aim-local]:not(#es) body .al-wkload-plan-box { width: 100% !important; }
 }
-/* narrow windows: the column takes the whole width, the art becomes a faint backdrop */
+/* narrow windows: the panel takes the whole width, the art becomes a faint backdrop */
 @media (max-width: 900px) {
-  html[data-aim-local]:not(#es) body .al-wkload { --wl-col: 100vw; }
-  html[data-aim-local]:not(#es) body .al-wkload :is(.al-wkload-art, .al-wkload-scrim) { left: 0 !important; opacity: 0.25; }
-  html[data-aim-local]:not(#es) body .al-wkload-agent { display: none !important; }
+  html[data-aim-local]:not(#es) body .al-wkload { --wl-col: 100vw; --wl-slant: 0px; }
+  html[data-aim-local]:not(#es) body .al-wkload :is(.al-wkload-agent, .al-wkload-edge, .es-wl-map) { display: none !important; }
+  html[data-aim-local]:not(#es) body .al-wkload-ticks span { font-size: 0 !important; }
 }
 
 /* ================= settings page: rail + preview + inspector =================

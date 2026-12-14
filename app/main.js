@@ -185,6 +185,8 @@ const SHOT_GRAPH_JS = fs.readFileSync(path.join(__dirname, "shooting-error.js"),
 const COUNTER_STRAFE_JS = fs.readFileSync(path.join(__dirname, "counter-strafe.js"), "utf-8");
 // best-run-v1: "vs your best" on the result screen (best-run.js).
 const BEST_RUN_JS = fs.readFileSync(path.join(__dirname, "best-run.js"), "utf-8");
+// DA v2 drill loading screen: map name, lobby picks, record, step count.
+const LAUNCH_SCREEN_JS = fs.readFileSync(path.join(__dirname, "launch-screen.js"), "utf-8");
 // App name: "openVaim" in the lobby's top-left and the window title (brand-name.js).
 const BRAND_NAME_JS = fs.readFileSync(path.join(__dirname, "brand-name.js"), "utf-8");
 // Settings > Language tab (language.js). The translation itself: app/i18n/<code>.json maps the
@@ -252,6 +254,7 @@ const UI_SCRIPTS = [
   ["SHOT GRAPH", SHOT_GRAPH_JS],
   ["COUNTER-STRAFE", COUNTER_STRAFE_JS],
   ["BEST RUN", BEST_RUN_JS],
+  ["LAUNCH SCREEN", LAUNCH_SCREEN_JS],
   ["RELEASE UPDATES", RELEASE_UPDATES_JS],
   ["VALORANT IMPORT", VALORANT_IMPORT_JS],
   ["BRAND NAME", BRAND_NAME_JS],
