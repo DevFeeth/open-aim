@@ -2,6 +2,8 @@
 // theme-esports.css). Only adds its own elements; the game's own ones are left as they are.
 // - the map name in outline behind the agent (from the minimap's label)
 // - the lobby's picks as chips (weapon, round, bot armor, enemy rank), when the lobby shows this drill
+// - your record on this drill and your last run (training history al-workshop-runs-v1, runs saved
+//   under this drill's name), when you have played it
 // - "Step 3 of 6" on the loading bar (data-step, shown by the CSS)
 (() => {
   if (window.__esLaunchScreen) return;
@@ -28,11 +30,41 @@
     return out;
   }
 
+  // Best and latest run saved under this drill's name. Timed drills (the lobby shows their best in
+  // seconds) count the fastest cleared run, others the highest score.
+  function record(title) {
+    let runs = [];
+    try { runs = JSON.parse(localStorage.getItem("al-workshop-runs-v1") || "[]"); } catch {}
+    runs = (Array.isArray(runs) ? runs : []).filter((r) => r && !r.deletedAt && norm(r.name) === norm(title));
+    if (!runs.length) return null;
+    const code = runs[0].shareCode;
+    const drill = window.__aimLobby?.drills?.().find((d) => d.code === code || (d.codes || []).includes(code));
+    const timed = /^s/i.test(drill?.unit || "");
+    const value = (r) => (timed ? (r.end === "cleared" && Number.isFinite(r.seconds) ? r.seconds : null) : Number.isFinite(r.score) ? r.score : null);
+    const say = (n) => (timed ? n.toFixed(2) + " s" : Math.round(n).toLocaleString("en-US"));
+    let best = null, last = null;
+    for (const r of runs) {
+      if (!last || (r.createdAt || 0) > (last.createdAt || 0)) last = r;
+      const v = value(r);
+      if (v != null && (best == null || (timed ? v < best : v > best))) best = v;
+    }
+    if (best == null) return null;
+    const lastValue = value(last);
+    return { best: say(best), last: lastValue == null ? "Last run not finished." : lastValue === best ? "Your last run is your record." : `Last run ${say(lastValue)}.` };
+  }
+
   function decorate(root) {
     const head = root.querySelector(".al-wkload-head"), title = head?.querySelector("h1")?.textContent || "";
     if (!head) return;
     const chips = picks(title);
     if (chips.length) { const row = el("div", "es-wl-chips"); for (const c of chips) { const chip = el("span"); c.forEach((word, i) => chip.append(i ? " " : "", word)); row.append(chip); } head.append(row); }
+    const rec = record(title);
+    if (rec) {
+      const box = el("div", "es-wl-record"), top = el("span");
+      top.append(el("small", "", "Your record"), el("b", "", rec.best));
+      box.append(top, el("p", "", rec.last));
+      head.append(box);
+    }
   }
 
   // The minimap (and its label) can arrive after the first paint.

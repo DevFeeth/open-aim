@@ -4362,5 +4362,10 @@
  "Tip: Settings › Video › Smoothness › Performance turns off the glass blur and looping animations.": "提示：设置 › 视频 › 平滑度 › 性能 会关闭玻璃模糊和循环动画。",
  "Tip: Import VALORANT settings, in Settings, brings in your sensitivity, crosshair and key binds.": "提示：设置中的「导入 VALORANT 设置」可导入你的灵敏度、准星和按键设置。",
  "Tip: Tools › Backups keeps your last 10 launch backups and can restore any of them.": "提示：工具 › 备份 会保留最近 10 次启动时的备份，任意一个都可以恢复。",
- "Step {} of {}": "第 {}/{} 步"
+ "Your record": "个人纪录",
+ "Last run {}.": "上一局 {}。",
+ "Your last run is your record.": "上一局就是你的纪录。",
+ "Last run not finished.": "上一局没有打完。",
+ "Step {} of {}": "第 {}/{} 步",
+ "Last run {} s.": "上一局 {} 秒。"
 }

@@ -1626,5 +1626,10 @@
  "Tip: Settings › Video › Smoothness › Performance turns off the glass blur and looping animations.": "Совет: Настройки › Видео › Плавность › Performance отключает размытие стекла и зацикленные анимации.",
  "Tip: Import VALORANT settings, in Settings, brings in your sensitivity, crosshair and key binds.": "Совет: Import VALORANT settings в настройках переносит вашу чувствительность, прицел и клавиши.",
  "Tip: Tools › Backups keeps your last 10 launch backups and can restore any of them.": "Совет: Tools › Backups хранит 10 последних резервных копий при запуске, любую можно восстановить.",
- "Step {} of {}": "Шаг {} из {}"
+ "Your record": "Ваш рекорд",
+ "Last run {}.": "Последний забег: {}.",
+ "Your last run is your record.": "Последний забег — ваш рекорд.",
+ "Last run not finished.": "Последний забег не завершён.",
+ "Step {} of {}": "Шаг {} из {}",
+ "Last run {} s.": "Последний забег: {} с."
 }
