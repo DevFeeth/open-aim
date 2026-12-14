@@ -1393,6 +1393,8 @@ html[data-es-ui="performance"] *::after {
 body.es-session-active > #app { content-visibility: hidden; }
 /* No looping pulse on "Click anywhere to start". */
 html[data-es-ui="performance"] .al-aimlab-root .al-scene-start-cue { animation: none !important; }
+/* da-v2-performance: the start ring stays still (a fixed red arc) instead of spinning. */
+html[data-es-ui="performance"]:not(#es) body .al-scene-start::after { animation: none !important; transform: rotate(45deg); }
 .hall-portal .hall-crosshair-side,
 .hall-root .hall-crosshair-side {
   flex: 0 1 52%;
