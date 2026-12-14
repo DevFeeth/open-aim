@@ -353,19 +353,22 @@
 
     const banner = root.querySelector(".es-ml-banner"), id = S.map === PL ? "playlists" : S.map ? ids.get(S.map) : "all", n = S.map === PL ? PLX().count() : S.map ? maps.get(S.map) : groups.length;
     root.classList.toggle("is-pl", S.map === PL); // stage-bg-v2: stripes on the left panel too
-    const key = `${S.map}|${id}|${n}`;
+    const st = S.map === PL ? null : mapStats(S.map); // da-v2-lobby: how many you played, how many are new
+    const key = `${S.map}|${id}|${n}|${st ? `${st.played}/${st.fresh}` : ""}`;
     if (banner.dataset.key !== key) {
       banner.dataset.key = key;
       const wrap = el("span", "w"), who = el("span", "who"), txt = el("span");
       const word = S.map === PL ? "playlist" : "drill";
-      txt.append(el("b", "", S.map || "All maps"), el("small", "", n === 1 ? `1 ${word}` : `${n} ${word}s`));
+      txt.append(el("b", "", S.map || "All maps"));
+      if (st) { const pr = el("span", "pr"); pr.append(bar(st.share), el("small", "", `${st.played} of ${st.list.length} played${st.fresh ? ` · ${st.fresh} new` : ""}`)); txt.append(pr); }
+      else txt.append(el("small", "", n === 1 ? `1 ${word}` : `${n} ${word}s`));
       who.append(mapIcon(id), txt);
       wrap.append(mapPic(id));
       banner.replaceChildren(wrap, who, el("span", "ch", "Change map"));
     }
-    const tab = (label, val) => { const b = btn(S.type === val ? "on" : "", label, "type", val); b.setAttribute("aria-pressed", String(S.type === val)); return b; };
+    const tab = (label, val, k) => { const b = btn(S.type === val ? "on" : "", label, "type", val); b.setAttribute("aria-pressed", String(S.type === val)); if (k) b.append(el("em", "", String(k))); return b; };
     if (S.map === PL) root.querySelector(".es-ml-tabs").replaceChildren(...[...types].map(([k, l]) => tab(l, k)));
-    else root.querySelector(".es-ml-tabs").replaceChildren(tab("All", ""), ...[...types.keys()].map((t) => tab(t, t)));
+    else root.querySelector(".es-ml-tabs").replaceChildren(tab("All", "", st?.list.length), ...[...types].map(([t, k]) => tab(t, t, k)));
 
     const only = ONLY.find(([k]) => k === S.only), sort = SORTS.find(([k]) => k === S.sort) || SORTS[0];
     const search = root.querySelector(".es-ml-search input"), word = S.map === PL ? "Search playlists" : "Search drills";
@@ -461,7 +464,7 @@
       const who = el("div");
       const sub = el("p");
       if (!S.map) sub.append(el("span", "", g.v.map));
-      sub.append(el("span", "", g.v.type));
+      sub.append(el("span", "", g.v.type), el("span", "", levels(g))); // da-v2-lobby
       who.append(el("h3", "", g.name), sub);
       b.append(who);
       if (g.v.best) b.append(el("b", "", g.v.best));
@@ -517,7 +520,10 @@
       box.append(row);
     }
     box.prepend(el("div", "es-ml-gun"), el("div", "es-ml-tweaks")); // drill-tweaks-v1: filled by paintTweaks once the plan is here
-    box.append(btn("es-ml-go", "Start training", "start"));
+    const go = el("div", "es-ml-gowrap"), hint = el("small"), kbd = el("kbd", "", "Enter");
+    hint.append("or press ", kbd);
+    go.append(btn("es-ml-go", "Start training", "start"), hint);
+    box.append(go);
     return box;
   }
 
@@ -564,7 +570,7 @@
     b.append(pic, txt);
     b.disabled = !p.buy;
     if (p.buy) { b.append(el("i", "es-ml-chev")); b.setAttribute("aria-expanded", String(menu === "gun")); b.title = "Start weapon"; }
-    slot.replaceChildren(b);
+    slot.replaceChildren(el("small", "lbl", "Weapon"), b); // da-v2-lobby: labelled like the other settings
     if (!p.buy) return;
     const pan = el("div", "es-ml-guns");
     for (const col of GUNS) {
@@ -635,6 +641,18 @@
     } catch (err) { console.warn("match lobby: drill settings not saved", err); tweaks.set(code, before); if (sel()?.code === code) paintStage(); }
   }
   const sayLen = (n) => (n >= 120 && n % 60 === 0 ? `${n / 60} min` : `${n} sec`);
+  function segs(label, items, now, act, tips, changed) {
+    const box = el("div", `es-ml-seg${changed ? " is-changed" : ""}`), row = el("div");
+    row.setAttribute("role", "radiogroup"); row.setAttribute("aria-label", label);
+    for (const [val, text] of items) {
+      const b = btn(val === now ? "on" : "", text, act, val);
+      b.setAttribute("role", "radio"); b.setAttribute("aria-checked", String(val === now));
+      if (tips?.[val]) b.title = tips[val];
+      row.append(b);
+    }
+    box.append(el("small", "lbl", label), row);
+    return box;
+  }
   function paintTweaks(g, p) {
     const slot = root.querySelector(".es-ml-tweaks");
     if (!slot) return;
@@ -642,16 +660,8 @@
     if (!p || !t) { slot.replaceChildren(); return; }
     const out = [];
     if (p.seconds) {
-      const list = [...new Set([...LENGTHS, p.seconds])].sort((a, b) => a - b), now = t.seconds || p.seconds, at = list.indexOf(now);
-      const row = el("div", "es-ml-step");
-      const less = btn("", "‹", "len", String(list[Math.max(0, at - 1)])), more = btn("", "›", "len", String(list[Math.min(list.length - 1, at + 1)])), mid = el("div"), txt = el("span");
-      less.disabled = at <= 0; more.disabled = at >= list.length - 1;
-      less.setAttribute("aria-label", "Shorter round"); more.setAttribute("aria-label", "Longer round");
-      txt.append(el("b", "", sayLen(now)), el("small", "", "Round"));
-      mid.append(txt);
-      row.append(less, mid, more);
-      row.classList.add("is-short");
-      if (now !== p.seconds) row.classList.add("is-changed"); // red value = not the drill's own length
+      const list = [...new Set([...LENGTHS, p.seconds])].sort((a, b) => a - b), now = t.seconds || p.seconds;
+      const row = segs("Round", list.map((n) => [String(n), n >= 120 && n % 60 === 0 ? `${n / 60} min` : `${n} s`]), String(now), "len", null, now !== p.seconds); // red = not the drill's own length
       row.title = `Drill default: ${sayLen(p.seconds)}`;
       out.push(row);
     }
@@ -663,16 +673,8 @@
       out.push(sw);
     }
     if (armorCodes.has(g.code)) { // bot-armor-v1
-      const [list, tips] = ARMOR_ROW, now = t.armor && t.armor !== "heavy" ? t.armor : "default", at = Math.max(0, list.findIndex((x) => x[0] === now));
-      const row = el("div", "es-ml-step");
-      const less = btn("", "‹", "armor", list[Math.max(0, at - 1)][0]), more = btn("", "›", "armor", list[Math.min(list.length - 1, at + 1)][0]), mid = el("div"), txt = el("span");
-      less.disabled = at <= 0; more.disabled = at >= list.length - 1;
-      less.setAttribute("aria-label", "Bot armor: less"); more.setAttribute("aria-label", "Bot armor: more");
-      txt.append(el("b", "", list[at][1]), el("small", "", "Bot armor"));
-      mid.append(txt); row.append(less, mid, more);
-      if (now !== "default") row.classList.add("is-changed");
-      row.title = tips[now];
-      out.push(row);
+      const [list, tips] = ARMOR_ROW, now = t.armor && t.armor !== "heavy" ? t.armor : "default";
+      out.push(segs("Bot armor", list, now, "armor", tips, now !== "default")); // da-v2-lobby
     }
     if (trackCodes.has(g.code)) { // tracking-settings-v1
       const kind = trackCodes.get(g.code), ring = kind === "ring";
@@ -805,33 +807,82 @@
     // drill-tweaks-v1: the round length has its own stepper now (paintTweaks)
     paintGuns(g, p); // the gun has its own button (start-weapon-v1)
     paintTweaks(g, p);
+    // da-v2-lobby: the facts are chips (bots, spots, versions, time played); the record is in its own tile below
+    parts.push(levels(g));
     const out = parts.map((t) => el("span", "", t));
-    if (g.v.best) { const b = el("span", "best"); b.append(el("span", "", "Best"), el("b", "", g.v.best)); out.push(b); }
     const played = window.__aimHours?.get().codes?.[g.code]; // hours-played-v1
     if (played >= 60) { const b = el("span", "best"); b.append(el("span", "", "Played"), el("b", "", window.__aimHours.say(played))); out.push(b); }
-    const tools = el("span", "es-ml-tools");
-    if (p && p.map && p.bots.length) tools.append(full ? tool("whole", "in", "Zoom in") : tool("whole", "out", "Whole map"));
-    tools.append(tool("fav", "fav", g.fav ? "Favorited" : "Favorite", g.fav), tool("stats", "stats", "Stats"));
-    if (window.__aimPlaylist) tools.append(tool("addpl", "pl", "Add to playlist"));
-    if (rank.cards?.get(g.code)?.renamable) tools.append(tool("rename", "rename", "Rename"));
-    out.push(tools);
-    const had = line.contains(document.activeElement) && document.activeElement.dataset.act;
+    const tools = root.querySelector(".es-ml-info .es-ml-tools"), head = root.querySelector(".es-ml-maphead");
+    const had = root.querySelector(".es-ml-info")?.contains(document.activeElement) && document.activeElement.dataset.act;
     line.replaceChildren(...out);
-    if (had) line.querySelector(`[data-act="${had}"]`)?.focus({ preventScroll: true });
+    if (tools) {
+      tools.replaceChildren(tool("fav", "fav", g.fav ? "Favorited" : "Favorite", g.fav));
+      if (window.__aimPlaylist) tools.append(tool("addpl", "pl", "Add to playlist"));
+      tools.append(tool("stats", "stats", "Stats"));
+      if (rank.cards?.get(g.code)?.renamable) tools.append(tool("rename", "rename", "Rename"));
+    }
+    if (had) root.querySelector(`.es-ml-info [data-act="${had}"]`)?.focus({ preventScroll: true });
+    if (head) {
+      const keys = el("div", "keys");
+      if (p && p.spots) { const k = el("span", "k"); k.append(el("i", "bot"), p.people ? `${p.spots} bot spots` : `${p.spots} target spots`); keys.append(k); }
+      if (p && p.bots.some((b) => b.length > 1)) { const k = el("span", "k"); k.append(el("i", "path"), "Moving bot"); keys.append(k); }
+      if (p && p.starts.length) { const k = el("span", "k"); k.append(el("i", "you"), "Your spawn"); keys.append(k); }
+      head.replaceChildren(el("b", "", p && p.people === false ? "Target spots" : "Bot spots"), keys);
+      if (p && p.map && p.bots.length) head.append(full ? tool("whole", "in", "Zoom in") : tool("whole", "out", "Whole map"));
+    }
+  }
+
+  // da-v2-lobby: Record, Last run and Runs tiles, then the last 10 runs as bars (gold = record, white = last run).
+  function paintRuns(g) {
+    const box = root.querySelector(".es-ml-runs");
+    if (!box) return;
+    const { runs: all, timed } = runsOf(g), m = metrics(timed)[0];
+    const runs = all.filter((r) => num(m.val(r))), vals = runs.map(m.val);
+    const best = vals.length ? (timed ? Math.min(...vals) : Math.max(...vals)) : null, last = vals.at(-1), prev = vals.at(-2);
+    const tile = (label, value, note, cls) => { const t = el("div", `tile ${cls || ""}`); t.append(el("small", "lbl", label), el("b", "", value), note); return t; };
+    const tiles = el("div", "tiles");
+    const isBest = last != null && last === best;
+    tiles.append(
+      tile("Record", g.v.best || (best != null ? m.say(best) : "—"), el("small", "", g.v.best || best != null ? (timed ? "Best time" : "Best score") : "Not played yet"), `${isBest && runs.length > 1 ? "is-pb" : ""}${g.v.best || best != null ? "" : " is-none"}`),
+      tile("Last run", last != null ? m.say(last) : "—", (() => {
+        if (last == null || prev == null) return el("small", "", last != null ? "Your first run" : "");
+        const d = last - prev, up = timed ? d < 0 : d > 0, n = el("small", d ? (up ? "up" : "down") : "", d ? `${d > 0 ? "+" : "−"}${m.say(Math.abs(d))} vs the run before` : "Same as the run before");
+        return n;
+      })()),
+      tile("Runs", String(all.length), el("small", "", "on this drill")),
+    );
+    const trend = el("div", "trend"), top = el("span", "hd");
+    top.append(el("small", "lbl", "Last 10 runs"), el("small", "", runs.length ? "Gold = record · white = last run" : ""));
+    trend.append(top);
+    if (runs.length) {
+      const bars = el("div", "bars"), list = vals.slice(-10), hi = Math.max(...list), lo = Math.min(...list);
+      list.forEach((v, i) => {
+        const b = el("span"), share = timed ? lo / v : hi ? v / hi : 0;
+        b.style.height = `${Math.max(8, Math.round(share * 100))}%`;
+        if (v === best) b.className = "pb"; else if (i === list.length - 1) b.className = "last";
+        b.title = m.say(v);
+        bars.append(b);
+      });
+      trend.append(bars);
+    } else trend.append(el("div", "empty", "Your first run sets the record. No pressure."));
+    box.replaceChildren(tiles, trend);
   }
 
   function paintStage() {
     if (S.map === PL) { PLX().stage(root.querySelector(".es-ml-plan"), root.querySelector(".es-ml-foot")); return; } // playlist-v3
-    const foot = root.querySelector(".es-ml-foot"), g = sel();
-    if (!g) { foot.replaceChildren(); root.querySelector(".es-ml-plan").replaceChildren(); return; }
-    const who = el("div", "es-ml-who"), title = el("h1", "", g.name);
+    const foot = root.querySelector(".es-ml-foot"), info = root.querySelector(".es-ml-info"), g = sel();
+    if (!g) { foot.replaceChildren(); info.replaceChildren(); root.querySelector(".es-ml-plan").replaceChildren(); return; }
+    // da-v2-lobby (DA v2 board 4): left column = what the drill is and how you did; right = its map; bottom = launch bar.
+    const bg = sceneArt(mapKey(g.v));
+    root.querySelector(".es-ml-bg").style.backgroundImage = bg ? `url("${pick(bg)}")` : "none";
+    const title = el("h1", "", g.name);
     title.title = desc(g.v);
-    who.append(title);
-    // description-v1 (3 Dec 2026): My scenarios (downloaded workshop drills, Creator drills) show their creator's description
-    // under the name, one line; the whole text on hover.
-    if (g.v.map === MINE && desc(g.v)) { const d = el("p", "es-ml-desc", desc(g.v)); d.title = desc(g.v); who.append(d); }
-    who.append(el("div", "es-ml-facts"));
-    foot.replaceChildren(who, controls(g));
+    info.replaceChildren(el("span", "ey", [g.v.map, g.v.type].filter(Boolean).join(" · ")), title);
+    // description-v1 (3 Dec 2026): the drill's description under the name (its creator's for My scenarios); the whole text on hover.
+    if (desc(g.v)) { const d = el("p", "es-ml-desc", desc(g.v)); d.title = desc(g.v); info.append(d); }
+    info.append(el("div", "es-ml-facts"), el("div", "es-ml-tools"), el("div", "es-ml-runs"));
+    foot.replaceChildren(controls(g));
+    paintRuns(g);
     paintPlan();
   }
 
@@ -911,7 +962,7 @@
   }
 
   function rename(g) {
-    const h1 = root.querySelector(".es-ml-foot h1");
+    const h1 = root.querySelector(".es-ml-info h1");
     if (!h1) return;
     const input = el("input", "es-ml-name");
     input.value = g.v.full;
@@ -997,9 +1048,9 @@
   function mount(view) {
     root = el("div", "es-ml");
     root.innerHTML = `<svg class="es-ml-defs" width="0" height="0" aria-hidden="true"><filter id="es-ml-flat" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="discrete" tableValues=".12 .12 .12 .12 .125 .125 .14 .26 .33 .33"/><feFuncG type="discrete" tableValues=".135 .135 .135 .135 .14 .14 .155 .28 .35 .35"/><feFuncB type="discrete" tableValues=".165 .165 .165 .165 .17 .17 .19 .32 .39 .39"/></feComponentTransfer></filter></svg>
-<div class="es-ml-side"><button type="button" class="es-ml-banner" data-act="menu" data-val="map"></button><div class="es-ml-tabs"></div><div class="es-ml-list"></div>
-<div class="es-ml-under"><label class="es-ml-search"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="6" r="4.4"/><path d="m9.4 9.4 4 4"/></svg><input type="text" placeholder="Search drills" aria-label="Search drills" spellcheck="false"></label><div class="es-ml-sort"></div></div></div>
-<section class="es-ml-stage"><div class="es-ml-plan"></div><div class="es-ml-foot"></div></section>
+<div class="es-ml-side"><div class="es-ml-top"><button type="button" class="es-ml-back" data-act="menu" data-val="map">‹ All maps</button><label class="es-ml-search"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="6" r="4.4"/><path d="m9.4 9.4 4 4"/></svg><input type="text" placeholder="Search drills" aria-label="Search drills" spellcheck="false"></label></div><button type="button" class="es-ml-banner" data-act="menu" data-val="map"></button><div class="es-ml-tabs"></div><div class="es-ml-list"></div>
+<div class="es-ml-under"><div class="es-ml-sort"></div></div></div><div class="es-ml-sideedge" aria-hidden="true"></div>
+<section class="es-ml-stage"><i class="es-ml-bg" aria-hidden="true"></i><div class="es-ml-info"></div><div class="es-ml-map"><div class="es-ml-plan"></div><div class="es-ml-maphead"></div></div><div class="es-ml-foot"></div></section>
 <div class="es-ml-scene"><i></i><img alt="" draggable="false" hidden><div class="es-ml-hero"></div><div class="es-ml-rail"></div></div><div class="es-ml-fanedge"></div><div class="es-ml-fan" inert></div>`;
     root.querySelector(".es-ml-banner").addEventListener("pointerenter", () => {
       const g = S.map && groups.find((x) => x.v.map === S.map);
