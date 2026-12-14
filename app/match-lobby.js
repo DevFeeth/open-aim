@@ -528,10 +528,9 @@
     }
     if (state && state.eligible && ranks) {
       const at = Math.max(0, ranks.findIndex((x) => x.id === state.rank)), r = ranks[at];
-      let icon = null;
-      if (r.id !== "off") { icon = el("img"); icon.src = `/studio/icons/ranks/${r.id}.png`; icon.alt = ""; icon.draggable = false; }
-      const row = stepper("Enemy rank", r.id === "off" ? "Off" : r.name, "rank", ranks[Math.max(0, at - 1)].id, ranks[Math.min(ranks.length - 1, at + 1)].id, at > 0, at < ranks.length - 1, icon);
-      row.classList.add("es-ml-rank"); row.firstChild.setAttribute("aria-label", "Lower enemy rank"); row.lastChild.setAttribute("aria-label", "Higher enemy rank");
+      // da-v2 board 26: a list that opens upward, the highest rank on top, each with its icon
+      const row = pickList("Enemy rank", [...ranks].reverse().map((x) => ({ val: x.id, text: x.id === "off" ? "Off" : x.name, icon: x.id === "off" ? "" : `/studio/icons/ranks/${x.id}.png` })), r.id, "rank");
+      row.classList.add("es-ml-rank");
       if (bots && bots.mirror) row.classList.add("is-dim");
       row.title = bots && bots.mirror ? "Copies your aim, shots and moves"
         : r.reaction ? `Reacts ${((r.reaction[0] + r.reaction[1]) / 2).toFixed(2)} s · ${r.heads ? "goes for your head" : "aims at your body"}` : "Bots don't shoot back";
@@ -659,6 +658,36 @@
     } catch (err) { console.warn("match lobby: drill settings not saved", err); tweaks.set(code, before); if (sel()?.code === code) paintStage(); }
   }
   const sayLen = (n) => (n >= 120 && n % 60 === 0 ? `${n / 60} min` : `${n} sec`);
+  // da-v2 lobby: a choice as one framed button; its list opens upward. Each option keeps data-act/data-val,
+  // so the lobby's click handler applies it as before. launch-screen.js reads .lbl and the button.on.
+  function pickList(label, items, now, act, changed) {
+    const row = el("div", `es-ml-pick${changed ? " is-changed" : ""}`), list = el("div", "es-ml-picklist"), cur = el("button", "es-ml-pickcur");
+    const img = (src) => { const i = el("img"); i.src = src; i.alt = ""; i.draggable = false; return i; };
+    const sel = items.find((x) => x.val === now) || items[0];
+    cur.type = "button"; cur.setAttribute("aria-haspopup", "listbox"); cur.setAttribute("aria-expanded", "false");
+    if (sel.icon) cur.append(img(sel.icon));
+    cur.append(el("b", "", sel.text), el("i", "es-ml-chev"));
+    if (sel.tip) cur.title = sel.tip;
+    list.setAttribute("role", "listbox"); list.setAttribute("aria-label", label); list.hidden = true;
+    for (const x of items) {
+      const b = btn(x === sel ? "on" : "", undefined, act, x.val);
+      b.setAttribute("role", "option"); b.setAttribute("aria-selected", String(x === sel));
+      if (x.tip) b.title = x.tip;
+      if (x.icon) b.append(img(x.icon));
+      b.append(el("span", "", x.text));
+      list.append(b);
+    }
+    const open = (on) => {
+      list.hidden = !on; cur.setAttribute("aria-expanded", String(on));
+      const at = on && list.querySelector(".on");
+      if (at) list.scrollTop = at.offsetTop - list.clientHeight / 2;
+    };
+    cur.addEventListener("click", () => open(list.hidden));
+    row.addEventListener("focusout", (e) => { if (!row.contains(e.relatedTarget)) open(false); });
+    row.addEventListener("keydown", (e) => { if (e.key === "Escape" && !list.hidden) { e.stopPropagation(); open(false); cur.focus(); } });
+    row.append(el("small", "lbl", label), list, cur);
+    return row;
+  }
   function segs(label, items, now, act, tips, changed) {
     const box = el("div", `es-ml-seg${changed ? " is-changed" : ""}`), row = el("div");
     row.setAttribute("role", "radiogroup"); row.setAttribute("aria-label", label);
@@ -679,7 +708,7 @@
     const out = [];
     if (p.seconds) {
       const list = [...new Set([...LENGTHS, p.seconds])].sort((a, b) => a - b), now = t.seconds || p.seconds;
-      const row = segs("Round time", list.map((n) => [String(n), n >= 120 && n % 60 === 0 ? `${n / 60} min` : `${n} s`]), String(now), "len", null, now !== p.seconds); // red = not the drill's own length
+      const row = pickList("Round time", list.map((n) => ({ val: String(n), text: n >= 120 && n % 60 === 0 ? `${n / 60} min` : `${n} s` })), String(now), "len", now !== p.seconds); // red = not the drill's own length
       row.title = `Drill default: ${sayLen(p.seconds)}`;
       out.push(row);
     }
@@ -692,7 +721,9 @@
     }
     if (armorCodes.has(g.code)) { // bot-armor-v1
       const [list, tips] = ARMOR_ROW, now = t.armor && t.armor !== "heavy" ? t.armor : "default";
-      out.push(segs("Bot armor", list, now, "armor", tips, now !== "default")); // da-v2-lobby
+      const armorIcon = { light: "light", default: "heavy" }; // da-v2 board 26: the armor's own icon
+      const armorRow = pickList("Bot armor", list.map(([val, text]) => ({ val, text, tip: tips?.[val], icon: armorIcon[val] ? `/local/equipment-icons/${armorIcon[val]}.png` : "" })), now, "armor", now !== "default");
+      out.push(armorRow);
     }
     if (trackCodes.has(g.code)) { // tracking-settings-v1
       const kind = trackCodes.get(g.code), ring = kind === "ring";
@@ -1067,7 +1098,7 @@
     root = el("div", "es-ml");
     root.innerHTML = `<svg class="es-ml-defs" width="0" height="0" aria-hidden="true"><filter id="es-ml-flat" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="discrete" tableValues=".12 .12 .12 .12 .125 .125 .14 .26 .33 .33"/><feFuncG type="discrete" tableValues=".135 .135 .135 .135 .14 .14 .155 .28 .35 .35"/><feFuncB type="discrete" tableValues=".165 .165 .165 .165 .17 .17 .19 .32 .39 .39"/></feComponentTransfer></filter></svg>
 <div class="es-ml-side"><div class="es-ml-top"><button type="button" class="es-ml-back" data-act="menu" data-val="map">‹ All maps</button><label class="es-ml-search"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="6" r="4.4"/><path d="m9.4 9.4 4 4"/></svg><input type="text" placeholder="Search drills" aria-label="Search drills" spellcheck="false"></label></div><button type="button" class="es-ml-banner" data-act="menu" data-val="map"></button><div class="es-ml-tabs"></div><div class="es-ml-list"></div>
-<div class="es-ml-under"><div class="es-ml-sort"></div></div></div><div class="es-ml-sideedge" aria-hidden="true"></div>
+<div class="es-ml-under"><div class="es-ml-sort"></div></div></div><div class="es-ml-sideedge" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 0 L0 100" class="glow" vector-effect="non-scaling-stroke"/><path d="M100 0 L0 100" vector-effect="non-scaling-stroke"/></svg></div>
 <section class="es-ml-stage"><i class="es-ml-bg" aria-hidden="true"></i><div class="es-ml-info"></div><div class="es-ml-map"><div class="es-ml-plan"></div><div class="es-ml-maphead"></div></div><div class="es-ml-foot"></div></section>
 <div class="es-ml-scene"><i></i><img alt="" draggable="false" hidden><div class="es-ml-hero"></div><div class="es-ml-rail"></div></div><div class="es-ml-fanedge"></div><div class="es-ml-fan" inert></div>`;
     root.querySelector(".es-ml-banner").addEventListener("pointerenter", () => {

@@ -21,7 +21,7 @@
     const gun = lobby.querySelector(".es-ml-gunbtn span");
     if (gun) out.push([gun.querySelector("b")?.textContent, gun.querySelector("small")?.textContent].filter(Boolean));
     // steppers: <b>value</b><small>name</small>; segments (da-v2-lobby): <small class="lbl">name</small> + the pressed button
-    const pairs = [...lobby.querySelectorAll(".es-ml-step small, .es-ml-seg")].map((n) => (n.classList.contains("es-ml-seg")
+    const pairs = [...lobby.querySelectorAll(".es-ml-step small, .es-ml-seg, .es-ml-pick")].map((n) => (n.matches(".es-ml-seg, .es-ml-pick")
       ? [n.querySelector(".lbl")?.textContent.trim(), n.querySelector("button.on")?.textContent.trim()]
       : [n.textContent.trim(), n.previousElementSibling?.textContent.trim()])); // in the bar's order
     for (const [name, value] of pairs) {
