@@ -265,7 +265,7 @@ html[data-aim-local]:not(#es) body :is(h1, h2, h3, .al-wk-hero-word, .al-wk-s-na
 }
 
 /* ---------- lobby shell ---------- */
-html[data-aim-local]:not(#es) body .hall-topnav { background: #0c0e13 !important; border-bottom: 2px solid var(--es-red) !important; }
+html[data-aim-local]:not(#es) body .hall-topnav { background: #0c0e13 !important; border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important; } /* da-v2-header */
 html[data-aim-local]:not(#es) body .hall-bottombar { background: #0c0e13 !important; border-top: 1px solid var(--es-line) !important; }
 /* Discord dock: the panel plus an arrow tab on its left edge. Collapsed, the panel slides off the
    right edge and only the tab (Discord icon + arrow) stays visible. */
@@ -342,14 +342,17 @@ html[data-aim-local]:not(#es) body .hall-tab {
   background: transparent !important;
   color: var(--es-muted) !important;
   border-radius: 0 !important;
-  clip-path: var(--es-slant) !important;
-  padding-inline: 20px !important;
+  clip-path: none !important;
+  align-self: stretch !important;
+  height: auto !important;
+  padding-inline: 18px !important;
   font-weight: 700 !important;
-  font-size: 15px !important;
+  font-size: 18px !important;
+  letter-spacing: 0.04em !important;
   box-shadow: none !important;
 }
-html[data-aim-local]:not(#es) body .hall-tab:hover { background: var(--es-raised) !important; color: var(--es-text) !important; }
-html[data-aim-local]:not(#es) body .hall-tab.is-active { background: var(--es-red) !important; color: #fff !important; }
+html[data-aim-local]:not(#es) body .hall-tab:hover { background: transparent !important; color: var(--es-text) !important; box-shadow: inset 0 -4px 0 rgba(255, 255, 255, 0.18) !important; }
+html[data-aim-local]:not(#es) body .hall-tab.is-active { background: transparent !important; color: #fff !important; box-shadow: inset 0 -4px 0 var(--es-red) !important; }
 
 html[data-aim-local]:not(#es) body :is(.hall-search, .aim-local-actions) { border-radius: 0 !important; }
 
