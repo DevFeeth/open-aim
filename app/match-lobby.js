@@ -298,7 +298,9 @@
     const eyebrow = id === "create" ? "Make your own drill" : id === "playlists" ? `Mode · ${say(n, "playlist", "playlists")}`
       : !name ? `${say(n, "drill", "drills")} · ${say(maps, "map", "maps")}` : `${MODE_IDS.has(id) ? "Mode" : "Map"} · ${say(n, "drill", "drills")}`;
     const title = el("h2", "", name || "All maps");
-    title.style.setProperty("--len", (name || "All maps").length); // the CSS shrinks long names to stay on one line
+    // the CSS shrinks long names to stay on one line; the modes all take the size of the longest mode name
+    const modeNames = MODE_IDS.has(id) ? [...document.querySelectorAll(".es-ml-modes .nm b")].map((b) => b.textContent.trim().length) : [];
+    title.style.setProperty("--len", Math.max((name || "All maps").length, ...modeNames));
     const out = [el("span", "ey", eyebrow), title];
     if (st && st.list.length) {
       const types = new Map();
