@@ -267,76 +267,6 @@ html[data-aim-local]:not(#es) body :is(h1, h2, h3, .al-wk-hero-word, .al-wk-s-na
 /* ---------- lobby shell ---------- */
 html[data-aim-local]:not(#es) body .hall-topnav { background: #0c0e13 !important; border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important; } /* da-v2-header */
 html[data-aim-local]:not(#es) body .hall-bottombar { background: #0c0e13 !important; border-top: 1px solid var(--es-line) !important; }
-/* Discord dock: the panel plus an arrow tab on its left edge. Collapsed, the panel slides off the
-   right edge and only the tab (Discord icon + arrow) stays visible. */
-html[data-aim-local]:not(#es) body .es-discord-dock {
-  position: fixed;
-  right: 22px;
-  bottom: 76px;
-  z-index: 35;
-  display: flex;
-  align-items: flex-start;
-  transition: transform .45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-/* Slide by the dock's width (38px tab + panel) minus the tab, plus the 22px gap: the tab ends flush
-   with the screen edge. */
-html[data-aim-local]:not(#es) body .es-discord-dock.is-collapsed { transform: translateX(calc(100% - 16px)); }
-html[data-aim-local]:not(#es) body .es-discord-toggle {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 6px;
-  width: 30px;
-  height: 46px;
-  margin-top: 14px;
-  padding: 0;
-  color: var(--es-muted);
-  background: #10131a;
-  border: none;
-  border-radius: 0;
-  box-shadow: -8px 10px 24px rgba(0, 0, 0, .35), inset 0 0 0 1px var(--es-line-2);
-  cursor: pointer;
-  transition: color .2s ease, background-color .2s ease, height .45s cubic-bezier(0.22, 1, 0.36, 1), width .45s cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-html[data-aim-local]:not(#es) body .es-discord-toggle:hover,
-html[data-aim-local]:not(#es) body .es-discord-toggle:focus-visible { color: var(--es-text); background: var(--es-raised-2); outline: none; }
-/* no red focus ring on the tab after clicking it; keyboard focus still shows the lighter background */
-html[data-aim-local]:not(#es) body .es-discord-dock .es-discord-toggle:focus-visible { outline: none !important; }
-html[data-aim-local]:not(#es) body .es-discord-toggle-icon { display: none; width: 20px; height: 20px; color: var(--es-red-2); }
-html[data-aim-local]:not(#es) body .es-discord-toggle-arrow { width: 12px; height: 12px; transition: transform .45s cubic-bezier(0.22, 1, 0.36, 1); }
-/* collapsed: a taller tab with the Discord icon, arrow pointing back in */
-html[data-aim-local]:not(#es) body .es-discord-dock.is-collapsed .es-discord-toggle { width: 38px; height: 72px; margin-top: 0; box-shadow: -8px 10px 24px rgba(0, 0, 0, .45), inset 0 0 0 1px var(--es-line-2), inset 0 3px 0 var(--es-red); }
-html[data-aim-local]:not(#es) body .es-discord-dock.is-collapsed .es-discord-toggle-icon { display: block; }
-html[data-aim-local]:not(#es) body .es-discord-dock.is-collapsed .es-discord-toggle-arrow { transform: rotate(180deg); }
-html[data-aim-local]:not(#es) body .es-discord-dock.is-collapsed .es-discord-panel { visibility: hidden; transition: visibility 0s .45s, background-color .15s ease, transform .15s ease; }
-html[data-aim-local]:not(#es) body .es-discord-panel {
-  position: relative;
-  display: grid;
-  gap: 11px;
-  width: 252px;
-  padding: 16px 18px 17px;
-  color: var(--es-text);
-  background: #10131a;
-  border-top: 3px solid var(--es-red);
-  box-shadow: 0 16px 38px rgba(0, 0, 0, .45), inset 0 0 0 1px var(--es-line-2);
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color .15s ease, transform .15s ease, border-color .15s ease;
-}
-html[data-aim-local]:not(#es) body .es-discord-panel:hover,
-html[data-aim-local]:not(#es) body .es-discord-panel:focus-visible {
-  background: var(--es-raised-2);
-  border-top-color: var(--es-red-2);
-  transform: translateY(-3px);
-  outline: 2px solid var(--es-red-2);
-  outline-offset: 2px;
-}
-html[data-aim-local]:not(#es) body .es-discord-panel-head { display: flex; align-items: center; gap: 8px; color: var(--es-red-2); font: 800 11px var(--es-head); letter-spacing: .12em; }
-html[data-aim-local]:not(#es) body .es-discord-panel-head svg { width: 21px; height: 21px; flex: none; }
-html[data-aim-local]:not(#es) body .es-discord-panel > strong { font: 800 19px/1.12 var(--es-head); text-transform: uppercase; }
-html[data-aim-local]:not(#es) body .es-discord-panel-action { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--es-line-2); color: var(--es-soft); font: 800 12px var(--es-head); letter-spacing: .04em; }
-html[data-aim-local]:not(#es) body .es-discord-panel-action span { color: var(--es-red-2); font-size: 16px; }
-body.al-training-active .es-discord-dock { display: none !important; }
 
 html[data-aim-local]:not(#es) body .hall-tab {
   background: transparent !important;
@@ -500,7 +430,7 @@ html[data-aim-local]:not(#es) body .es-account-menu > button:hover { background:
 .aim-frame-controls button:focus-visible, .aim-meter-choice button:focus-visible { outline: 2px solid #ff4655 !important; outline-offset: 2px; }
 
 /* Single game-render counter: updated four times per second, no glass blur. */
-.aim-frame-meter { display:none;position:fixed;left:16px;top:64px;z-index:2147483000;pointer-events:none;min-width:165px;max-width:calc(100vw - 32px);padding:0;border:0;background:transparent;color:#f2f3f5;text-shadow:0 1px 3px #000,0 0 2px #000;font-family:"Bahnschrift","Segoe UI",sans-serif;font-variant-numeric:tabular-nums; }
+.aim-frame-meter { display:none;position:fixed;left:16px;top:var(--es-top, 72px);z-index:2147483000;pointer-events:none;min-width:165px;max-width:calc(100vw - 32px);padding:0;border:0;background:transparent;color:#f2f3f5;text-shadow:0 1px 3px #000,0 0 2px #000;font-family:"Bahnschrift","Segoe UI",sans-serif;font-variant-numeric:tabular-nums; }
 body.al-training-active .aim-frame-meter { display:block; }
 .aim-frame-meter > div { display: flex; align-items: baseline; gap: 9px; }
 .aim-frame-meter b { font-size: 25px; line-height: 1.1; font-weight: 700; }
@@ -1030,9 +960,9 @@ html[data-aim-local]:not(#es) body .hall-topnav {
   backdrop-filter: none;
   box-shadow: none !important;
 }
-html[data-aim-local]:not(#es) body .hall-body { padding-top: 64px; }
-html[data-aim-local]:not(#es) body .hall-board.is-bleed { margin-top: -64px; }
-html[data-aim-local]:not(#es) body .hall-board.is-bleed > .hall-board-body { padding-top: 64px !important; scroll-padding-top: 64px; }
+html[data-aim-local]:not(#es) body .hall-body { padding-top: var(--es-top); }
+html[data-aim-local]:not(#es) body .hall-board.is-bleed { margin-top: calc(-1 * var(--es-top)); }
+html[data-aim-local]:not(#es) body .hall-board.is-bleed > .hall-board-body { padding-top: var(--es-top) !important; scroll-padding-top: var(--es-top); }
 html[data-aim-local]:not(#es) body :is(.hall-board-body > *, .hall-body > .hall-center.st-view) { animation: es-lobby-fade 120ms linear both; }
 html[data-aim-local]:not(#es) body .hall-root :is(button, .el-button, .es-discord-panel, .al-wk-chip, .al-wk-toggle, .al-wk-sort button, .gw-tab) {
   transition: background-color 100ms linear, color 100ms linear, border-color 100ms linear !important;
@@ -3390,7 +3320,7 @@ html[data-aim-local]:not(#es) body .hall-dialog .sd[data-tab="crosshair"] .hall-
    Plain images only: no blur, no animation loop, no 3D. Old skin rows in Settings > Visuals are hidden;
    a note there points to Collection. Backup: backups/collection-2026-11-12/. */
 .es-col {
-  position: fixed; left: 0; right: 0; top: 64px; bottom: 48px; z-index: 40;
+  position: fixed; left: 0; right: 0; top: var(--es-top); bottom: 48px; z-index: 40;
   display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: auto minmax(0, 1fr) auto;
   background: radial-gradient(ellipse at 45% 42%, #1d232e, #090b0f 68%);
   color: var(--es-text, #f4f5f7); font-family: var(--es-head, "Bahnschrift", "Segoe UI", sans-serif);
@@ -4083,3 +4013,35 @@ html[data-aim-local]:not(#es) body .al-wk-card > .al-wk-fav { top: 7px !importan
 /* hero-diff-off-v1 (user, 14 Nov 2026): no Easy / Hard difficulty chip on the Recommended drill at the top of
    VALORANT Training (the enemy rank replaces it; the cards already hide theirs). */
 html[data-aim-local]:not(#es) body .al-wk-feat .al-wk-diff { display: none !important; }
+
+/* ================= da-v2-header (DA v2 header) ================= */
+/* 72 px tall; every layout under it reads --es-top */
+:root { --es-top: 72px; }
+html[data-aim-local]:not(#es) body .hall-topnav { height: var(--es-top) !important; min-height: var(--es-top) !important; align-items: stretch !important; background: rgba(11, 13, 17, .96) !important; }
+html[data-aim-local]:not(#es) body .hall-topnav .hall-brand { padding: 0 36px 0 40px !important; }
+html[data-aim-local]:not(#es) body .hall-brand > .hall-brand-logo { height: 26px !important; }
+html[data-aim-local]:not(#es) body .hall-topnav .hall-tabs { gap: 4px; }
+/* English tab names as short as the board's: Training, Community, History (translations keep their own words) */
+html[data-aim-local]:not([data-aim-lang]):not(#es) body .hall-tab[data-short] { font-size: 0 !important; letter-spacing: 0 !important; }
+html[data-aim-local]:not([data-aim-lang]):not(#es) body .hall-tab[data-short]::after { content: attr(data-short) !important; display: block !important; position: static !important; width: auto !important; height: auto !important; background: none !important; box-shadow: none !important; transform: none !important; font-size: 18px; letter-spacing: .04em; }
+html[data-aim-local]:not([data-aim-lang]):not(#es) body .hall-tab[data-short] > * { font-size: 18px; }
+/* right side: 5-min warm-up, Sensitivity, Feedback (then Exit) */
+html[data-aim-local]:not(#es) body .hall-topnav :is(.es-warmup, .es-feedback) { flex: none; align-self: center; display: inline-flex; align-items: center; height: 40px; padding: 0 18px !important; font: 700 16px/1 var(--es-head) !important; font-stretch: 75% !important; letter-spacing: .04em !important; text-transform: uppercase !important; white-space: nowrap; text-decoration: none; cursor: pointer; border-radius: 0 !important; }
+html[data-aim-local]:not(#es) body .hall-topnav .es-warmup { margin-right: 14px; border: 1px solid rgba(255, 255, 255, .4) !important; background: rgba(255, 255, 255, .06) !important; color: #f4f5f7 !important; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+html[data-aim-local]:not(#es) body .hall-topnav .es-warmup:hover { background: var(--es-red) !important; border-color: var(--es-red) !important; }
+html[data-aim-local]:not(#es) body .hall-topnav .es-feedback { margin: 0 6px 0 14px; padding: 0 16px !important; border: 1px solid rgba(255, 255, 255, .16); background: transparent; color: #c9ced6 !important; }
+html[data-aim-local]:not(#es) body .hall-topnav .es-feedback:hover { border-color: #fff; color: #fff !important; }
+html[data-aim-local]:not(#es) body .hall-topnav .hall-topnav-right { align-self: center; margin-right: 0 !important; }
+html[data-aim-local]:not(#es) body .hall-topnav .hall-sens { height: 40px !important; gap: 10px !important; padding: 0 6px 0 14px !important; background: rgba(255, 255, 255, .06) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12) !important; border-radius: 0 !important; }
+html[data-aim-local]:not(#es) body .hall-topnav .hall-sens::before { content: "Sensitivity" !important; font: 700 13px/1 var(--es-head) !important; font-stretch: 75% !important; letter-spacing: .14em; text-transform: uppercase; color: #9aa1ae !important; white-space: nowrap; }
+html[data-aim-local]:not(#es) body .hall-topnav .hall-sens-value { font: 700 20px/1 var(--es-head) !important; font-stretch: 75% !important; color: #f4f5f7 !important; }
+@media (max-width: 1600px) {
+  html[data-aim-local]:not(#es) body .hall-topnav .hall-brand { padding: 0 20px 0 24px !important; }
+  html[data-aim-local]:not(#es) body .hall-topnav :is(.es-warmup, .es-feedback) { padding: 0 12px !important; font-size: 15px !important; }
+  html[data-aim-local]:not(#es) body .hall-topnav .es-warmup { margin-right: 10px; }
+  html[data-aim-local]:not(#es) body .hall-topnav .es-feedback { margin-left: 10px; }
+}
+@media (max-width: 1440px) {
+  html[data-aim-local]:not([data-aim-lang]):not(#es) body .hall-tab[data-short]::after, html[data-aim-local]:not([data-aim-lang]):not(#es) body .hall-tab[data-short] > * { font-size: 15px; }
+  html[data-aim-local]:not(#es) body .hall-topnav .hall-sens::before { display: block !important; content: "Sens" !important; }
+}

@@ -168,52 +168,43 @@
     return bar;
   }
 
-  function syncDiscordContact() {
-    if (!document.querySelector(".hall-bottombar") || document.querySelector(".es-discord-dock")) return;
-    const link = document.createElement("a");
-    link.className = "es-discord-panel";
-    // discord-server-v1 (14 Nov 2026): the openVaim Discord server (permanent invite) instead of @xwvu's profile.
-    link.href = "https://discord.gg/W2RWG392Rm";
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.title = "Join the openVaim Discord server to report an issue or share feedback";
-    link.setAttribute("aria-label", "Join the openVaim Discord server to report an issue or share feedback");
-    link.innerHTML = '<span class="es-discord-panel-head"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 6.5A16 16 0 0 1 9 5l.5 1a12 12 0 0 1 5 0L15 5a16 16 0 0 1 4 1.5c1.4 2.3 2 5.5 1.7 8.5A15 15 0 0 1 16 18l-.8-1.3c.8-.3 1.4-.7 2-1.1-3.4 1.6-7 1.6-10.4 0 .6.4 1.2.8 2 1.1L8 18a15 15 0 0 1-4.7-3C3 12 3.6 8.8 5 6.5Z"/><path d="M8.5 11.5h.01M15.5 11.5h.01" stroke-width="2.8" stroke-linecap="round"/></svg><span>DISCORD SUPPORT</span></span><strong>Report an issue<br>or share feedback</strong><span class="es-discord-panel-action">JOIN THE DISCORD <span aria-hidden="true">↗</span></span>';
-    // The panel sits in a dock with an arrow tab on its left edge: the arrow slides the panel
-    // off the right edge, leaving only the tab, and the tab brings it back. Remembered.
-    const dock = document.createElement("div");
-    dock.className = "es-discord-dock";
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "es-discord-toggle";
-    toggle.innerHTML = '<svg class="es-discord-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M19.3 5.6A16.6 16.6 0 0 0 15.2 4.3l-.5 1a15.4 15.4 0 0 0-5.4 0l-.5-1A16.6 16.6 0 0 0 4.7 5.6C2.1 9.5 1.4 13.3 1.8 17a16.8 16.8 0 0 0 5 2.6l1.1-1.7c-.6-.2-1.2-.5-1.8-.9l.4-.3a11.9 11.9 0 0 0 11 0l.4.3c-.6.4-1.2.7-1.8.9l1.1 1.7a16.8 16.8 0 0 0 5-2.6c.5-4.3-.7-8.1-2.9-11.4ZM8.7 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>'
-      + '<svg class="es-discord-toggle-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
-    const setCollapsed = collapsed => {
-      dock.classList.toggle("is-collapsed", collapsed);
-      toggle.setAttribute("aria-expanded", String(!collapsed));
-      toggle.setAttribute("aria-label", collapsed ? "Show Discord support" : "Hide Discord support");
-      toggle.title = collapsed ? "Show Discord support" : "Hide";
-      link.tabIndex = collapsed ? -1 : 0;
-    };
-    let saved = false;
-    try { saved = localStorage.getItem("es-discord-collapsed") === "1"; } catch {}
-    setCollapsed(saved);
-    toggle.addEventListener("click", () => {
-      const collapsed = !dock.classList.contains("is-collapsed");
-      setCollapsed(collapsed);
-      try { localStorage.setItem("es-discord-collapsed", collapsed ? "1" : "0"); } catch {}
-    });
-    dock.append(toggle, link);
-    document.body.appendChild(dock);
+  // da-v2-header (DA v2 header): short tab names (English only, translations keep theirs, see theme-esports.css),
+  // a 5-min warm-up button before the sensitivity and Feedback (the openVaim Discord server) after it. Feedback replaces
+  // the Discord panel that floated over the bottom right corner.
+  const TAB_SHORT = { "VALORANT Training": "Training", "Community Workshop": "Community", "Training history": "History" };
+  function syncHeader(topnavRight) {
+    for (const tab of document.querySelectorAll(".hall-topnav .hall-tab")) {
+      const short = TAB_SHORT[tab.textContent.trim()];
+      if (short && tab.dataset.short !== short) tab.dataset.short = short;
+    }
+    const nav = topnavRight.parentElement;
+    if (window.__aimPlaylist && !nav.querySelector(":scope > .es-warmup")) {
+      const warm = document.createElement("button");
+      warm.type = "button";
+      warm.className = "es-warmup";
+      warm.textContent = "5-min warm-up ›";
+      warm.title = "Five 1-minute drills, always the same, to compare your warm-ups";
+      warm.addEventListener("click", () => window.__aimPlaylist?.start("warmup"));
+      topnavRight.before(warm);
+    }
+    if (!nav.querySelector(":scope > .es-feedback")) {
+      const link = document.createElement("a");
+      link.className = "es-feedback";
+      // discord-server-v1 (14 Nov 2026): the openVaim Discord server (permanent invite)
+      link.href = "https://discord.gg/W2RWG392Rm";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Feedback";
+      link.title = "Join the openVaim Discord server to report an issue or share feedback";
+      topnavRight.after(link);
+    }
   }
 
   function syncBar() {
-
-    syncDiscordContact();
     const topnavRight = document.querySelector(".hall-topnav > .hall-topnav-right");
     if (!topnavRight) return;
-    const previousElement = topnavRight.previousElementSibling;
-    const bar = previousElement && previousElement.classList.contains("es-bar") ? previousElement : createBar(topnavRight);
+    const bar = topnavRight.parentElement.querySelector(":scope > .es-bar") || createBar(topnavRight);
+    syncHeader(topnavRight);
 
     // Signature of what the sidebar shows now; rebuild the buttons only when it changes.
     const quickStart = document.querySelector(".hall-rail-quick");

@@ -12,8 +12,8 @@
   if(mode==='on'){node.style.left='';node.style.top='';return;}
   if(bounds&&bounds.width>0&&bounds.height>0){
    node.style.left=Math.max(8,bounds.left)+'px';
-   node.style.top=Math.max(64,bounds.bottom+64)+'px';
-  }else{node.style.left='16px';node.style.top='64px';}
+   node.style.top=Math.max(72,bounds.bottom+64)+'px';
+  }else{node.style.left='16px';node.style.top='72px';}
  }
  function followMap(){
   const next=document.querySelector('.hall-train-layer [data-role="minimap"]');
