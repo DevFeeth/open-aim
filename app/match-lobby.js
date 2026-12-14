@@ -529,7 +529,8 @@
     if (state && state.eligible && ranks) {
       const at = Math.max(0, ranks.findIndex((x) => x.id === state.rank)), r = ranks[at];
       // da-v2 board 26: a list that opens upward, the highest rank on top, each with its icon
-      const row = pickList("Enemy rank", [...ranks].reverse().map((x) => ({ val: x.id, text: x.id === "off" ? "Off" : x.name, icon: x.id === "off" ? "" : `/studio/icons/ranks/${x.id}.png` })), r.id, "rank");
+      const rankTip = (x) => x.reaction ? `Reacts in ${((x.reaction[0] + x.reaction[1]) / 2).toFixed(2)} s · ${x.heads ? "goes for your head" : "aims at your body"}` : "Bots don't shoot back";
+      const row = pickList("Enemy rank", [...ranks].reverse().map((x) => ({ val: x.id, text: x.id === "off" ? "Off" : x.name, tip: rankTip(x), icon: x.id === "off" ? "" : `/studio/icons/ranks/${x.id}.png` })), r.id, "rank");
       row.classList.add("es-ml-rank");
       if (bots && bots.mirror) row.classList.add("is-dim");
       row.title = bots && bots.mirror ? "Copies your aim, shots and moves"
@@ -712,7 +713,7 @@
       row.title = `Drill default: ${sayLen(p.seconds)}`;
       out.push(row);
     }
-    if (/^Aim (Rush|Reflex)$/.test(g.v.map)) { // headshots-only-scope-v1: Aim Rush and Aim Reflex only
+    if (!trackCodes.has(g.code)) { // headshots-only-all-v1: every drill where you shoot (tracking drills don't)
       const sw = btn("es-ml-flag", undefined, "heads");
       sw.setAttribute("role", "switch"); sw.setAttribute("aria-checked", String(!!t.heads)); sw.setAttribute("aria-label", "Headshots only");
       sw.title = "Only headshots hurt the bots. Body and leg hits do nothing.";

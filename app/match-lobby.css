@@ -534,3 +534,30 @@ html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-pick:not(.es-ml-rank
 /* the options box: a little taller, options and Start centred on one line */
 .es-ml-foot { display: flex; align-items: center; min-height: clamp(140px, 16vh, 176px); }
 .es-ml-foot > .es-ml-act { align-items: center !important; }
+
+/* ===== da-v2 lobby, third pass ===== */
+/* the shade along the slanted line, a little lighter than the map picker's */
+.es-ml-stage::before { background: linear-gradient(90deg, rgba(11, 13, 17, .94) 0, rgba(11, 13, 17, .8) var(--lean), rgba(11, 13, 17, .6) calc(var(--lean) + 14vw), rgba(11, 13, 17, .18) calc(65vw - var(--slant)), rgba(11, 13, 17, 0) calc(83vw - var(--slant))), linear-gradient(0deg, rgba(11, 13, 17, .97) 0, rgba(11, 13, 17, .55) 33vh, rgba(11, 13, 17, 0) 55vh) !important; }
+
+/* options: every control is the same framed 46 px box, label above in small caps; open or hovered = red frame */
+.es-ml-foot > .es-ml-act, .es-ml-act > .es-ml-tweaks { column-gap: clamp(14px, 1.2vw, 22px) !important; }
+.es-ml-act .lbl, .es-ml-act :is(.es-ml-step, .es-ml-flag) small { font-size: 12px !important; letter-spacing: .16em !important; color: #8b919d !important; }
+.es-ml-gun, .es-ml-pick { gap: 7px !important; }
+html[data-aim-local]:not(#es) body .hall-root .es-ml :is(.es-ml-gunbtn, .es-ml-pickcur) { height: 46px !important; border: 1px solid rgba(255, 255, 255, .16) !important; border-bottom: 2px solid rgba(255, 255, 255, .28) !important; background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .03)) !important; transition: border-color .15s, background-color .15s; }
+html[data-aim-local]:not(#es) body .hall-root .es-ml :is(.es-ml-gunbtn, .es-ml-pickcur):is(:hover, :focus-visible) { border-color: rgba(255, 255, 255, .4) !important; border-bottom-color: var(--es-red) !important; outline: none; }
+html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-pickcur[aria-expanded="true"], html[data-aim-local]:not(#es) body .hall-root .es-ml.is-gun .es-ml-gunbtn { border-color: var(--es-red) !important; background: rgba(255, 70, 85, .1) !important; }
+.es-ml-pickcur b, .es-ml-gunbtn b { font-size: 19px !important; letter-spacing: .02em; }
+.es-ml-pick.is-changed .es-ml-pickcur { box-shadow: inset 3px 0 0 var(--es-red); }
+.es-ml-picklist { border-top-width: 4px; padding: 5px; }
+html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-picklist button { height: 42px; font-size: 17px; }
+.es-ml-picklist button[title] { cursor: help; }
+
+/* Headshots only: the same box with a slanted switch, red when on */
+html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-act .es-ml-flag { position: relative; height: auto; padding: 0 !important; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; background: none !important; border: 0 !important; }
+.es-ml-act .es-ml-flag small { position: static !important; order: -1; }
+.es-ml-act .es-ml-flag::before { content: none !important; }
+.es-ml-act .es-ml-flag b { box-sizing: border-box; display: flex !important; align-items: center; gap: 12px; height: 46px; padding: 0 14px 0 10px; border: 1px solid rgba(255, 255, 255, .16); border-bottom: 2px solid rgba(255, 255, 255, .28); background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .03)); font-size: 19px !important; }
+.es-ml-act .es-ml-flag b::before { content: ""; width: 46px; height: 24px; background: rgba(255, 255, 255, .2) linear-gradient(#f4f5f7, #f4f5f7) 3px 3px / 20px 18px no-repeat; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); transition: background-position .12s, background-color .12s; }
+.es-ml-act .es-ml-flag[aria-checked="true"] b { border-color: var(--es-red); border-bottom-color: var(--es-red); background: rgba(255, 70, 85, .1); }
+.es-ml-act .es-ml-flag[aria-checked="true"] b::before { background-color: var(--es-red); background-position: 23px 3px; }
+html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-act .es-ml-flag:is(:hover, :focus-visible) b { border-color: rgba(255, 255, 255, .4); border-bottom-color: var(--es-red); }
