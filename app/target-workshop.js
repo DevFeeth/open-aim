@@ -22,33 +22,33 @@
 .tw-stagebox canvas{display:block;width:100%;height:100%}
 .tw-hero-id{display:flex;flex-direction:column;gap:12px;margin-top:-28px;padding-top:28px;background:linear-gradient(0deg,#0b0d11 60%,transparent)}
 .tw-eyebrow{display:flex;align-items:center;gap:12px;min-height:26px}
-.tw-eyebrow span{font:700 16px/1 var(--es-head,"Bahnschrift");font-stretch:75%;letter-spacing:.16em;text-transform:uppercase;color:#ff4655}
+.tw-eyebrow span{font:700 14px/1 var(--es-head,"Bahnschrift");font-stretch:75%;letter-spacing:.16em;text-transform:uppercase;color:#ff4655}
 .tw-eyebrow em{font:700 14px/24px var(--es-head,"Bahnschrift");font-stretch:75%;font-style:normal;letter-spacing:.08em;text-transform:uppercase;padding:0 10px;border:1px solid #ffffff80}
-.tw-hero h1{margin:0;font:700 clamp(52px,4.2vw,80px)/.9 var(--es-head,"Bahnschrift");font-stretch:75%;text-transform:uppercase;color:#f4f5f7}
-.tw-hero-id p{margin:0;max-width:720px;font-size:20px;line-height:1.45;color:#d6d9df}
-.tw-hero-low{display:grid;grid-template-columns:minmax(0,1fr) 330px 300px;gap:28px;margin-top:24px;min-height:200px}
+.tw-hero h1{margin:0;font:700 clamp(44px,3.5vw,66px)/.9 var(--es-head,"Bahnschrift");font-stretch:75%;text-transform:uppercase;color:#f4f5f7}
+.tw-hero-id p{margin:0;max-width:680px;font-size:17px;line-height:1.45;color:#d6d9df}
+.tw-hero-low{display:grid;grid-template-columns:minmax(0,1fr) 280px 250px;gap:24px;margin-top:20px;min-height:170px}
 .tw-perf{display:flex;flex-direction:column;gap:14px;min-width:0}
 .tw-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tw-nums>div{padding:12px 14px;background:#ffffff0d;display:flex;flex-direction:column;gap:4px}
+.tw-nums>div{padding:10px 12px;background:#ffffff0d;display:flex;flex-direction:column;gap:4px}
 .tw-nums>div.is-best{background:#f5c45114;border-left:3px solid #f5c451}
-.tw-nums b{font:700 36px/1.1 var(--es-head,"Bahnschrift");font-stretch:75%;font-variant-numeric:tabular-nums;color:#f4f5f7}
+.tw-nums b{font:700 29px/1.1 var(--es-head,"Bahnschrift");font-stretch:75%;font-variant-numeric:tabular-nums;color:#f4f5f7}
 .tw-nums .is-best b{color:#f5c451}.tw-nums b.is-none{color:#5b6270}
 .tw-trend{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}
 .tw-bars{flex:1;min-height:60px;display:flex;align-items:flex-end;gap:6px}
-.tw-bars i{flex:1;max-width:48px;background:#ffffff47}
+.tw-bars i{flex:1;max-width:36px;background:#ffffff47}
 .tw-bars i.is-last{background:#f4f5f7}.tw-bars i.is-pb{background:#f5c451}
 .tw-set{display:flex;flex-direction:column;gap:6px}
-.tw-set>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid #ffffff14}
-.tw-set>div span{font-size:17px;color:#c9ced6}
-.tw-set>div b{font:700 22px/1 var(--es-head,"Bahnschrift");font-stretch:75%;white-space:nowrap}
-.tw-tunebtn{all:unset;cursor:pointer;margin-top:8px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #ffffff59;background:#ffffff0a;color:#f4f5f7;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);font:700 18px/1 var(--es-head,"Bahnschrift");font-stretch:75%;text-transform:uppercase}
+.tw-set>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0;border-bottom:1px solid #ffffff14}
+.tw-set>div span{font-size:15px;color:#c9ced6}
+.tw-set>div b{font:700 18px/1 var(--es-head,"Bahnschrift");font-stretch:75%;white-space:nowrap}
+.tw-tunebtn{all:unset;cursor:pointer;margin-top:6px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid #ffffff59;background:#ffffff0a;color:#f4f5f7;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);font:700 15px/1 var(--es-head,"Bahnschrift");font-stretch:75%;text-transform:uppercase}
 .tw-tunebtn:hover{background:#ffffff17}.tw-tunebtn[aria-disabled="true"]{opacity:.45;cursor:default}
 .tw-go{display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
-.tw-favbtn{all:unset;cursor:pointer;align-self:flex-end;font:700 17px/1 var(--es-head,"Bahnschrift");font-stretch:75%;text-transform:uppercase;color:#c9ced6}
+.tw-favbtn{all:unset;cursor:pointer;align-self:flex-end;font:700 15px/1 var(--es-head,"Bahnschrift");font-stretch:75%;text-transform:uppercase;color:#c9ced6}
 .tw-favbtn:hover{color:#f4f5f7}.tw-favbtn.is-on{color:#ff4655}
-.tw-play{all:unset;cursor:pointer;height:76px;display:flex;align-items:center;justify-content:center;background:#ff4655;color:#f4f5f7;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);font:700 32px/1 var(--es-head,"Bahnschrift");font-stretch:75%;letter-spacing:.06em;text-transform:uppercase}
+.tw-play{all:unset;cursor:pointer;height:60px;display:flex;align-items:center;justify-content:center;background:#ff4655;color:#f4f5f7;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);font:700 26px/1 var(--es-head,"Bahnschrift");font-stretch:75%;letter-spacing:.06em;text-transform:uppercase}
 .tw-play:hover{background:#ff6b77}.tw-play[aria-disabled="true"]{opacity:.45;cursor:default}
-.tw-go>span{text-align:right;font-size:15px;color:#9aa1ae}
+.tw-go>span{text-align:right;font-size:13px;color:#9aa1ae}
 .tw-hero :is(button,[data-act]):focus-visible,.tw-item:focus-visible,.tw-chips button:focus-visible{outline:2px solid #f4f5f7;outline-offset:2px}
 /* right: every task */
 .tw-aside{min-width:0;min-height:0;display:flex;flex-direction:column;gap:16px;padding:32px 40px 28px;background:#11141a;border-left:1px solid #ffffff14}
@@ -211,7 +211,10 @@
   //       getBackdrop, setBackdrop), ballColor(), setBallColor(c), live(values|null) (save as you
   //       drag, or null), primary: {label, run(values), ready(values)}, note(values),
   //       back: {label, run} | null, close() | null }
+  // "Grid spacing" sets both gaps at once; Horizontal and Vertical spacing already do it, so it is not shown
+  const shownRows = (rows) => rows.some((r) => r.tunable.field === "spacingX") && rows.some((r) => r.tunable.field === "spacingY") ? rows.filter((r) => r.tunable.field !== "spacing") : rows;
   function createTune(host, o) {
+    o.rows = shownRows(o.rows);
     const t = { values: { ...o.values }, tab: "drill", active: null, timer: 0, raf: 0, ro: null };
     const H = o.h;
     const valueOf = (r) => t.values[r.key] ?? r.def;
@@ -408,7 +411,7 @@
     return {
       redraw: queue,
       flush,
-      setRows(rows, values) { o.rows = rows; if (values) t.values = { ...values }; render(); },
+      setRows(rows, values) { o.rows = shownRows(rows); if (values) t.values = { ...values }; render(); },
       refreshLook() { if (t.tab === "look") { const p = host.querySelector(".tw-panel"); if (p) p.innerHTML = lookHtml(); } syncFoot(); queue(); },
       destroy() {
         if (o.live && t.timer) flush();
@@ -474,7 +477,7 @@
   function settingsOf(code) {
     const tn = api.tunables(code);
     if (!tn) return [];
-    return tn.rows.slice(0, 4).map((r) => { const v = tn.values[r.key] ?? r.def; return [api.label(r), api.format(r, v) + (r.unit || "")]; });
+    return shownRows(tn.rows).slice(0, 4).map((r) => { const v = tn.values[r.key] ?? r.def; return [api.label(r), api.format(r, v) + (r.unit || "")]; });
   }
   function picked(items) {
     return items.find((it) => it.shareCode === state.selected) || state.items.find((it) => it.shareCode === state.selected) || items[0] || null;
