@@ -381,6 +381,7 @@
     const nameOf = (s) => s.name + (s.variant ? ` · ${s.variant}` : "");
     const tierButtons = info ? Object.entries(info.tiers).map(([key, t]) => {
       const n = groups.filter((g) => tierOf(w, g[0].id)?.key === key).length;
+      if (!n && !state.tiers.has(key)) return ""; // none on this weapon (a picked one stays, to turn it off)
       return `<button type="button" class="es-col-chip${state.tiers.has(key) ? " is-on" : ""}" data-tier="${key}" aria-pressed="${state.tiers.has(key)}" style="--es-tier:${t.color}"><img alt="" src="${t.icon}">${t.name} <em>${n}</em></button>`;
     }).join("") : "";
     const nVar = fam.length > 1 ? `${swatches.length} variants` : "no variants";
