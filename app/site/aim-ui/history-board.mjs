@@ -230,13 +230,12 @@ function bind(el, st) {
     const task = t.closest('[data-task]');
     if (task) { a.openTask?.(task.dataset.task); return; }
     const pick = t.closest('[data-pick]');
-    if (pick) { st.picked = pick.dataset.pick; draw(el, st); }
-  });
-  // double-click a run: its task's records at once, no scrolling back up to the button
-  el.addEventListener('dblclick', event => {
-    const pick = event.target.closest('[data-pick]');
-    if (!pick || event.target.closest('button')) return;
-    st.picked = pick.dataset.pick; st.activeId = pick.dataset.pick; st.data?.actions?.openRun?.(pick.dataset.pick);
+    if (!pick) return;
+    // double-click a run: its task's records at once. Timed by hand: the first click redraws the row, so no dblclick event comes.
+    const id = pick.dataset.pick, now = Date.now(), twice = st.lastPick === id && now - st.lastPickAt < 450;
+    st.lastPick = twice ? null : id; st.lastPickAt = now;
+    if (twice) { st.picked = id; st.activeId = id; a.openRun?.(id); return; }
+    st.picked = id; draw(el, st);
   });
   el.addEventListener('keydown', event => {
     if (event.key !== 'Enter' || event.target.closest?.('button, input')) return;
