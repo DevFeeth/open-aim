@@ -4549,3 +4549,61 @@ html[data-aim-local]:not(#es) body .al-pause-overlay [data-es="settings"] { orde
 html[data-aim-local]:not(#es) body .al-pause-overlay :is([data-es="crosshair"], .es-change-skin, [data-es="settings"]):hover { color: #fff !important; }
 html[data-aim-local]:not(#es) body .al-pause-overlay :is(.al-pause-id, .al-pause-acts) { height: auto !important; max-height: none !important; min-height: 0 !important; overflow: visible !important; inset: auto !important; transform: none !important; }
 html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-meta { display: none !important; } /* same numbers as .es-pm-run */
+/* board 9: the game's short "Paused" card is never seen (pause-menu.js opens the full menu in its place) and nothing animates in */
+html[data-aim-local]:not(#es) body .al-pause-lite { visibility: hidden !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay, html[data-aim-local]:not(#es) body .al-pause-overlay * { animation: none !important; transition: none !important; }
+
+/* ===== da-v2 board 12 for the in-game Settings dialog (15 Dec 2026): Settings and Crosshair in the pause menu open
+   SettingsDialog (.hall-dialog.is-settings .sd), not the lobby page; it now fills the screen and copies the page's
+   look. The rules below are the board 12 rules with the page's classes swapped for the dialog's. ===== */
+html[data-aim-local]:not(#es) body .hall-dialog-mask:has(> .hall-dialog.is-settings) { padding: 0 !important; background: #0b0d11 !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings { width: 100vw !important; max-width: none !important; height: 100vh !important; max-height: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: #0b0d11 !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings > .hall-dialog-head { top: 18px !important; right: 24px !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings > .hall-dialog-foot { background: #0e1116 !important; border-top: 1px solid rgba(255, 255, 255, .06) !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd { --st-rail: clamp(250px, 15vw, 290px); height: 100%; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd-title h1 { font: 700 34px/1 var(--es-head) !important; font-stretch: 75% !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd-tabs::before { content: none !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd-tabs .st-tab { flex: none !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd { --st-rail: clamp(250px, 15vw, 290px); }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd :is(.sd-title, .sd-searchrow, .sd-tabs) { background: #0e1116 !important; box-shadow: inset -1px 0 0 rgba(255, 255, 255, .06) !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-title { padding: 24px 24px 10px 28px !important; gap: 14px !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-title h1 { font: 700 34px/1 var(--es-head) !important; font-stretch: 75% !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd :is(.sd-title p, .sd-dirty, .st-tabs::before) { display: none !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .st-search-box { height: 38px !important; padding: 0 12px !important; background: rgba(255, 255, 255, .05) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12) !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .st-search input { font-size: 14px !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-tabs { padding: 0 0 20px 28px !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .st-tabs { flex: none !important; gap: 6px !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .st-tab { flex: none !important; height: 56px !important; min-height: 56px !important; margin-right: 16px; padding: 0 12px 0 9px !important; grid-template-columns: 32px minmax(0, 1fr) auto !important; column-gap: 12px !important; row-gap: 2px !important; border: 0 !important; border-left: 5px solid transparent !important; background: transparent !important; box-shadow: none !important; color: #f4f5f7 !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .st-tab:hover { background: rgba(255, 255, 255, .04) !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .st-tab.is-active { margin-right: 0; border-left-color: var(--es-red) !important; background: rgba(255, 70, 85, .1) !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .st-tab::before { content: none !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .st-tab > svg { width: 18px !important; height: 18px !important; padding: 7px !important; background: rgba(255, 255, 255, .06) !important; color: #c9ced6 !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .st-tab.is-active > svg { background: var(--es-red) !important; color: #fff !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .st-tab > span { align-self: end; font: 700 17px/1 var(--es-head) !important; font-stretch: 75% !important; text-transform: uppercase !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .st-tab::after { align-self: start; -webkit-line-clamp: 1 !important; font: 400 12.5px/1.25 var(--es-head) !important; color: #9aa1ae !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-live { margin: auto 24px 0 0 !important; padding: 14px 0 0 !important; border-top: 0 !important; font-size: 13px !important; line-height: 1.4 !important; color: #9aa1ae !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-live i { width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #4ade80 !important; box-shadow: none !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd-main > .sd-list { margin: 0 !important; padding: 22px 36px 28px !important; background: none !important; box-shadow: none !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list h3.hall-dialog-section { margin: 20px 0 0 !important; padding: 0 0 6px !important; display: flex; align-items: baseline; gap: 12px; border-bottom: 2px solid rgba(255, 255, 255, .12) !important; font: 700 18px/1.1 var(--es-head) !important; font-stretch: 75% !important; text-transform: uppercase !important; color: #f4f5f7 !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list h3.hall-dialog-section:first-child { margin-top: 0 !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list h3 .hall-dialog-section-note { font: 400 13px/1.3 var(--es-head) !important; text-transform: none !important; letter-spacing: 0 !important; color: #9aa1ae !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list :is(.hall-field, .al-number-field) { min-height: 46px; padding: 6px 8px !important; border-bottom: 1px solid rgba(255, 255, 255, .06) !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list :is(.hall-field, .al-number-field):hover { background: rgba(255, 255, 255, .04) !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list :is(.hall-field-text b, .al-number-field > label > span) { font: 600 15px/1.25 var(--es-head) !important; color: #f4f5f7 !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list :is(.hall-field-text small, .al-number-hint) { font: 400 13px/1.35 var(--es-head) !important; color: #9aa1ae !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list .hall-switch-track { width: 46px !important; height: 24px !important; padding: 3px !important; border-radius: 0 !important; background: rgba(255, 255, 255, .18) !important; box-shadow: none !important; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list .hall-switch-track i { width: 20px !important; height: 18px !important; top: 3px !important; left: 3px !important; border-radius: 0 !important; background: #f4f5f7 !important; box-shadow: none !important; clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%); transform: none !important; transition: left .12s !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list .hall-switch-input:checked + .hall-switch-track { background: var(--es-red) !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list .hall-switch-input:checked + .hall-switch-track i { left: 23px !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list .hall-choice-options { gap: 0 !important; padding: 0 !important; border: 1px solid rgba(255, 255, 255, .16) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list .hall-choice-options button { height: 32px !important; padding: 0 12px !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; color: #c9ced6 !important; font: 700 13px/1 var(--es-head) !important; font-stretch: 75% !important; text-transform: uppercase !important; white-space: nowrap; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list .hall-choice-options button.is-active { background: var(--es-red) !important; color: #f4f5f7 !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list input[type=range] { accent-color: var(--es-red); }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list .al-number-field > label > b { font: 700 18px/1 var(--es-head) !important; font-stretch: 75% !important; color: #f4f5f7 !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list .st-sens { height: 34px; gap: 0 !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list .st-sens-step { width: 34px !important; height: 34px !important; border: 1px solid rgba(255, 255, 255, .2) !important; border-radius: 0 !important; background: rgba(255, 255, 255, .04) !important; color: #f4f5f7 !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list .st-sens-value { width: 84px !important; height: 34px !important; border: 0 !important; border-block: 1px solid rgba(255, 255, 255, .2) !important; border-radius: 0 !important; background: none !important; text-align: center; font: 700 20px/1 var(--es-head) !important; font-stretch: 75% !important; color: #f4f5f7 !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .st-tabs::before { content: none !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list h3.hall-dialog-section::before { content: none !important; display: none !important; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list :is(.hall-field-text small, .al-number-hint) { white-space: normal !important; display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-overflow: clip !important; }
+html[data-aim-local]:not(#es) body.es-pm-on .es-shotgraph { display: none !important; }

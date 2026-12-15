@@ -53,5 +53,12 @@
       return s;
     }));
   }
-  setInterval(sync, 150);
+  // run before the browser paints the menu, so the short card never shows and nothing moves into place
+  // es-pm-on hides the in-round shot graph over the menu and the Settings window
+  new MutationObserver(() => {
+    const on = !!document.querySelector(".al-pause-lite, .al-pause-overlay, .hall-dialog.is-settings");
+    if (document.body.classList.contains("es-pm-on") !== on) document.body.classList.toggle("es-pm-on", on);
+    if (on) sync();
+  }).observe(document.body, { childList: true, subtree: true });
+  setInterval(sync, 500); // the run line and record, while the menu stays open
 })();
