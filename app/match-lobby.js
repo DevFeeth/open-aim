@@ -1187,7 +1187,7 @@
     ready: () => !!(root && root.isConnected && groups.length && !document.body.classList.contains("al-training-active")),
     drills: () => groups.map((g) => ({ code: g.code, codes: g.vers.map((x) => x.code), name: g.name, map: g.v.map, mapId: g.v.mapId, type: g.v.type, best: g.v.best, unit: g.v.unit, src: g.v.src })),
     // result-coach-v1: the drill picked in the lobby (the one just played): its map, type and the map's picture
-    current() { const g = sel(); return g ? { code: g.code, map: g.v.map, type: g.v.type, art: sceneArt(mapKey(g.v)) || "" } : null; },
+    current() { const g = sel(); return g ? { code: g.code, map: g.v.map, type: g.v.type, best: g.v.best || "", art: sceneArt(mapKey(g.v)) || "" } : null; },
     start(code) { const b = cardOf(code)?.querySelector(".al-wk-split-go"); if (!b) return false; b.click(); return true; },
     // playlist-v3: open the Playlists map (from Add to playlist, the end of a run, the paused bar).
     showPlaylists() { if (!root) return; S.map = PL; S.type = S.only = S.q = ""; menu = ""; full = false; const i = root.querySelector(".es-ml-search input"); if (i) i.value = ""; save(); paint(false); },

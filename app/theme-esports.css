@@ -4389,3 +4389,163 @@ html[data-aim-local]:not(#es) body.es-rx-on .es-shotgraph { display: none !impor
   html[data-aim-local]:not(#es) body .es-rx-stats tbody th small.is-elite { color: #c084fc !important; }
   html[data-aim-local]:not(#es) body .es-rx-stats tbody th small.is-weak { color: #ff5c6a !important; }
 }
+
+/* ===== da-v2 board 9 (15 Dec 2026): the pause menu is one slanted panel on the left; the game stays visible on the right.
+   pause-menu.js names the rows (data-es) and adds .es-pm-top / .es-pm-run / --pm-art. ===== */
+html[data-aim-local]:not(#es) body .al-pause-overlay {
+  --pm-w: 640px; --pm-x: 56px;
+  display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: flex-start !important;
+  padding: 40px 0 0 var(--pm-x) !important; box-sizing: border-box !important; overflow: hidden auto;
+  background: linear-gradient(90deg, rgba(11, 13, 17, .55) 0, rgba(11, 13, 17, .15) 900px, rgba(11, 13, 17, 0) 100%) !important;
+}
+html[data-aim-local]:not(#es) body .al-pause-overlay::before {
+  content: ""; position: fixed; left: 0; top: 0; bottom: 0; width: var(--pm-w); z-index: -1;
+  background: linear-gradient(180deg, rgba(11, 13, 17, .5) 0, rgba(11, 13, 17, .94) 170px), var(--pm-art, none) center 40% / cover no-repeat, #0b0d11;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 110px) 100%, 0 100%);
+}
+html[data-aim-local]:not(#es) body .al-pause-overlay::after {
+  content: ""; position: fixed; left: 0; top: 0; bottom: 0; width: var(--pm-w); z-index: -1; pointer-events: none;
+  background: var(--es-red); clip-path: polygon(calc(100% - 4px) 0, 100% 0, calc(100% - 110px) 100%, calc(100% - 114px) 100%);
+}
+html[data-aim-local]:not(#es) body .al-pause-overlay :is(.al-pause-id, .al-pause-acts) {
+  position: relative !important; width: 480px !important; max-width: calc(var(--pm-w) - 160px) !important;
+  margin: 0 !important; padding: 0 !important; background: none !important; backdrop-filter: none !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important; outline: 0 !important; clip-path: none !important; animation: none !important;
+}
+
+/* header: chip + drill, title, the run so far */
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-id { display: flex !important; flex-direction: column !important; text-align: left !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .es-pm-top { order: 0; display: flex; align-items: center; gap: 12px; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .es-pm-chip {
+  display: flex; align-items: center; gap: 9px; height: 30px; padding: 0 14px; background: var(--es-red); color: #fff;
+  font: 700 16px/1 var(--es-head); font-stretch: 75%; letter-spacing: .12em; text-transform: uppercase;
+  clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+}
+html[data-aim-local]:not(#es) body .al-pause-overlay .es-pm-chip::before { content: ""; width: 12px; height: 12px; background: linear-gradient(90deg, #fff 0 4px, transparent 4px 8px, #fff 8px); }
+html[data-aim-local]:not(#es) body .al-pause-overlay .es-pm-drill { font: 700 13px/1 var(--es-head); font-stretch: 75%; letter-spacing: .14em; text-transform: uppercase; color: #f4f5f7; white-space: nowrap; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-id h1 {
+  order: 1; margin: 34px 0 0 !important; font: 700 50px/.95 var(--es-head) !important; font-stretch: 75% !important; font-style: normal !important;
+  text-transform: uppercase !important; color: #f4f5f7 !important; white-space: normal !important; overflow: visible !important;
+}
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-meta { order: 2; margin: 8px 0 0 !important; font-size: 14px !important; color: #9aa1ae !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-desc { order: 3; margin: 6px 0 0 !important; font-size: 14px !important; color: #9aa1ae !important; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .es-pm-run { order: 4; margin-top: 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; font-size: 18px; color: #c9ced6; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .es-pm-run:empty { display: none; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .es-pm-run b { font: 700 24px/1 var(--es-head); font-stretch: 75%; color: #f4f5f7; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .es-pm-run .is-record, html[data-aim-local]:not(#es) body .al-pause-overlay .es-pm-run .is-record b { color: #f5c451; }
+
+/* actions: Resume and Restart, then one row per setting, then the links, Exit at the bottom */
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-acts { display: flex !important; flex-flow: row wrap !important; align-items: stretch !important; gap: 0 !important; margin-top: 26px !important; padding-bottom: 110px !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-acts > * { flex: 0 0 100%; box-sizing: border-box; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-act {
+  display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 16px !important;
+  width: 100% !important; margin: 0 !important; border-radius: 0 !important; color: #f4f5f7 !important;
+  font: 700 19px/1.1 var(--es-head) !important; font-stretch: 75% !important; font-style: normal !important; letter-spacing: 0 !important; text-transform: uppercase !important;
+  transition: background-color .15s !important;
+}
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-act:hover { padding-left: inherit; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-act.is-primary {
+  order: 0; height: 64px; padding: 0 28px !important; border: 0 !important; background: var(--es-red) !important;
+  font-size: 28px !important; letter-spacing: .06em !important; clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%) !important;
+}
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-act[data-es="restart"] {
+  order: 1; height: 48px; margin-top: 8px !important; padding: 0 22px !important; border: 1px solid rgba(255, 255, 255, .3) !important;
+  background: rgba(255, 255, 255, .04) !important; font-size: 20px !important; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%) !important;
+}
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-act[data-es="restart"]::before { content: "↻"; margin-right: -8px; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-act[data-es="restart"]:hover { background: rgba(255, 255, 255, .1) !important; }
+/* key caps */
+html[data-aim-local]:not(#es) body .al-pause-overlay :is(.al-pause-act kbd, .al-pause-act.is-primary::after) {
+  min-width: 28px; height: 24px; padding: 0 7px !important; box-sizing: border-box; display: inline-flex !important; align-items: center; justify-content: center;
+  margin-left: auto; border: 1px solid rgba(255, 255, 255, .28) !important; border-bottom-width: 3px !important; border-radius: 0 !important; background: none !important;
+  font: 700 13px/1 var(--es-head) !important; font-stretch: 75% !important; letter-spacing: 0; color: #e6e8ec !important;
+}
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-act.is-primary::after { content: "Esc"; text-transform: none; }
+
+/* setting rows */
+html[data-aim-local]:not(#es) body .al-pause-overlay :is(.al-pause-sens, .al-pause-timer, [data-action="open-aim-aids"], [data-action="open-tunables"]) {
+  min-height: 64px; padding: 6px 4px !important; border: 0 !important; border-top: 1px solid rgba(255, 255, 255, .08) !important; background: none !important; clip-path: none !important;
+}
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-sens { order: 2; margin-top: 26px; display: flex !important; align-items: center; justify-content: space-between; gap: 16px; }
+html[data-aim-local]:not(#es) body .al-pause-overlay [data-role="timer-pause"] { order: 3; }
+html[data-aim-local]:not(#es) body .al-pause-overlay [data-role="auto-restart-on-death"] { order: 4; }
+html[data-aim-local]:not(#es) body .al-pause-overlay [data-role="preaim-assist"] { order: 5; }
+html[data-aim-local]:not(#es) body .al-pause-overlay [data-action="open-aim-aids"] { order: 6; }
+html[data-aim-local]:not(#es) body .al-pause-overlay [data-action="open-tunables"] { order: 7; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-timer { display: flex !important; flex-direction: column; justify-content: center; gap: 2px; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-timer .al-pause-act { min-height: 30px; padding: 0 !important; border: 0 !important; background: none !important; clip-path: none !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-timer small { order: 2; font: 400 15px/1.3 var(--es-body, inherit) !important; color: #9aa1ae !important; text-transform: none !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-timer.is-on small { color: #ffb84d !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-preaim-row { display: flex; flex-direction: column; }
+/* On/Off becomes a switch */
+html[data-aim-local]:not(#es) body .al-pause-overlay [role="switch"] .al-pause-timer-state {
+  position: relative; flex: none; width: 54px; height: 28px; margin-left: auto; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  background: rgba(255, 255, 255, .18) !important; font-size: 0 !important; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+html[data-aim-local]:not(#es) body .al-pause-overlay [role="switch"] .al-pause-timer-state::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 22px; background: #f4f5f7;
+  clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%); transition: left .15s;
+}
+html[data-aim-local]:not(#es) body .al-pause-overlay [role="switch"][aria-checked="true"] .al-pause-timer-state { background: var(--es-red) !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay [role="switch"][aria-checked="true"] .al-pause-timer-state::after { left: 27px; }
+/* Pre-aim aids / Parameters: summary then › */
+html[data-aim-local]:not(#es) body .al-pause-overlay :is([data-action="open-aim-aids"], [data-action="open-tunables"]) .al-pause-timer-state {
+  margin-left: auto; padding: 0 !important; border: 0 !important; background: none !important;
+  font: 700 13px/1 var(--es-head) !important; font-stretch: 75% !important; letter-spacing: .14em; color: #9aa1ae !important;
+}
+html[data-aim-local]:not(#es) body .al-pause-overlay :is([data-action="open-aim-aids"], [data-action="open-tunables"])::after { content: "›"; font-size: 20px; color: #9aa1ae; }
+html[data-aim-local]:not(#es) body .al-pause-overlay :is([data-action="open-aim-aids"], [data-action="open-tunables"]):hover { background: rgba(255, 255, 255, .04) !important; }
+
+/* sensitivity: − value + */
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-sens-label { font: 700 19px/1 var(--es-head) !important; font-stretch: 75% !important; text-transform: uppercase; color: #f4f5f7 !important; letter-spacing: 0 !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-sens-field { display: flex !important; height: 36px; border: 0 !important; background: none !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-sens-stepper { display: contents !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-sens-field input {
+  order: 1; width: 92px !important; height: 36px !important; box-sizing: border-box; padding: 0 !important; text-align: center; -moz-appearance: textfield;
+  border: 0 !important; border-top: 1px solid rgba(255, 255, 255, .2) !important; border-bottom: 1px solid rgba(255, 255, 255, .2) !important; border-radius: 0 !important;
+  background: none !important; color: #f4f5f7 !important; font: 700 22px/1 var(--es-head) !important; font-stretch: 75% !important;
+}
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-sens-field input::-webkit-inner-spin-button { -webkit-appearance: none; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-sens-stepper button {
+  width: 36px !important; height: 36px !important; padding: 0 !important; border: 1px solid rgba(255, 255, 255, .2) !important; border-radius: 0 !important;
+  background: rgba(255, 255, 255, .04) !important; color: #f4f5f7 !important; font-size: 0 !important; cursor: pointer;
+}
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-sens-stepper button:hover:not(:disabled) { background: rgba(255, 255, 255, .12) !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-sens-stepper button[aria-label^="Decrease"] { order: 0; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-sens-stepper button[aria-label^="Increase"] { order: 2; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-sens-stepper button[aria-label^="Decrease"]::after { content: "−"; font-size: 20px; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-sens-stepper button[aria-label^="Increase"]::after { content: "+"; font-size: 20px; }
+
+/* links on one line */
+html[data-aim-local]:not(#es) body .al-pause-overlay :is([data-es="crosshair"], [data-es="settings"]) {
+  order: 8; flex: 0 0 auto !important; width: auto !important; min-height: 64px; padding: 6px 4px !important; border: 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, .08) !important; background: none !important; color: #c9ced6 !important; font-size: 16px !important;
+}
+html[data-aim-local]:not(#es) body .al-pause-overlay [data-es="crosshair"] { flex-grow: 1 !important; justify-content: flex-start !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay [data-es="settings"] { order: 9; flex-grow: 1 !important; justify-content: flex-end !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay [data-es="crosshair"]::after { content: " ›"; }
+html[data-aim-local]:not(#es) body .al-pause-overlay [data-es="settings"]::after { content: " ›"; }
+html[data-aim-local]:not(#es) body .al-pause-overlay :is([data-es="crosshair"], [data-es="settings"]):hover { color: #fff !important; }
+
+/* exit at the bottom of the panel */
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-act.is-exit {
+  position: fixed !important; left: var(--pm-x); bottom: 44px; width: auto !important; height: 40px; padding: 0 !important; gap: 12px !important;
+  border: 0 !important; background: none !important; color: #ff6b77 !important; justify-content: flex-start !important;
+}
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-act.is-exit::before { content: "‹"; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-act.is-exit:hover { color: #ff8f99 !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-dirty { width: 480px; margin: 0 !important; font-size: 14px !important; color: #ffb84d !important; }
+/* board 9 fixes: blocks keep their height, Restart's label on the left, Change skin is the middle link */
+html[data-aim-local]:not(#es) body .al-pause-overlay > * { flex-shrink: 0 !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-act[data-es="restart"] { justify-content: flex-start !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay :is([data-es="crosshair"], .es-change-skin, [data-es="settings"]) {
+  order: 8; flex: 1 1 0 !important; width: auto !important; height: auto !important; min-height: 64px; margin: 0 !important; padding: 6px 4px !important;
+  border: 0 !important; border-top: 1px solid rgba(255, 255, 255, .08) !important; background: none !important; clip-path: none !important;
+  color: #c9ced6 !important; font-size: 16px !important; white-space: nowrap;
+}
+html[data-aim-local]:not(#es) body .al-pause-overlay .es-change-skin { order: 9; justify-content: center !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .es-change-skin::after { content: " ›"; }
+html[data-aim-local]:not(#es) body .al-pause-overlay [data-es="settings"] { order: 10; }
+html[data-aim-local]:not(#es) body .al-pause-overlay :is([data-es="crosshair"], .es-change-skin, [data-es="settings"]):hover { color: #fff !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay :is(.al-pause-id, .al-pause-acts) { height: auto !important; max-height: none !important; min-height: 0 !important; overflow: visible !important; inset: auto !important; transform: none !important; }
+html[data-aim-local]:not(#es) body .al-pause-overlay .al-pause-meta { display: none !important; } /* same numbers as .es-pm-run */
