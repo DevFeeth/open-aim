@@ -180,7 +180,7 @@ function runList(d, st) {
     const kind = row.verdict?.kind ?? 'none';
     const stats = row.stats.map(s => `<span class="hx-stat ${s.died ? 'is-died' : ''}"><small>${esc(s.label)}</small><b>${esc(s.value)}<em>${esc(s.unit)}</em></b></span>`).join('');
     const form = (row.form ?? []).map(b => `<i class="${b.self ? 'is-self' : ''} ${b.best ? 'is-best' : ''} ${b.empty ? 'is-empty' : ''}" style="height:${b.empty ? 6 : b.height}%"></i>`).join('');
-    html += `<div class="hx-row is-${esc(kind)} ${row.id === d.picked?.id ? 'is-on' : ''}" role="option" aria-selected="${row.id === d.picked?.id}" data-pick="${esc(row.id)}" tabindex="0">
+    html += `<div class="hx-row is-${esc(kind)} ${row.id === d.picked?.id ? 'is-on' : ''}" title="Double-click for every record of this task" role="option" aria-selected="${row.id === d.picked?.id}" data-pick="${esc(row.id)}" tabindex="0">
       <time>${esc(row.time)}</time>
       <span class="hx-map" style="${artOf(row.sub)}"><b>${esc(mapOf(row.sub) || 'Range')}</b></span>
       <span class="hx-rname"><b>${esc(row.name)}</b><small>${esc(row.sub)}</small></span>
@@ -231,6 +231,12 @@ function bind(el, st) {
     if (task) { a.openTask?.(task.dataset.task); return; }
     const pick = t.closest('[data-pick]');
     if (pick) { st.picked = pick.dataset.pick; draw(el, st); }
+  });
+  // double-click a run: its task's records at once, no scrolling back up to the button
+  el.addEventListener('dblclick', event => {
+    const pick = event.target.closest('[data-pick]');
+    if (!pick || event.target.closest('button')) return;
+    st.picked = pick.dataset.pick; st.activeId = pick.dataset.pick; st.data?.actions?.openRun?.(pick.dataset.pick);
   });
   el.addEventListener('keydown', event => {
     if (event.key !== 'Enter' || event.target.closest?.('button, input')) return;
