@@ -9,7 +9,7 @@
   const STYLE = `
 .tw-root{position:relative;grid-column:1/-1;min-height:calc(100vh - 140px);width:100%;color:#f4f5f7;font:14px "Segoe UI",sans-serif}
 .tw-root *{box-sizing:border-box}
-.tw-page{display:grid;grid-template-columns:minmax(0,1fr) clamp(460px,35.4%,680px);min-height:inherit;height:calc(100vh - var(--es-top,72px) - 48px)}
+.tw-page{display:grid;grid-template-columns:minmax(0,1fr) clamp(460px,35.4%,680px);min-height:inherit;height:calc(100vh - var(--es-top,72px))}
 .tw-lbl{font:700 13px/1 var(--es-head,"Bahnschrift");font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;color:#9aa1ae;white-space:nowrap}
 .tw-none{display:flex;align-items:center;padding:0 18px;min-height:64px;border:1px dashed #ffffff2e;font-size:17px;color:#c9ced6}
 .tw-note{display:flex;gap:14px;align-items:center;color:#d6d9df;margin:0}
