@@ -947,6 +947,11 @@
       : { name: "Score", val: (r) => r.score, say: (n) => Math.round(n).toLocaleString("en-US") },
     { name: "Accuracy", val: (r) => r.accuracy, say: pct },
     { name: "Standing still", val: (r) => r.stillShotRatio, say: pct },
+    // run-history-more-v1: other numbers each run keeps (the tab only shows when runs have it)
+    { name: "First-shot hits", val: (r) => r.firstShotHitRate, say: pct },
+    { name: "Kill time", val: (r) => (r.avgKillTime > 0 ? r.avgKillTime : NaN), say: (n) => `${Math.round(n)} ms`, low: true },
+    { name: "Headshots", val: (r) => (r.killed > 0 && num(r.headshots) ? (100 * r.headshots) / r.killed : NaN), say: pct },
+    { name: "Damage taken", val: (r) => (r.end === "cleared" || r.end === "time" ? r.damage : NaN), say: (n) => String(Math.round(n)), low: true },
   ];
   const num = (n) => typeof n === "number" && Number.isFinite(n);
   function chart(runs, m, bestAll) {
@@ -970,7 +975,9 @@
   }
   // da-v2-lobby board 25: Run history, a window over the lobby. Chart with tabs on the left; best, average, runs,
   // time played, the last runs and a way to the History page on the right.
-  const NOTES = { Time: "Cleared runs only. Higher on the chart is faster.", Score: "Higher is better.", Accuracy: "Hits out of all shots fired.", "Standing still": "Shots fired while almost stopped. Counted only in runs since it was added, so fewer runs." };
+  const NOTES = { Time: "Cleared runs only. Higher on the chart is faster.", Score: "Higher is better.", Accuracy: "Hits out of all shots fired.", "Standing still": "Shots fired while almost stopped. Counted only in runs since it was added, so fewer runs.",
+    "First-shot hits": "How often the first bullet at a target hits.", "Kill time": "Average time from a target showing to its kill. Higher on the chart is faster.",
+    Headshots: "Kills by a headshot, out of all kills.", "Damage taken": "Damage the bots did to you in runs you finished. Higher on the chart is less." };
   const dayOf = (t) => {
     const d = new Date(t), a = new Date(); a.setHours(0, 0, 0, 0);
     const n = Math.round((a - new Date(d).setHours(0, 0, 0, 0)) / 864e5);

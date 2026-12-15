@@ -377,11 +377,11 @@ html[data-aim-local]:not(#es) body .es-ml .es-ml-info .es-ml-desc { margin: 0 !i
 .es-ml-info .es-ml-facts { margin: 0; gap: 8px; color: #fff; }
 .es-ml-info .es-ml-facts > span { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: rgba(11, 13, 17, .7); border: 1px solid rgba(255, 255, 255, .14); font-weight: 700; font-stretch: 75%; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
 .es-ml-info .es-ml-facts .best span { color: #9aa1ae; }
-.es-ml-info .es-ml-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
-html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-info .es-ml-tool { width: auto; height: 38px; padding: 0 12px !important; display: flex; gap: 8px; border: 1px solid rgba(255, 255, 255, .16) !important; background: rgba(11, 13, 17, .6) !important; color: #d6d9df !important; }
+.es-ml-info .es-ml-tools { display: flex; flex-wrap: nowrap; gap: 6px; margin: 0; } /* Rename stays on the same line */
+html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-info .es-ml-tool { width: auto; flex: none; height: 38px; padding: 0 10px !important; display: flex; gap: 7px; border: 1px solid rgba(255, 255, 255, .16) !important; background: rgba(11, 13, 17, .6) !important; color: #d6d9df !important; }
 html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-info .es-ml-tool:hover { border-color: #fff !important; color: #fff !important; }
 .es-ml-info .es-ml-tool svg { width: 16px; height: 16px; }
-.es-ml-info .es-ml-tool .tip { position: static; transform: none; padding: 0; background: none; color: inherit; font-size: 14px; visibility: visible; }
+.es-ml-info .es-ml-tool .tip { position: static; transform: none; padding: 0; background: none; color: inherit; font-size: 14px; visibility: visible; white-space: nowrap; }
 .es-ml-runs { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
 .es-ml-runs .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .es-ml-runs .tile, .es-ml-runs .trend { background: rgba(17, 20, 26, .88); border: 1px solid #2a303c; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
