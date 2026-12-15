@@ -266,7 +266,6 @@
 
   let page = null, tabButton = null, deactivated = null;
   const state = { weapon: "vandal", preview: null, query: "", tiers: new Set(), equippedOnly: false };/* collection-search-v1 */
-  const filtering = () => !!(state.query.trim() || state.tiers.size || state.equippedOnly);
   const clearFilters = () => { state.query = ""; state.tiers.clear(); state.equippedOnly = false; };
   // a search or a filter looks through every gun: name, variant, gun, rarity, collection, in-game name (Aemondir…)
   function matches(x, group) {
@@ -367,7 +366,8 @@
     if (!page) return;
     const w = WEAPONS.find((x) => x.id === state.weapon);
     const previousRow = page.querySelector(".es-col-row");
-    const scrollTop = previousRow?.dataset.weapon === (filtering() ? "*" : w.id) ? previousRow.scrollTop : 0;
+    const searching = !!state.query.trim(); // a search looks through every weapon; rarity and Equipped stay on this one
+    const scrollTop = previousRow?.dataset.weapon === (searching ? "*" : w.id) ? previousRow.scrollTop : 0;
     const on = equipped(w);
     const cur = w.skins.find((s) => s.id === state.preview) || w.skins.find((s) => s.id === on);
     state.preview = cur.id;
@@ -376,7 +376,7 @@
     const swatches = cur.level ? fam.filter(s => s.level === cur.level) : fam;
     const isOn = cur.id === on, onSkin = w.skins.find((s) => s.id === on);
     const groups = tiles(w);
-    const items = filtering() ? WEAPONS.flatMap(x => tiles(x).filter(g => matches(x, g)).map(group => ({ x, group }))) : groups.map(group => ({ x: w, group }));
+    const items = (searching ? WEAPONS : [w]).flatMap(x => tiles(x).filter(g => matches(x, g)).map(group => ({ x, group })));
     const tier = tierOf(w, cur.id);
     const nameOf = (s) => s.name + (s.variant ? ` · ${s.variant}` : "");
     const tierButtons = info ? Object.entries(info.tiers).map(([key, t]) => {
@@ -387,7 +387,7 @@
     page.innerHTML = `
       ${pauseDialog ? '<button type="button" class="es-round-back">Back to pause <kbd>Esc</kbd></button>' : ""}
       <nav class="es-col-loadout" aria-label="Your loadout"><span class="es-col-lbl">Your loadout</span>${WEAPONS.map((x) => {
-        const id = equipped(x), s = x.skins.find((k) => k.id === id), here = x.id === w.id && !filtering();
+        const id = equipped(x), s = x.skins.find((k) => k.id === id), here = x.id === w.id && !searching;
         return `<button type="button" class="es-col-slot${here ? " is-on" : ""}" data-weapon="${x.id}" aria-current="${here}"><b>${x.label}</b><img alt="" draggable="false" decoding="async" src="${pic(x, id)}"><span>${nameOf(s)}</span></button>`;
       }).join("")}</nav>
       <section class="es-col-stage" aria-label="Selected skin" style="--es-glow:${tier?.color || "#9aa1ae"}">
@@ -404,17 +404,17 @@
         </div>
       </section>
       <aside class="es-col-side" aria-label="${w.label} skins">
-        <div class="es-col-side-head"><h2>${filtering() ? "Results" : `${w.label} skins`} <span>${filtering() ? items.length : groups.length}</span></h2><small>${pauseDialog ? "Equip now, no restart" : "Applies next round"}</small></div>
+        <div class="es-col-side-head"><h2>${searching ? "Results" : `${w.label} skins`} <span>${items.length}</span></h2><small>${pauseDialog ? "Equip now, no restart" : "Applies next round"}</small></div>
         <input type="search" class="es-col-search" placeholder="Search all skins, every weapon" aria-label="Search all skins" value="${state.query.replace(/"/g, "&quot;")}" spellcheck="false">
         <div class="es-col-filters" role="group" aria-label="Rarity">${tierButtons}<button type="button" class="es-col-chip es-col-chip-eq${state.equippedOnly ? " is-on" : ""}" data-equipped-only aria-pressed="${state.equippedOnly}">✓ Equipped</button></div>
-        <div class="es-col-row" role="listbox" aria-label="Skins" data-weapon="${filtering() ? "*" : w.id}">${items.length ? "" : `<p class="es-col-empty">No skin matches. <button type="button" data-clear-filters>Clear filters</button></p>`}${items.map(({ x, group }) => {
+        <div class="es-col-row" role="listbox" aria-label="Skins" data-weapon="${searching ? "*" : w.id}">${items.length ? "" : `<p class="es-col-empty">No skin matches. <button type="button" data-clear-filters>Clear filters</button></p>`}${items.map(({ x, group }) => {
           const eqId = equipped(x), here = x.id === w.id;
           const show = (here && group.find((s) => s.id === cur.id)) || group.find((s) => s.id === eqId) || group[0];
           const sel = here && group.some((s) => s.id === cur.id), eq = group.some((s) => s.id === eqId);
           const label = group[0].family ? group[0].name : show.name;
           const variants = show.level ? group.filter(s => s.level === show.level).length : group.length;
           const t = tierOf(x, show.id);
-          const sub = [filtering() ? x.label : "", variants > 1 ? variants + " variants" : t?.name || "Standard"].filter(Boolean).join(" · ");
+          const sub = [searching ? x.label : "", variants > 1 ? variants + " variants" : t?.name || "Standard"].filter(Boolean).join(" · ");
           return `<button type="button" role="option" aria-selected="${sel}" class="es-col-tile${sel ? " is-on" : ""}${eq ? " is-eq" : ""}${t ? " has-tier" : ""}" data-skin="${show.id}" data-in="${x.id}"${t ? ` style="--es-tier:${t.color}"` : ""}><img alt="" draggable="false" loading="lazy" decoding="async" src="${pic(x, show.id)}"><span>${label}</span><i>${sub}</i>${t ? `<img class="es-col-tier" alt="${t.name}" draggable="false" src="${t.icon}">` : ""}</button>`;
         }).join("")}</div>
       </aside>`;
@@ -428,7 +428,7 @@
     if (t.classList.contains("es-round-back")) { close(); return; }
     if (t.dataset.sound) { playSound(t); return; }
     const w = WEAPONS.find((x) => x.id === state.weapon);
-    if (t.dataset.weapon) { clearFilters(); state.weapon = t.dataset.weapon; state.preview = null; render(); return; }
+    if (t.dataset.weapon) { state.query = ""; state.weapon = t.dataset.weapon; state.preview = null; render(); return; }
     if (t.dataset.skin) { if (t.dataset.in) state.weapon = t.dataset.in; state.preview = t.dataset.skin; render(); return; }
     if (t.dataset.tier) { state.tiers.has(t.dataset.tier) ? state.tiers.delete(t.dataset.tier) : state.tiers.add(t.dataset.tier); render(); return; }
     if ("equippedOnly" in t.dataset) { state.equippedOnly = !state.equippedOnly; render(); return; }
