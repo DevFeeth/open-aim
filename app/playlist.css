@@ -50,12 +50,19 @@ html[data-aim-local]:not(#es) body .es-ml .es-ml-tool.is-sure { color: var(--es-
 html[data-aim-local]:not(#es) body .es-ml .es-pl-done::before { display: none; }
 
 /* Add to playlist menu + paused bar (lobby) */
-.es-pl-menu { position: absolute; z-index: 45; min-width: 220px; background: #12161d; border: 1px solid #2b3240; padding: 6px 0; box-shadow: 0 12px 30px rgba(0, 0, 0, .5); color: #f4f5f7; font: 400 15px/1.4 var(--es-head); }
-html[data-aim-local]:not(#es) body .es-ml .es-pl-menu h3 { margin: 0; padding: 6px 14px 8px; font: 400 13px/1.3 var(--es-head) !important; text-transform: none; color: #8b919d; }
-html[data-aim-local]:not(#es) body .es-ml .es-pl-menu button { display: block; width: 100%; text-align: left; padding: 8px 14px; white-space: nowrap; }
-html[data-aim-local]:not(#es) body .es-ml .es-pl-menu button:hover { background: #1c2027; }
-html[data-aim-local]:not(#es) body .es-ml .es-pl-menu button.new { color: var(--es-red); }
-.es-pl-menu .ok { padding: 8px 14px; color: #5fd38d; margin: 0; }
+.es-pl-menu { position: absolute; z-index: 45; width: 380px; display: flex; flex-direction: column; background: #11141a; border-top: 4px solid var(--es-red); box-shadow: 0 24px 60px rgba(0, 0, 0, .6); color: #f4f5f7; font: 400 15px/1.3 var(--es-head); }
+html[data-aim-local]:not(#es) body .es-ml .es-pl-menu h3 { margin: 0; padding: 14px 16px 8px; font: 700 13px/1 var(--es-head) !important; font-stretch: 75% !important; letter-spacing: .14em; text-transform: uppercase; color: #9aa1ae; }
+html[data-aim-local]:not(#es) body .es-ml .es-pl-menu button.row { display: flex; align-items: center; gap: 12px; width: 100%; height: 54px; padding: 0 16px !important; text-align: left; background: rgba(255, 255, 255, .03); border-left: 4px solid transparent !important; margin-bottom: 2px; }
+html[data-aim-local]:not(#es) body .es-ml .es-pl-menu button.row:hover { background: rgba(255, 255, 255, .07); }
+html[data-aim-local]:not(#es) body .es-ml .es-pl-menu button.row.has { border-left-color: #4ade80 !important; cursor: default; }
+.es-pl-menu .nm { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+html[data-aim-local]:not(#es) body .es-ml .es-pl-menu .nm b { font: 700 20px/1.1 var(--es-head) !important; font-stretch: 75% !important; text-transform: uppercase; color: #f4f5f7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.es-pl-menu .nm small { font-size: 13px; color: #9aa1ae; }
+.es-pl-menu .row i { font: 700 15px/1 var(--es-head); font-style: normal; font-stretch: 75%; letter-spacing: .06em; text-transform: uppercase; color: #f4f5f7; white-space: nowrap; }
+.es-pl-menu .row.has i { color: #4ade80; }
+html[data-aim-local]:not(#es) body .es-ml .es-pl-menu button.new { height: 50px; margin: 6px 16px 14px; width: auto; text-align: center; border: 2px dashed rgba(255, 255, 255, .22) !important; color: #f4f5f7; font: 700 16px/1 var(--es-head) !important; font-stretch: 75% !important; letter-spacing: .06em; text-transform: uppercase; }
+html[data-aim-local]:not(#es) body .es-ml .es-pl-menu button.new:hover { border-color: var(--es-red) !important; }
+.es-pl-toast { position: absolute; z-index: 46; left: 50%; bottom: 120px; transform: translateX(-50%); height: 48px; padding: 0 20px; display: flex; align-items: center; background: #f4f5f7; color: #0b0d11; font: 700 18px/1 var(--es-head); font-stretch: 75%; white-space: nowrap; }
 
 /* The card over the game's result screen */
 #es-pl-card { position: fixed; z-index: 2147483000; left: 50%; bottom: 28px; transform: translateX(-50%); width: min(580px, calc(100vw - 32px)); background: rgba(9, 11, 15, .96); border: 1px solid #1c2027; color: #f4f5f7; font: 400 15px/1.45 var(--es-head, "Bahnschrift", "Segoe UI", sans-serif); box-shadow: 0 18px 50px rgba(0, 0, 0, .6); }

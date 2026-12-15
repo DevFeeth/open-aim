@@ -868,7 +868,7 @@
     if (tools) {
       tools.replaceChildren(tool("fav", "fav", g.fav ? "Favorited" : "Favorite", g.fav));
       if (window.__aimPlaylist) tools.append(tool("addpl", "pl", "Add to playlist"));
-      tools.append(tool("stats", "stats", "Stats"));
+      tools.append(tool("stats", "stats", "Run history"));
       if (rank.cards?.get(g.code)?.renamable) tools.append(tool("rename", "rename", "Rename"));
     }
     if (had) root.querySelector(`.es-ml-info [data-act="${had}"]`)?.focus({ preventScroll: true });
@@ -950,7 +950,7 @@
   ];
   const num = (n) => typeof n === "number" && Number.isFinite(n);
   function chart(runs, m, bestAll) {
-    const W = 520, H = 320, L = 12, R = W - 12, top = 44, low = 262;
+    const W = 700, H = 330, L = 12, R = W - 12, top = 44, low = 270;
     const timed = !!m.low, val = m.val, say = m.say;
     const list = runs.slice(-SHOWN), vals = list.map(val), max = Math.max(...vals, bestAll), min = timed ? Math.min(...vals, bestAll) : 0;
     const X = (i) => (list.length === 1 ? W / 2 : L + (i * (R - L)) / (list.length - 1)), span = max - min || 1;
@@ -960,7 +960,7 @@
     svg.append(shape("path", { d: `M0 ${Y(bestAll)}H${W}`, stroke: "#3a404b", "stroke-dasharray": "2 5" }), label(W, 18, say(bestAll), "end", "hi"), label(W - say(bestAll).length * 9 - 8, 18, "Best", "end"));
     if (list.length > 1) svg.append(shape("polyline", { points: vals.map((n, i) => `${X(i).toFixed(1)},${Y(n).toFixed(1)}`).join(" "), fill: "none", stroke: "#eceef1", "stroke-width": 2, "stroke-linejoin": "round" }));
     list.forEach((r, i) => {
-      const n = vals[i], best = n === bestAll, x = X(i), y = Y(n), g = shape("g", { class: "pt" });
+      const n = vals[i], best = n === bestAll, x = X(i), y = Y(n), g = shape("g", { class: best || i === list.length - 1 ? "pt on" : "pt" }); // best and last run keep their value shown
       g.append(shape("circle", { cx: x, cy: y, r: 13, fill: "transparent" }), shape("circle", { cx: x, cy: y, r: list.length > 12 ? 4 : 5, fill: best ? "#ff4655" : "#0c0f14", stroke: best ? "#ff4655" : "#eceef1", "stroke-width": 2 }),
         label(Math.min(R - 22, Math.max(L + 22, x)), y < top + 60 ? y + 27 : y - 15, say(n), "middle", "tip"));
       svg.append(g);
@@ -968,25 +968,51 @@
     if (list.length > 1) svg.append(label(0, H - 8, "Oldest", "start"), label(W, H - 8, "Latest", "end"));
     return svg;
   }
+  // da-v2-lobby board 25: Run history, a window over the lobby. Chart with tabs on the left; best, average, runs,
+  // time played, the last runs and a way to the History page on the right.
+  const NOTES = { Time: "Cleared runs only. Higher on the chart is faster.", Score: "Higher is better.", Accuracy: "Hits out of all shots fired.", "Standing still": "Shots fired while almost stopped. Counted only in runs since it was added, so fewer runs." };
+  const dayOf = (t) => {
+    const d = new Date(t), a = new Date(); a.setHours(0, 0, 0, 0);
+    const n = Math.round((a - new Date(d).setHours(0, 0, 0, 0)) / 864e5);
+    return n === 0 ? "Today" : n === 1 ? "Yesterday" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  };
   function stats(g) {
     document.querySelector(".es-ml-stats")?.remove();
     const { runs: all, timed } = runsOf(g), from = document.activeElement;
     const tabs = metrics(timed).map((m) => ({ m, runs: all.filter((r) => num(m.val(r))) })).filter((t, i) => i === 0 || t.runs.length);
-    const wrap = el("div", "es-ml-stats"), pan = el("div", "pan"), x = el("button", "x", "✕");
-    wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-label", "Stats");
-    x.setAttribute("aria-label", "Close");
+    const wrap = el("div", "es-ml-stats"), pan = el("section", "pan"), x = el("button", "x", "✕");
+    wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-label", "Run history");
+    x.setAttribute("aria-label", "Close (Esc)"); x.title = "Close (Esc)";
     const played = window.__aimHours?.get().codes?.[g.code] || 0; // hours-played-v1
-    const sub = el("p"), bar = el("div", "tabs"), slot = el("div");
+    const head = el("header"), who = el("div"), sub = el("p"), bar = el("div", "tabs"), slot = el("div", "chart"), note = el("p", "note");
+    who.append(el("h2", "", g.name), sub); head.append(who, x);
+    const left = el("div", "main"), side = el("aside");
+    const box = (label, value, cls) => { const d = el("div", `n ${cls || ""}`); d.append(el("small", "", label), el("b", "", value)); return d; };
     const show = (t) => {
       const { m, runs } = t, shownRuns = Math.min(SHOWN, runs.length);
       const line = !runs.length ? "No runs yet" : shownRuns === 1 ? "1 run" : `Last ${shownRuns} runs`;
-      sub.textContent = played >= 60 ? `${line} · ${window.__aimHours.say(played)} played` : line;
-      for (const b of bar.children) b.setAttribute("aria-pressed", String(b.textContent === m.name));
-      const vals = runs.map(m.val);
-      slot.replaceChildren(...(runs.length ? [chart(runs, m, m.low ? Math.min(...vals) : Math.max(...vals))] : []));
+      sub.textContent = played >= 60 ? `${line} · ${window.__aimHours.say(played)} played on this drill` : line;
+      for (const b of bar.children) b.setAttribute("aria-selected", String(b.textContent === m.name));
+      const vals = runs.map(m.val), best = vals.length ? (m.low ? Math.min(...vals) : Math.max(...vals)) : null, ten = vals.slice(-10);
+      slot.replaceChildren(...(runs.length ? [chart(runs, m, best)] : [el("p", "empty", "Your first run sets the record.")]));
+      note.textContent = NOTES[m.name] || "";
+      const nums = el("div", "nums");
+      nums.append(box("Best", best != null ? m.say(best) : "—", "best"), box("Average · last 10", ten.length ? m.say(ten.reduce((a, b) => a + b, 0) / ten.length) : "—"),
+        box("Runs", String(runs.length)), box("Time played", played >= 60 ? window.__aimHours.say(played) : "—"));
+      const ol = el("ol");
+      for (const r of runs.slice(-6).reverse()) {
+        const li = el("li"), v = m.val(r);
+        li.append(el("span", "", dayOf(r.createdAt)), ...(v === best ? [el("i", "", "Best")] : []), el("b", "", m.say(v)));
+        ol.append(li);
+      }
+      const go = el("button", "all", "All runs in History ›");
+      go.addEventListener("click", () => { close(); [...document.querySelectorAll(".hall-topnav .hall-tab")].find((b) => b.dataset.short === "History" || /history/i.test(b.textContent))?.click(); });
+      side.replaceChildren(nums, el("span", "lbl", "Last runs"), ol, go);
     };
-    if (tabs.length > 1) for (const t of tabs) { const b = el("button", "", t.m.name); b.type = "button"; b.addEventListener("click", () => show(t)); bar.append(b); }
-    pan.append(el("h2", "", g.name), sub, ...(tabs.length > 1 ? [bar] : []), slot, x);
+    if (tabs.length > 1) for (const t of tabs) { const b = el("button", "", t.m.name); b.type = "button"; b.setAttribute("role", "tab"); b.addEventListener("click", () => show(t)); bar.append(b); }
+    left.append(...(tabs.length > 1 ? [bar] : []), slot, note);
+    const body = el("div", "body"); body.append(left, side);
+    pan.append(head, body);
     show(tabs[0]);
     wrap.append(pan);
     const close = () => { wrap.remove(); document.removeEventListener("keydown", keys, true); from?.focus?.({ preventScroll: true }); };
