@@ -79,57 +79,69 @@
 .tw-btn:disabled,.tw-btn[aria-disabled="true"]{opacity:.45;cursor:default}
 .tw-btn svg{width:13px;height:13px}
 /* Tune screen */
-.tw-tune{position:fixed;left:0;right:0;top:var(--tw-top,64px);bottom:var(--tw-bottom,50px);z-index:900;display:grid;grid-template-columns:minmax(0,1fr) 520px;background:#090b0f}
-.tw-stage{position:relative;display:flex;flex-direction:column;padding:24px 30px 20px;min-width:0;min-height:0;overflow:hidden}
-.tw-back{all:unset;cursor:pointer;font:700 11px var(--es-head,"Bahnschrift");letter-spacing:.14em;text-transform:uppercase;color:#9aa1ae}.tw-back:hover{color:#fff}
-.tw-stage>.tw-tag{align-self:flex-start}
-.tw-stage h1{margin:8px 0 6px;font:900 38px/1 var(--es-head,"Bahnschrift");letter-spacing:.02em;text-transform:uppercase}
-.tw-screen-wrap{flex:1 1 0;position:relative;display:grid;place-items:center;min-height:0;overflow:hidden;margin-top:14px}
-.tw-screen{position:relative;box-shadow:0 0 0 1px #343b4a,0 20px 60px #0008}
+.tw-tune{position:fixed;left:0;right:0;top:var(--tw-top,64px);bottom:var(--tw-bottom,0px);z-index:900;display:grid;grid-template-columns:minmax(0,1fr) clamp(440px,30.2%,580px);background:#090b0f}
+.tw-stage{position:relative;display:flex;flex-direction:column;gap:12px;padding:26px 40px 28px 80px;min-width:0;min-height:0;overflow:hidden}
+.tw-back{all:unset;cursor:pointer;align-self:flex-start;height:32px;padding:0 12px;display:inline-flex;align-items:center;border:1px solid #ffffff40;font:700 14px/1 var(--es-head,"Bahnschrift");font-stretch:75%;letter-spacing:.08em;text-transform:uppercase;color:#c9ced6}.tw-back:hover{color:#fff;border-color:#ffffff80}
+.tw-titlerow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tw-stage h1{margin:0;font:700 clamp(44px,3.4vw,64px)/.9 var(--es-head,"Bahnschrift");font-stretch:75%;text-transform:uppercase}
+.tw-titlerow .tw-tag{height:26px;display:inline-flex;align-items:center;padding:0 9px;font:700 13px/1 var(--es-head,"Bahnschrift");font-stretch:75%}
+.tw-mine{height:26px;display:inline-flex;align-items:center;padding:0 9px;background:#ffd23d;color:#111;font:700 13px/1 var(--es-head,"Bahnschrift");font-stretch:75%;letter-spacing:.1em;text-transform:uppercase}.tw-mine[hidden]{display:none}
+.tw-screen-wrap{flex:1 1 0;position:relative;display:grid;place-items:start;min-height:0;overflow:hidden}
+.tw-screen{position:relative;box-shadow:0 0 0 1px #ffffff1f}
 .tw-screen canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tw-screen svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.tw-screen-label{position:absolute;left:10px;top:8px;font:700 10px var(--es-head,"Bahnschrift");letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#000a;padding:3px 7px}
-.tw-readout{display:flex;gap:30px;margin-top:16px}
-.tw-readout div{display:flex;flex-direction:column;gap:2px}
-.tw-readout span{font:700 10px var(--es-head,"Bahnschrift");letter-spacing:.14em;text-transform:uppercase;color:#9aa1ae}
-.tw-readout b{font:800 26px/1 var(--es-head,"Bahnschrift");font-variant-numeric:tabular-nums}
-.tw-readout b small{font-size:13px;color:#9aa1ae;margin-left:3px}
-.tw-side{background:#10131a;border-left:3px solid #ff4655;display:flex;flex-direction:column;min-height:0}
-.tw-tabs{display:flex;border-bottom:1px solid #272d39;padding:18px 26px 0}
-.tw-tabs button{all:unset;cursor:pointer;padding:10px 18px;font:800 14px var(--es-head,"Bahnschrift");letter-spacing:.08em;text-transform:uppercase;color:#9aa1ae}
-.tw-tabs button[aria-selected="true"]{color:#fff;box-shadow:inset 0 -3px 0 #ff4655}
-.tw-panel{flex:1;overflow:auto;padding:18px 26px}
-.tw-rows{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tw-row{background:#171b23;border-left:2px solid #343b4a;padding:14px 16px 12px;transition:border-color .15s,background .15s}
-.tw-row:hover,.tw-row.is-active{background:#1b2029;border-left-color:#ff4655}
-.tw-row.is-changed{border-left-color:#ffd23d}
-.tw-row-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.tw-row-top span{color:#d6d9df;font-weight:600;font-size:13px}
-.tw-val{display:flex;align-items:baseline;gap:3px}
-.tw-val input{all:unset;width:58px;text-align:right;font:800 20px var(--es-head,"Bahnschrift");font-variant-numeric:tabular-nums;color:#fff;border-bottom:1px dashed transparent}
-.tw-val input:hover,.tw-val input:focus{border-bottom-color:#6b7280}
-.tw-val small{color:#9aa1ae;font-size:12px;min-width:8px}
-.tw-row input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:18px;margin:8px 0 2px;background:transparent;cursor:pointer}
-.tw-row input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,#ff4655 var(--p,0%),#343b4a var(--p,0%))}
-.tw-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#fff;border:3px solid #ff4655}
-.tw-row-foot{display:flex;justify-content:space-between;font-size:11px;color:#6b7280}
-.tw-row-foot button{all:unset;cursor:pointer;color:#ffd23d}
-.tw-sec{font:700 11px var(--es-head,"Bahnschrift");letter-spacing:.14em;text-transform:uppercase;color:#9aa1ae;margin:22px 0 10px}
+.tw-screen-label{position:absolute;left:14px;bottom:12px;font:700 13px/1 var(--es-head,"Bahnschrift");font-stretch:75%;letter-spacing:.08em;text-transform:uppercase;color:#e6e8ec;background:#0009;padding:4px 8px}
+.tw-readout{display:flex;gap:6px}
+.tw-readout div{flex:1;display:flex;flex-direction:column;gap:2px;padding:10px 14px;background:#ffffff0a;border-top:3px solid transparent}
+.tw-readout div.is-on{border-top-color:#ffd23d}
+.tw-readout span{font:700 12px/1 var(--es-head,"Bahnschrift");font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;color:#9aa1ae;white-space:nowrap}
+.tw-readout b{font:700 32px/1.1 var(--es-head,"Bahnschrift");font-stretch:75%;font-variant-numeric:tabular-nums}
+.tw-readout b small{font-size:16px;color:#9aa1ae;margin-left:3px}
+.tw-side{background:#11141a;border-left:1px solid #ffffff14;display:flex;flex-direction:column;min-height:0}
+.tw-tabs{display:flex;flex:none;height:60px;border-bottom:1px solid #ffffff14}
+.tw-tabs button{all:unset;cursor:pointer;flex:1;display:flex;align-items:center;justify-content:center;font:700 20px/1 var(--es-head,"Bahnschrift");font-stretch:75%;letter-spacing:.08em;text-transform:uppercase;color:#9aa1ae}
+.tw-tabs button[aria-selected="true"]{color:#f4f5f7;box-shadow:inset 0 -4px 0 #ff4655}
+.tw-panel{flex:1;overflow:auto;padding:18px 28px}
+.tw-rows{display:flex;flex-direction:column;gap:6px}
+.tw-row{background:#ffffff08;border-left:4px solid transparent;padding:10px 14px 8px;cursor:pointer}
+.tw-row:hover{filter:brightness(1.12)}
+.tw-row.is-changed{border-left-color:#ffd23d59}
+.tw-row.is-active{background:#ffd23d12;border-left-color:#ffd23d}
+.tw-row-top{display:flex;align-items:center;gap:10px}
+.tw-row-top>span{flex:1;font-size:16px;font-weight:600;color:#f4f5f7}
+.tw-step{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border:1px solid #ffffff2e;color:#f4f5f7;font-size:17px}.tw-step:hover{border-color:#ffffff80}
+.tw-val{width:92px;height:32px;display:flex;align-items:center;justify-content:center;gap:3px;background:#ffffff0f}
+.tw-val input{all:unset;width:52px;text-align:right;font:700 20px/1 var(--es-head,"Bahnschrift");font-stretch:75%;font-variant-numeric:tabular-nums;color:#f4f5f7}
+.tw-row.is-changed .tw-val input{color:#ffd23d}
+.tw-val small{color:#9aa1ae;font-size:13px;min-width:8px}
+.tw-track{position:relative;margin:6px 0 2px}
+.tw-track .tw-def{position:absolute;top:3px;height:12px;border-left:2px solid #ffffff66;pointer-events:none}
+.tw-row input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:18px;margin:0;background:transparent;cursor:pointer}
+.tw-row input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,#ff4655 var(--p,0%),#ffffff1f var(--p,0%))}
+.tw-row.is-changed input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ffd23d var(--p,0%),#ffffff1f var(--p,0%))}
+.tw-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:#f4f5f7;border:0}
+.tw-row-foot{display:flex;justify-content:space-between;font-size:12px;color:#9aa1ae}
+.tw-row-foot button{all:unset;cursor:pointer;color:#ff6b77;font-weight:600}
+.tw-sec{font:700 13px var(--es-head,"Bahnschrift");font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;color:#9aa1ae;margin:22px 0 10px}
 .tw-sec:first-child{margin-top:4px}
-.tw-seg{display:inline-flex;border:1px solid #343b4a}
-.tw-seg button{all:unset;cursor:pointer;padding:9px 20px;font:700 12px var(--es-head,"Bahnschrift");letter-spacing:.1em;text-transform:uppercase;color:#9aa1ae}
-.tw-seg button[aria-pressed="true"]{background:#ff4655;color:#fff}
+.tw-seg{display:flex;gap:6px}
+.tw-seg button{all:unset;cursor:pointer;flex:1;height:90px;display:flex;align-items:center;justify-content:center;border:2px solid #ffffff26;font:700 18px var(--es-head,"Bahnschrift");font-stretch:75%;letter-spacing:.06em;text-transform:uppercase}
+.tw-seg button[data-bg="white"]{background:#e9ebee;color:#0b0d11}.tw-seg button[data-bg="black"]{background:#14171d;color:#f4f5f7}
+.tw-seg button[aria-pressed="true"]{border-color:#ff4655}
 .tw-swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.tw-sw{all:unset;cursor:pointer;width:30px;height:30px;border:2px solid transparent;box-shadow:inset 0 0 0 1px #0004}
-.tw-sw[aria-pressed="true"]{border-color:#fff;outline:2px solid #ff4655}
-.tw-sw-auto{all:unset;cursor:pointer;height:30px;padding:0 12px;display:inline-flex;align-items:center;font:700 12px var(--es-head,"Bahnschrift");letter-spacing:.06em;text-transform:uppercase;color:#d6d9df;border:1px solid #343b4a}
+.tw-sw{all:unset;cursor:pointer;width:44px;height:44px;border:3px solid transparent;box-sizing:border-box;box-shadow:inset 0 0 0 1px #0004}
+.tw-sw[aria-pressed="true"]{border-color:#f4f5f7}
+.tw-sw-auto{all:unset;cursor:pointer;height:44px;padding:0 14px;box-sizing:border-box;display:inline-flex;align-items:center;font:700 12px var(--es-head,"Bahnschrift");letter-spacing:.06em;text-transform:uppercase;color:#d6d9df;border:1px solid #343b4a}
 .tw-sw-auto[aria-pressed="true"]{border-color:#ff4655;color:#fff;background:#ff465524}
 .tw-hex{display:flex;align-items:center;gap:8px;margin-top:12px;color:#9aa1ae;font-size:12px}
 .tw-hex input[type=color]{all:unset;width:30px;height:30px;cursor:pointer}
 .tw-hex input[type=text]{all:unset;width:80px;padding:6px 8px;border:1px solid #343b4a;color:#fff;font:600 13px Consolas,monospace;text-transform:uppercase}
-.tw-help{color:#6b7280;font-size:12px;line-height:1.5;margin:14px 0 0}
-.tw-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 26px;border-top:1px solid #272d39}
-.tw-foot span{color:#9aa1ae;font-size:13px}.tw-foot div{display:flex;gap:10px}
+.tw-help{color:#9aa1ae;font-size:14px;line-height:1.5;margin:12px 0 0}
+.tw-foot span.is-changed{color:#ffd23d}
+.tw-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 28px;border-top:1px solid #ffffff14}
+.tw-foot .tw-btn{height:56px;padding:0 30px;font-size:22px;font-stretch:75%}.tw-foot .tw-btn.is-ghost{padding:0 18px;font-size:18px;background:transparent;border:1px solid #ffffff4d}
+.tw-foot span{flex:1}
+.tw-foot span{color:#9aa1ae;font-size:15px}.tw-foot div{display:flex;gap:10px}
 @media (max-width:1300px){.tw-tune{grid-template-columns:1fr 440px}.tw-rows{grid-template-columns:1fr}}
 `;
 
@@ -222,8 +234,8 @@
     function rowHtml(r) {
       const v = valueOf(r), changed = isChanged(r), lab = H.label(r), u = r.unit || "";
       return `<div class="tw-row${changed ? " is-changed" : ""}" data-row="${esc(r.key)}" data-field="${esc(r.tunable.field)}">
-        <div class="tw-row-top"><span>${esc(lab)}</span><label class="tw-val"><input type="text" inputmode="decimal" value="${esc(H.format(r, v))}" aria-label="${esc(lab)}"><small>${esc(u)}</small></label></div>
-        <input type="range" min="${r.tunable.min}" max="${r.tunable.max}" step="${r.tunable.step}" value="${v}" style="--p:${pct(r, v)}%" aria-label="${esc(lab)} slider">
+        <div class="tw-row-top"><span>${esc(lab)}</span><button type="button" class="tw-step" data-step="-1" aria-label="Less ${esc(lab)}">−</button><label class="tw-val"><input type="text" inputmode="decimal" value="${esc(H.format(r, v))}" aria-label="${esc(lab)}"><small>${esc(u)}</small></label><button type="button" class="tw-step" data-step="1" aria-label="More ${esc(lab)}">+</button></div>
+        <div class="tw-track"><input type="range" min="${r.tunable.min}" max="${r.tunable.max}" step="${r.tunable.step}" value="${v}" style="--p:${pct(r, v)}%" aria-label="${esc(lab)} slider"><i class="tw-def" style="left:${pct(r, r.def)}%" title="Default"></i></div>
         <div class="tw-row-foot"><span>${esc(H.format(r, r.tunable.min))}${esc(u)}</span>${changed ? `<button type="button" data-act="reset-row">Reset to ${esc(H.format(r, r.def))}</button>` : ""}<span>${esc(H.format(r, r.tunable.max))}${esc(u)}</span></div></div>`;
     }
     function syncRow(r) {
@@ -241,8 +253,9 @@
     }
     function syncFoot() {
       const n = o.rows.filter(isChanged).length, el = host.querySelector(".tw-foot span");
-      if (el) { const note = o.note?.(out(), n); el.textContent = note?.text ?? (n ? `${n} changed from default` : "All at default"); el.classList.toggle("tw-warn", !!note?.warn); }
+      if (el) { const note = o.note?.(out(), n); el.textContent = note?.text ?? (n ? `${n} changed from default` : "All at default"); el.classList.toggle("tw-warn", !!note?.warn); el.classList.toggle("is-changed", n > 0); }
       host.querySelector('[data-act="reset-all"]')?.setAttribute("aria-disabled", String(!n));
+      host.querySelector(".tw-mine")?.toggleAttribute("hidden", !n);
       const p = host.querySelector('[data-act="primary"]');
       if (p) p.setAttribute("aria-disabled", String(!(o.primary.ready?.(out()) ?? true)));
     }
@@ -260,11 +273,11 @@
     function render() {
       const drill = o.rows.length
         ? `<div class="tw-sec">${esc(o.title || "Drill")} · the preview follows every change</div><div class="tw-rows">${o.rows.map(rowHtml).join("")}</div>
-           <p class="tw-help">Hover a setting to see what it changes on the screen.${o.help ? " " + esc(o.help) : ""}</p>`
+           <p class="tw-help">Click or point at a setting to see what it changes on the screen.${o.help ? " " + esc(o.help) : ""}</p>`
         : `<p class="tw-help">This drill has no adjustable settings. The Look tab still applies.</p>`;
       host.innerHTML = `<div class="tw-tune">${o.close ? `<button type="button" class="tw-x" data-act="close" aria-label="Close">×</button>` : ""}
         <section class="tw-stage">${o.back ? `<button type="button" class="tw-back" data-act="back">← ${esc(o.back.label)}</button>` : `<span class="tw-back" style="cursor:default">Parameters</span>`}
-          <h1>${esc(o.title || "")}</h1>${o.tag ? `<span class="tw-tag">${esc(o.tag)}</span>` : ""}
+          <div class="tw-titlerow"><h1>${esc(o.title || "")}</h1>${o.tag ? `<span class="tw-tag">${esc(o.tag)}</span>` : ""}<span class="tw-mine" hidden>Your version</span></div>
           <div class="tw-screen-wrap"><div class="tw-screen"><canvas></canvas><svg></svg><span class="tw-screen-label">Your screen · 103° FOV · true scale</span></div></div>
           <div class="tw-readout"></div></section>
         <aside class="tw-side"><div class="tw-tabs" role="tablist">${[["drill", "Drill"], ["look", "Look"]].map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${t.tab === k}">${l}</button>`).join("")}</div>
@@ -291,10 +304,10 @@
       svg.innerHTML = L ? `<g transform="translate(${L.ox} ${L.oy})">${marks(L)}</g>` : "";
       const f = L?.facts || {}, deg = (v) => (v == null ? null : v.toFixed(1) + "<small>°</small>");
       const dist = o.rows.find((r) => r.tunable.field === "distance");
-      const items = [["Target size", deg(f.ballDeg)], ["Gap side to side", deg(f.stepDegX)], ["Gap up and down", deg(f.stepDegY)],
-        ["Distance", f.distance == null ? null : (dist ? H.format(dist, f.distance) : f.distance.toFixed(1)) + "<small>m</small>"]].filter(([, v]) => v);
+      const items = [["Target size", deg(f.ballDeg), ["radius"]], ["Gap side to side", deg(f.stepDegX), ["spacingX", "spacing"]], ["Gap up and down", deg(f.stepDegY), ["spacingY", "spacing"]],
+        ["Distance", f.distance == null ? null : (dist ? H.format(dist, f.distance) : f.distance.toFixed(1)) + "<small>m</small>", ["distance"]]].filter(([, v]) => v);
       const ro = host.querySelector(".tw-readout");
-      if (ro) ro.innerHTML = items.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join("");
+      if (ro) ro.innerHTML = items.map(([a, b, fields]) => `<div class="${fields.includes(t.active) ? "is-on" : ""}"><span>${a}</span><b>${b}</b></div>`).join("");
     }
     // Highlights for the setting under the mouse.
     function marks(L) {
@@ -342,6 +355,7 @@
       if (b.dataset.tab) { t.tab = b.dataset.tab; render(); return; }
       if (b.dataset.bg) { H.setBackdrop(b.dataset.bg); host.querySelectorAll("[data-bg]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.bg === H.getBackdrop()))); queue(); return; }
       if (b.dataset.color !== undefined) { setColor(b.dataset.color || null); return; }
+      if (b.dataset.step) { const r = o.rows.find((x) => x.key === b.closest(".tw-row").dataset.row); r && setValue(r, valueOf(r) + Number(b.dataset.step) * r.tunable.step, true); return; }
       if (act === "reset-row") { const r = o.rows.find((x) => x.key === b.closest(".tw-row").dataset.row); r && setValue(r, r.def, true); return; }
       if (act === "reset-all") { if (!o.rows.some(isChanged)) return; t.values = {}; o.rows.forEach(syncRow); syncFoot(); queue(); if (o.live) flush(); return; }
       if (act === "primary") { if (b.getAttribute("aria-disabled") === "true") return; if (o.live) flush(); o.primary.run(out()); return; }
@@ -376,7 +390,8 @@
     }
     function onOver(e) {
       const rowEl = e.target.closest?.(".tw-row"), f = rowEl ? rowEl.dataset.field : null;
-      if (f === t.active) return;
+      if (f === t.active || (!rowEl && e.type === "pointerover" && t.pinned)) return;
+      if (e.type === "pointerdown") t.pinned = !!rowEl;
       host.querySelectorAll(".tw-row.is-active").forEach((x) => x.classList.remove("is-active"));
       rowEl?.classList.add("is-active");
       t.active = f; queue();
@@ -385,6 +400,7 @@
     host.addEventListener("input", onInput);
     host.addEventListener("change", onChange);
     host.addEventListener("pointerover", onOver);
+    host.addEventListener("pointerdown", onOver);
     window.addEventListener("keydown", onKey, true);
     t.ro = new ResizeObserver(() => { fit(); queue(); });
     t.ro.observe(host);
@@ -403,6 +419,7 @@
         host.removeEventListener("input", onInput);
         host.removeEventListener("change", onChange);
         host.removeEventListener("pointerover", onOver);
+        host.removeEventListener("pointerdown", onOver);
         host.innerHTML = "";
       },
     };
@@ -419,7 +436,7 @@
     if (!el || !root) return;
     const top = root.getBoundingClientRect().top;
     const foot = [...document.querySelectorAll("footer, .hall-bottombar")].map((e) => e.getBoundingClientRect()).filter((r) => r.height > 20 && r.height < 120 && r.bottom >= window.innerHeight - 2);
-    const bottom = foot.length ? window.innerHeight - Math.min(...foot.map((r) => r.top)) : 50;
+    const bottom = foot.length ? window.innerHeight - Math.min(...foot.map((r) => r.top)) : 0; // no-bottom-bar-v1: nothing below
     el.style.setProperty("--tw-top", Math.max(0, Math.round(top)) + "px");
     el.style.setProperty("--tw-bottom", Math.max(0, Math.round(bottom)) + "px");
   }
