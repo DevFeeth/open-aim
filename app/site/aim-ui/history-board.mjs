@@ -69,7 +69,7 @@ function pickedCard(d) {
     const diff = isTime ? mine - top : top - mine;
     gap = isBest ? 'Personal best' : diff > 0 ? `▼ ${isTime ? `${diff.toFixed(2)} s` : fmt(diff)} short of record` : 'Level with your record';
   }
-  const facts = (isLatest ? latest.facts : row.stats.map(s => ({ ...s }))) ?? [];
+  const facts = (isLatest ? latest.facts : row.facts ?? row.stats) ?? []; // row.facts: history-run-facts-v1
   const cards = facts.map(f => `<div><dt>${esc(f.label)}</dt><dd class="${f.died ? 'is-died' : ''}">${esc(f.value)}<small>${esc(f.unit)}</small></dd></div>`).join('');
   const playable = isLatest ? latest.playable : !!tile?.type;
   return `<section class="hx-hero ${isBest ? 'is-best' : ''}" style="${artOf(row.sub)}" aria-label="Selected run">
