@@ -4607,3 +4607,43 @@ html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .st-tabs::before
 html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list h3.hall-dialog-section::before { content: none !important; display: none !important; }
 html[data-aim-local]:not(#es) body .hall-dialog.is-settings .sd .sd-list :is(.hall-field-text small, .al-number-hint) { white-space: normal !important; display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-overflow: clip !important; }
 html[data-aim-local]:not(#es) body.es-pm-on .es-shotgraph { display: none !important; }
+
+/* ===== Settings, both the lobby page and the in-game dialog (15 Dec 2026) =====
+   Language: the same space from the categories as the other panels. */
+html[data-aim-local]:not(#es) body :is(.hall-center.st-view .st-main, .hall-dialog.is-settings .sd-main) > .aim-lang-panel { box-sizing: border-box; max-width: none !important; padding: 22px 36px 28px !important; }
+/* Controls in the look of the other categories: one column of 46 px rows, key caps as framed keys, Restore defaults as an outline button */
+html[data-aim-local]:not(#es) body :is(.st-view .st-main.is-wide > .st-list, .hall-dialog .sd[data-tab="controls"] .sd-main.is-wide > .sd-list) { column-count: 1 !important; column-rule: none !important; max-width: none !important; padding: 22px 36px 28px !important; }
+html[data-aim-local]:not(#es) body :is(.st-view .st-main.is-wide > .st-list, .hall-dialog .sd[data-tab="controls"] .sd-main.is-wide > .sd-list) > h3:not(:first-of-type) { margin-top: 20px !important; }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin: 0 0 20px !important; padding: 0 0 14px; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-head p { margin: 0; font: 400 13px/1.45 var(--es-head) !important; color: #9aa1ae !important; }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-head p b { color: #f4f5f7; font-weight: 600; }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) :is(.kb-head kbd) { padding: 1px 6px; border: 1px solid rgba(255, 255, 255, .28); border-bottom-width: 2px; border-radius: 0; background: none; font: 700 12px/1 var(--es-head); color: #e6e8ec; }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-reset {
+  flex: none; height: 34px; padding: 0 14px !important; border: 1px solid rgba(255, 255, 255, .25) !important; border-radius: 0 !important; background: rgba(255, 255, 255, .04) !important;
+  box-shadow: none !important; color: #f4f5f7 !important; font: 700 13px/1 var(--es-head) !important; font-stretch: 75% !important; text-transform: uppercase; letter-spacing: .04em;
+  clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+}
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-reset:hover:not(:disabled) { background: rgba(255, 255, 255, .1) !important; }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-reset:disabled { opacity: .4; }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-row { display: flex !important; align-items: center !important; gap: 16px; min-height: 46px; padding: 6px 8px !important; border: 0 !important; border-bottom: 1px solid rgba(255, 255, 255, .06) !important; border-radius: 0 !important; background: none !important; }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-row:hover { background: rgba(255, 255, 255, .04) !important; }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-row > span { flex: 1; min-width: 0; }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-row > span b { display: block; font: 600 15px/1.25 var(--es-head) !important; color: #f4f5f7 !important; }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-row > span small { display: block; font: 400 13px/1.35 var(--es-head) !important; color: #9aa1ae !important; }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-slots { display: flex !important; gap: 8px !important; flex: none; }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-slot { position: relative; display: flex; }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-cap {
+  min-width: 96px; height: 34px; padding: 0 12px !important; border: 1px solid rgba(255, 255, 255, .22) !important; border-bottom-width: 3px !important; border-radius: 0 !important;
+  background: rgba(255, 255, 255, .04) !important; box-shadow: none !important; color: #f4f5f7 !important;
+  font: 700 15px/1 var(--es-head) !important; font-stretch: 75% !important; text-transform: uppercase; letter-spacing: .03em;
+}
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-cap:hover { border-color: rgba(255, 255, 255, .45) !important; background: rgba(255, 255, 255, .08) !important; }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-cap.is-empty { color: #6b7280 !important; border-style: dashed !important; border-bottom-width: 1px !important; }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-cap.is-capturing { border-color: var(--es-red) !important; background: rgba(255, 70, 85, .14) !important; color: #fff !important; }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-clear {
+  position: absolute; top: -7px; right: -7px; width: 18px; height: 18px; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  background: #2a2f38 !important; color: #c9ced6 !important; font-size: 13px !important; line-height: 18px !important; opacity: 0; cursor: pointer;
+}
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-slot:hover .kb-clear { opacity: 1; }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-clear:hover { background: var(--es-red) !important; color: #fff !important; }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-notice { margin: 0 0 14px !important; padding: 10px 14px !important; border: 0 !important; border-left: 3px solid var(--es-red) !important; border-radius: 0 !important; background: rgba(255, 70, 85, .08) !important; font: 400 14px/1.4 var(--es-head) !important; color: #f4f5f7 !important; }
