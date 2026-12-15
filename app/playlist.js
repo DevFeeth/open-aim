@@ -463,21 +463,22 @@
     const root = L()?.root(); if (!root) return;
     const m = el("div", "es-pl-menu"), r = anchor.getBoundingClientRect(), rr = root.getBoundingClientRect();
     m.setAttribute("role", "dialog"); m.setAttribute("aria-label", "Add to playlist");
-    m.style.left = `${Math.max(8, Math.min(r.left - rr.left - 120, rr.width - 390))}px`; m.style.bottom = `${rr.bottom - r.top + 6}px`;
+    m.style.left = `${Math.max(8, Math.min(r.left - rr.left - 120, rr.width - 390))}px`; m.style.top = `${r.bottom - rr.top + 6}px`;
     const toast = (p) => {
       document.querySelector(".es-pl-toast")?.remove();
       const t = el("div", "es-pl-toast", `✓ Added to ${p.name}`); t.setAttribute("role", "status");
       root.append(t); setTimeout(() => t.remove(), 1800);
     };
     const paint = (added) => {
-      m.replaceChildren(el("h3", "", "Add to playlist"));
+      const list = el("div", "list");
+      m.replaceChildren(el("h3", "", "Add to playlist"), list);
       for (const p of mine()) {
         const has = p.items.some((i) => i.code === code), n = p.items.length;
         const row = bt(`row${has ? " has" : ""}`, undefined, () => { if (has) return; edit(p.id, (pp) => pp.items.push({ code, rounds: 1 })); paint(p.id); toast(p); });
         const nm = el("span", "nm"); nm.append(el("b", "", p.name), el("small", "", `${n} drill${n === 1 ? "" : "s"}`));
         row.append(nm, el("i", "", has ? (added === p.id ? "✓ Added" : "✓ In it") : "+ Add"));
         if (has) row.setAttribute("aria-disabled", "true");
-        m.append(row);
+        list.append(row);
       }
       m.append(bt("new", "+ New playlist with this drill", () => { const list = mine(), p = { id: uid(), name: `Playlist ${list.length + 1}`, items: [{ code, rounds: 1 }], opts: { auto: true }, made: Date.now() }; list.push(p); saveMine(list); paint(p.id); toast(p); }));
     };
