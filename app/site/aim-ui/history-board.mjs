@@ -4,9 +4,9 @@
 // whenever it changes. Clicks go back to the component through `actions`, so the task drawer,
 // delete dialog, play and paging work as before.
 //
-//   top:    latest run (wide) · this week as 7 day bars · month calendar
-//   middle: run timeline, newest first, grouped by day
-//   bottom: your tasks
+// da-v2-history (DA v2 board 6, 15 Dec 2026):
+//   left:  the picked run (latest by default) over its map · recent runs, filters and search
+//   right: this week · month calendar · most played tasks
 
 const FEED_STEP = 10;
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -32,66 +32,89 @@ const ICON = {
   right: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
 };
 
+// map name (the run's sub line ends with it) -> its cover picture; names from the local map list
+const mapIds = new Map(); // map label -> cover picture
+let mapsAsked = false;
+function askMaps(redraw) {
+  if (mapsAsked) return; mapsAsked = true;
+  fetch('/local-api/maps').then(r => r.ok ? r.json() : null).then(j => {
+    for (const m of (Array.isArray(j) ? j : j?.maps) ?? []) if (m?.label && m?.cover) mapIds.set(String(m.label).toLowerCase(), m.cover);
+    redraw();
+  }).catch(() => {});
+}
+const mapOf = sub => { const parts = String(sub ?? '').split(' · '); return parts.length > 1 ? parts[parts.length - 1] : ''; };
+const artOf = sub => { const cover = mapIds.get(mapOf(sub).toLowerCase()); return cover ? `--hx-art:url('${esc(cover)}')` : ''; };
+
 function chip(v) {
   if (!v) return '';
-  if (v.kind === 'best') return `<span class="hx-chip is-best">${ICON.crown}Personal best</span>`;
+  if (v.kind === 'best') return `<span class="hx-chip is-best">${ICON.crown}PB</span>`;
   if (v.kind === 'first') return '<span class="hx-chip is-first">First run</span>';
   if (v.kind === 'dnf') return `<span class="hx-chip is-dnf" title="${esc(v.text)}">Unfinished</span>`;
-  const arrow = v.kind === 'up' ? '▲ ' : v.kind === 'down' ? '▼ ' : '';
+  const arrow = /^[▲▼]/.test(v.text ?? '') ? '' : v.kind === 'up' ? '▲ ' : v.kind === 'down' ? '▼ ' : '';
   return `<span class="hx-chip is-${esc(v.kind)}" title="${esc(v.title ?? v.text)}">${arrow}${esc(v.text ?? '')}</span>`;
 }
 
-// ---------------------------------------------------------------- top row
+// ---------------------------------------------------------------- the picked run
 
-function latestCard(d) {
-  const latest = d.latest;
-  if (!latest) return '<section class="hx-card hx-latest is-empty"><span class="hx-kicker">Latest run</span><h2>Nothing played yet</h2></section>';
-  const row = latest.row, tile = d.tiles.find(t => t.code === row.code), best = tile?.best ?? null;
+function pickedCard(d) {
+  const latest = d.latest, row = d.picked;
+  if (!row) return '<section class="hx-hero is-empty"><span class="hx-kicker">Latest run</span><h1>Nothing played yet</h1></section>';
+  const isLatest = latest?.row?.id === row.id;
+  const tile = d.tiles.find(t => t.code === row.code), best = tile?.best ?? null;
   const isTime = (best?.unit ?? row.score.unit) === 'sec';
-  const mine = num(row.score.value), top = num(best?.value);
+  const mine = num(row.score.value), top = num(best?.value), isBest = row.verdict?.kind === 'best';
   let gap = '', pct = null;
   if (mine !== null && top !== null && top > 0) {
     pct = Math.max(3, Math.min(100, isTime ? top / mine * 100 : mine / top * 100));
     const diff = isTime ? mine - top : top - mine;
-    gap = row.verdict?.kind === 'best' ? 'This is your best' : diff > 0 ? `${isTime ? `${diff.toFixed(2)} s` : `${fmt(diff)} pts`} short of your best` : 'Level with your best';
+    gap = isBest ? 'Personal best' : diff > 0 ? `▼ ${isTime ? `${diff.toFixed(2)} s` : fmt(diff)} short of record` : 'Level with your record';
   }
-  const facts = (latest.facts ?? []).map(f => `<div><dt>${esc(f.label)}</dt><dd class="${f.died ? 'is-died' : ''}">${esc(f.value)}<small>${esc(f.unit)}</small></dd></div>`).join('');
-  return `<section class="hx-card hx-latest ${row.verdict?.kind === 'best' ? 'is-best' : ''}">
-    <span class="hx-kicker">Latest run · ${esc(latest.when)}</span>
-    <div class="hx-latest-head">
-      <div class="hx-latest-name"><h2>${esc(row.name)}</h2><p>${esc(row.sub)}</p></div>
-      <div class="hx-latest-score"><b>${esc(row.score.value)}<small>${esc(row.score.unit || 'pts')}</small></b>${chip(row.verdict)}</div>
+  const facts = (isLatest ? latest.facts : row.stats.map(s => ({ ...s }))) ?? [];
+  const cards = facts.map(f => `<div><dt>${esc(f.label)}</dt><dd class="${f.died ? 'is-died' : ''}">${esc(f.value)}<small>${esc(f.unit)}</small></dd></div>`).join('');
+  const playable = isLatest ? latest.playable : !!tile?.type;
+  return `<section class="hx-hero ${isBest ? 'is-best' : ''}" style="${artOf(row.sub)}" aria-label="Selected run">
+    <div class="hx-hero-top">
+      <div class="hx-hero-name"><span class="hx-eyebrow">${isLatest ? 'Latest run · ' : ''}${esc(row.when)}</span><h1>${esc(row.name)}</h1><p>${esc(row.sub)}</p></div>
+      <div class="hx-hero-score"><span class="hx-kicker">Score</span><b>${esc(row.score.value)}${row.score.unit ? `<small>${esc(row.score.unit)}</small>` : ''}</b>
+        ${gap ? `<span class="hx-gap ${isBest ? 'is-best' : ''}">${esc(gap)}</span>` : chip(row.verdict)}
+        ${pct !== null ? `<span class="hx-recbar"><i style="width:${pct.toFixed(1)}%"></i><em></em></span><span class="hx-rec">${isBest ? 'New record' : 'Record'} ${esc(best.value)}${best.unit ? ` ${esc(best.unit)}` : ''}</span>` : ''}</div>
     </div>
-    ${pct !== null ? `<div class="hx-vsbest"><div class="hx-vsbest-bar"><i style="width:${pct.toFixed(1)}%"></i></div><span>${esc(gap)}</span><span class="hx-vsbest-best">${ICON.crown}${esc(best.value)}${best.unit ? ` ${esc(best.unit)}` : ''}</span></div>` : ''}
-    <dl class="hx-facts">${facts}</dl>
-    <div class="hx-actions">
-      <button type="button" class="hx-btn" data-run="${esc(row.id)}">Records for this task</button>
-      ${latest.playable ? `<button type="button" class="hx-btn is-go" data-play="${esc(row.code)}">${ICON.play}<span>Play again</span></button>` : ''}
+    <div class="hx-hero-foot">
+      <dl class="hx-facts">${cards}</dl>
+      <button type="button" class="hx-btn" data-records="${esc(row.id)}">Records for this task</button>
+      ${playable ? `<button type="button" class="hx-btn is-go" data-play="${esc(row.code)}">Play again</button>` : ''}
     </div>
   </section>`;
 }
 
+// ---------------------------------------------------------------- this week
+
 function weekCard(d) {
-  if (!d.today) return '<section class="hx-card hx-week"><span class="hx-kicker">This week</span><p class="hx-none">Loading…</p></section>';
+  if (!d.today) return '<section class="hx-card hx-week"><h2>This week</h2><p class="hx-none">Loading…</p></section>';
   const t = parseDay(d.today), monday = new Date(t); monday.setDate(t.getDate() - ((t.getDay() + 6) % 7));
   const days = WEEKDAYS.map((name, i) => {
     const day = new Date(monday); day.setDate(monday.getDate() + i);
     const key = dayKey(day), info = d.dayMap.get(key);
     return { name, key, runs: info?.runs ?? 0, pbs: info?.pbs ?? 0, today: key === d.today, future: key > d.today };
   });
+  const sunday = new Date(monday); sunday.setDate(monday.getDate() + 6);
+  const range = `${MONTHS[monday.getMonth()].slice(0, 3)} ${monday.getDate()} – ${sunday.getMonth() !== monday.getMonth() ? `${MONTHS[sunday.getMonth()].slice(0, 3)} ` : ''}${sunday.getDate()}`;
   const max = Math.max(1, ...days.map(x => x.runs));
   const bars = days.map(x => `<div class="hx-wday ${x.today ? 'is-today' : ''} ${x.future ? 'is-future' : ''}" title="${esc(`${x.key}: ${plural(x.runs, 'run')}${x.pbs ? `, ${plural(x.pbs, 'personal best')}` : ''}`)}">
-      <em>${x.runs || ''}</em><div class="hx-wbar"><i class="${x.pbs ? 'is-pb' : ''}" style="height:${x.runs ? Math.max(6, x.runs / max * 100) : 0}%"></i></div><span>${x.name[0]}</span></div>`).join('');
+      <em>${x.runs || ''}</em><i class="${x.pbs ? 'is-pb' : ''}" style="height:${x.runs ? Math.max(6, x.runs / max * 100) : 0}%"></i><span>${x.name}</span></div>`).join('');
   const w = d.week ?? { runs: 0, pbs: 0, days: 0 };
   const hp = hours(), weekSec = hp ? days.reduce((a, x) => a + (hp.days?.[x.key] || 0), 0) : 0;
   const [tNum, tUnit] = timeParts(weekSec);
-  return `<section class="hx-card hx-week">
-    <span class="hx-kicker">This week</span>
+  const streak = d.streak > 1 ? `${d.streak}-day streak.${d.dayMap.get(d.today)?.runs ? '' : ' Play today to keep it.'}` : '';
+  return `<section class="hx-card hx-week" aria-label="This week">
+    <header><h2>This week</h2><span>${esc(range)}</span></header>
+    <dl class="hx-wnums"><div><dd>${w.runs}</dd><dt>runs</dt></div><div><dd class="hx-gold">${w.pbs}</dd><dt>personal bests</dt></div><div><dd>${w.days}<small> / 7</small></dd><dt>days trained</dt></div>${hp ? `<div><dd>${tNum}<small> ${tUnit}</small></dd><dt>in drills</dt></div>` : ''}</dl>
     <div class="hx-wbars">${bars}</div>
-    <dl class="hx-wnums"><div><dt>Runs</dt><dd>${w.runs}</dd></div><div><dt>Personal bests</dt><dd class="hx-gold">${w.pbs}</dd></div><div><dt>Days trained</dt><dd>${w.days}<small>/7</small></dd></div>${hp ? `<div><dt>Time</dt><dd>${tNum}<small>${tUnit}</small></dd></div>` : ''}</dl>
-    <p class="hx-week-note">${d.latestPb ? `${ICON.crown}<span>Latest best: <b>${esc(d.latestPb.name)}</b> · ${esc(d.latestPb.when)} · ${esc(d.latestPb.value)}</span>` : '<span>No personal best this week yet</span>'}</p>
+    <p class="hx-legend"><span><i class="is-pb"></i>Day with a personal best</span>${streak ? `<span>${esc(streak)}</span>` : ''}</p>
   </section>`;
 }
+
+// ---------------------------------------------------------------- month calendar
 
 function calendarCard(d, monthShift) {
   if (!d.today) return '<section class="hx-card hx-cal"></section>';
@@ -99,77 +122,86 @@ function calendarCard(d, monthShift) {
   const first = new Date(t.getFullYear(), t.getMonth() + monthShift, 1);
   const y = first.getFullYear(), m = first.getMonth();
   const lead = (first.getDay() + 6) % 7, count = new Date(y, m + 1, 0).getDate();
-  let cells = '', monthRuns = 0;
+  let cells = '', monthRuns = 0, pbDays = 0;
   for (let i = 0; i < lead; i += 1) cells += '<i class="is-blank"></i>';
   for (let n = 1; n <= count; n += 1) {
     const key = `${y}-${pad(m + 1)}-${pad(n)}`, info = d.dayMap.get(key), runs = info?.runs ?? 0;
-    monthRuns += runs;
-    const lvl = runs <= 0 ? 0 : runs < 8 ? 1 : runs < 16 ? 2 : runs < 22 ? 3 : 4;
-    cells += `<i class="l${lvl} ${info?.pbs ? 'is-pb' : ''} ${key === d.today ? 'is-today' : ''} ${key > d.today ? 'is-future' : ''}" title="${esc(`${m + 1}/${n}: ${plural(runs, 'run')}${info?.pbs ? `, ${plural(info.pbs, 'personal best')}` : ''}`)}"><b>${n}</b></i>`;
+    monthRuns += runs; if (info?.pbs) pbDays += 1;
+    const lvl = runs <= 0 ? 0 : runs < 4 ? 1 : runs < 8 ? 2 : runs < 16 ? 3 : 4;
+    cells += `<i class="l${lvl} ${info?.pbs ? 'is-pb' : ''} ${key === d.today ? 'is-today' : ''} ${key > d.today ? 'is-future' : ''}" title="${esc(`${MONTHS[m]} ${n}: ${plural(runs, 'run')}${info?.pbs ? `, ${plural(info.pbs, 'personal best')}` : ''}`)}">${n}</i>`;
   }
-  return `<section class="hx-card hx-cal">
+  return `<section class="hx-card hx-cal" aria-label="${MONTHS[m]}">
     <header>
+      <h2>${MONTHS[m]}${y !== t.getFullYear() ? ` ${y}` : ''}</h2>
+      <span>${plural(monthRuns, 'run')} · ${plural(pbDays, 'day')} with a record</span>
       <button type="button" class="hx-nav" data-month="-1" aria-label="Previous month">${ICON.left}</button>
-      <b>${MONTHS[m]}${y !== t.getFullYear() ? ` ${y}` : ''}</b>
       <button type="button" class="hx-nav" data-month="1" aria-label="Next month" ${monthShift >= 0 ? 'disabled' : ''}>${ICON.right}</button>
-      <span class="hx-kicker">${plural(monthRuns, 'run')}</span>
     </header>
-    <div class="hx-cal-week">${WEEKDAYS.map(w => `<span>${w[0]}</span>`).join('')}</div>
-    <div class="hx-cal-grid">${cells}</div>
-    <footer><span><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> more runs</span><span><i class="is-pb"></i> personal best</span></footer>
+    <div class="hx-cal-grid">${WEEKDAYS.map(w => `<span>${w}</span>`).join('')}${cells}</div>
+    <p class="hx-legend"><span>Lighter = more runs</span><span><i class="is-pb"></i>Personal best that day</span></p>
   </section>`;
 }
 
-// ---------------------------------------------------------------- run timeline
+// ---------------------------------------------------------------- most played
 
-function timeline(d, shown) {
-  let left = shown, html = '';
-  for (const day of d.days) {
-    if (left <= 0) break;
-    const rows = day.rows.slice(0, left); left -= rows.length;
-    html += `<div class="hx-tday"><b>${esc(day.main)}</b><span>${esc(day.sub)}</span><em>${plural(day.count, 'run')}${day.bests ? ` · <span class="hx-gold">${plural(day.bests, 'personal best')}</span>` : ''}</em></div>`;
-    for (const row of rows) {
-      const kind = row.verdict?.kind ?? 'none';
-      const stats = row.stats.map(s => `<span class="${s.died ? 'is-died' : ''}"><small>${esc(s.label)}</small><b>${esc(s.value)}<em>${esc(s.unit)}</em></b></span>`).join('');
-      const form = (row.form ?? []).map(b => `<i class="${b.self ? 'is-self' : ''} ${b.best ? 'is-best' : ''} ${b.empty ? 'is-empty' : ''}" style="height:${b.empty ? 6 : b.height}%"></i>`).join('');
-      html += `<article class="hx-trow is-${esc(kind)} ${row.id === d.activeId ? 'is-active' : ''}" data-run="${esc(row.id)}" tabindex="0">
-        <time>${esc(row.time)}</time><span class="hx-node"></span>
-        <div class="hx-ticket">
-          <div class="hx-tname"><b>${esc(row.name)}</b><small>${esc(row.sub)}</small></div>
-          <div class="hx-tstats">${stats}</div>
-          <div class="hx-form" title="${esc(row.formTitle)}">${form}<small>Last 5</small></div>
-          <div class="hx-tscore"><b>${esc(row.score.value)}<em>${esc(row.score.unit)}</em></b><small>${esc(row.note)}</small></div>
-          <div class="hx-tchip">${chip(row.verdict)}</div>
-          <button type="button" class="hx-del" data-del="${esc(row.id)}" title="Delete this record" aria-label="Delete this record">${ICON.trash}</button>
-        </div>
-      </article>`;
-    }
+function mostPlayed(d) {
+  const top = [...d.tiles].sort((a, b) => b.attempts - a.attempts || b.lastAt - a.lastAt).slice(0, 4);
+  if (!top.length) return '';
+  const rows = top.map(t => {
+    const trend = t.trend?.kind === 'need' ? `${plural(t.trend.need, 'more run')} for a trend` : t.trend?.text ?? '';
+    const spark = t.spark?.path ? `<svg class="hx-spark" viewBox="0 0 116 34" preserveAspectRatio="none" aria-hidden="true"><path d="${esc(t.spark.path)}"/>${t.spark.best ? `<circle cx="${t.spark.best.x}" cy="${t.spark.best.y}" r="3"/>` : ''}</svg>` : '<span class="hx-spark is-empty"></span>';
+    return `<button type="button" class="hx-mp" data-task="${esc(t.code)}">
+      <span class="hx-mp-name"><b>${esc(t.name)}</b><small>${esc(mapOf(t.sub) || t.sub)} · ${plural(t.attempts, 'run')}${trend ? ` · <span class="is-${esc(t.trend?.kind ?? 'flat')}">${esc(trend)}</span>` : ''}</small></span>
+      ${spark}
+      <span class="hx-mp-best"><small>Record</small><b>${esc(t.best?.value ?? '—')}${t.best?.unit ? `<em>${esc(t.best.unit)}</em>` : ''}</b></span>
+    </button>`;
+  }).join('');
+  return `<section class="hx-card hx-most" aria-label="Most played"><header><h2>Most played</h2><span>${plural(d.tiles.length, 'task')}</span></header>${rows}</section>`;
+}
+
+// ---------------------------------------------------------------- recent runs
+
+const FILTERS = [['all', 'All'], ['valorant', 'VALORANT training'], ['target', 'Target tasks'], ['pb', 'Personal bests']];
+const keep = (row, filter, query) => {
+  if (filter === 'pb' && row.verdict?.kind !== 'best') return false;
+  if (filter === 'target' && row.type !== 'ball') return false; // the game's target tasks are type "ball"
+  if (filter === 'valorant' && row.type === 'ball') return false;
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const text = `${row.name} ${row.sub}`.toLowerCase();
+  return words.every(w => text.includes(w));
+};
+
+function runList(d, st) {
+  const list = d.rows.filter(r => keep(r, st.filter, st.query));
+  const shown = list.slice(0, st.shown);
+  let html = '', day = '';
+  for (const row of shown) {
+    if (row.day !== day) { day = row.day; html += `<div class="hx-day">${esc(row.dayLabel)}</div>`; }
+    const kind = row.verdict?.kind ?? 'none';
+    const stats = row.stats.map(s => `<span class="hx-stat ${s.died ? 'is-died' : ''}"><small>${esc(s.label)}</small><b>${esc(s.value)}<em>${esc(s.unit)}</em></b></span>`).join('');
+    const form = (row.form ?? []).map(b => `<i class="${b.self ? 'is-self' : ''} ${b.best ? 'is-best' : ''} ${b.empty ? 'is-empty' : ''}" style="height:${b.empty ? 6 : b.height}%"></i>`).join('');
+    html += `<div class="hx-row is-${esc(kind)} ${row.id === d.picked?.id ? 'is-on' : ''}" role="option" aria-selected="${row.id === d.picked?.id}" data-pick="${esc(row.id)}" tabindex="0">
+      <time>${esc(row.time)}</time>
+      <span class="hx-map" style="${artOf(row.sub)}"><b>${esc(mapOf(row.sub) || 'Range')}</b></span>
+      <span class="hx-rname"><b>${esc(row.name)}</b><small>${esc(row.sub)}</small></span>
+      <span class="hx-stats">${stats}</span>
+      <span class="hx-form" title="${esc(row.formTitle)}">${form}</span>
+      <span class="hx-rscore"><b>${esc(row.score.value)}<em>${esc(row.score.unit)}</em></b>${row.note ? `<small>${esc(row.note)}</small>` : ''}</span>
+      <span class="hx-rchip">${chip(row.verdict)}</span>
+      <button type="button" class="hx-del" data-del="${esc(row.id)}" title="Delete this record" aria-label="Delete this record">${ICON.trash}</button>
+    </div>`;
   }
-  const more = shown < d.rows.length || d.hasMore;
-  const count = Math.min(shown, d.rows.length);
-  return `<section class="hx-runs">
-    <header class="hx-sec"><h3>Last ${count} runs</h3><span class="hx-kicker">All tasks, newest first · select a run to see every record for its task</span></header>
-    <div class="hx-timeline">${html || `<p class="hx-none">${d.loading ? 'Loading…' : 'No runs yet. Finish a run and it shows up here.'}</p>`}</div>
+  const more = st.shown < list.length || d.hasMore;
+  const empty = d.loading ? 'Loading…' : d.rows.length ? `No run matches.${d.hasMore ? ' Older runs are not loaded yet.' : ''}` : 'No runs yet. Finish a run and it shows up here.';
+  return `<section class="hx-runs" aria-label="Recent runs">
+    <header>
+      <h2>Recent runs</h2>
+      <div class="hx-filters" role="radiogroup" aria-label="Show">${FILTERS.map(([id, label]) => `<button type="button" role="radio" aria-checked="${st.filter === id}" class="${st.filter === id ? 'is-on' : ''}" data-filter="${id}">${label}</button>`).join('')}</div>
+      <input type="search" class="hx-search" placeholder="Search task or map" aria-label="Search task or map" value="${esc(st.query)}" spellcheck="false">
+    </header>
+    <div class="hx-list" role="listbox" aria-label="Runs">${html || `<p class="hx-none">${empty}</p>`}</div>
     ${more ? `<button type="button" class="hx-more" data-more ${d.loading ? 'disabled' : ''}>${d.loading ? 'Loading…' : `Show ${FEED_STEP} more`}</button>` : ''}
   </section>`;
-}
-
-// ---------------------------------------------------------------- tasks
-
-function taskCards(d) {
-  if (!d.tiles.length) return '';
-  const hp = hours();
-  const cards = [...d.tiles].sort((a, b) => b.lastAt - a.lastAt).map(t => {
-    const trend = t.trend?.kind === 'need' ? `${plural(t.trend.need, 'more run')} for a trend` : t.trend?.text ?? '';
-    const spark = t.spark?.path ? `<svg class="hx-spark" viewBox="0 0 116 34" preserveAspectRatio="none"><path d="${esc(t.spark.path)}"/>${t.spark.best ? `<circle cx="${t.spark.best.x}" cy="${t.spark.best.y}" r="3"/>` : ''}</svg>` : '<div class="hx-spark is-empty"></div>';
-    return `<article class="hx-task ${t.recentPb ? 'is-hot' : ''}" data-task="${esc(t.code)}" tabindex="0">
-      <div class="hx-tname"><b>${esc(t.name)}</b><small>${esc(t.sub)}</small></div>
-      <div class="hx-task-mid">${spark}<div class="hx-task-best"><small>${t.recentPb ? 'New best' : 'Best'}</small><b>${esc(t.best?.value ?? '—')}<em>${esc(t.best?.unit ?? '')}</em></b></div></div>
-      <div class="hx-task-foot"><span>${plural(t.attempts, 'run')}${hp?.codes?.[t.code] >= 60 ? ` · ${sayTime(hp.codes[t.code])}` : ''}</span><span class="is-${esc(t.trend?.kind ?? 'flat')}">${esc(trend)}</span></div>
-      ${t.type ? `<button type="button" class="hx-task-play" data-play="${esc(t.code)}" aria-label="Play ${esc(t.name)}">${ICON.play}</button>` : ''}
-    </article>`;
-  }).join('');
-  return `<section class="hx-tasks-sec"><header class="hx-sec"><h3>Your tasks</h3><span class="hx-kicker">${plural(d.tiles.length, 'task')}${hp?.total >= 60 ? ` · ${sayTime(hp.total)} trained in all` : ''} · select one for all its records</span></header><div class="hx-tasks">${cards}</div></section>`;
 }
 
 // ---------------------------------------------------------------- render + events
@@ -177,7 +209,6 @@ function taskCards(d) {
 const states = new WeakMap();
 
 function bind(el, st) {
-  const openRun = id => { st.activeId = id; st.data?.actions?.openRun?.(id); };
   el.addEventListener('click', event => {
     const a = st.data?.actions; if (!a) return;
     const t = event.target;
@@ -187,30 +218,41 @@ function bind(el, st) {
     if (del) { event.stopPropagation(); a.deleteRun?.(del.dataset.del); return; }
     const play = t.closest('[data-play]');
     if (play) { a.play?.(play.dataset.play); return; }
+    const filter = t.closest('[data-filter]');
+    if (filter) { st.filter = filter.dataset.filter; st.shown = FEED_STEP; draw(el, st); return; }
     if (t.closest('[data-more]')) {
       st.shown += FEED_STEP;
       if (st.shown > st.data.rows.length && st.data.hasMore) a.loadMore?.();
       draw(el, st); return;
     }
+    const rec = t.closest('[data-records]');
+    if (rec) { st.activeId = rec.dataset.records; a.openRun?.(rec.dataset.records); return; }
     const task = t.closest('[data-task]');
     if (task) { a.openTask?.(task.dataset.task); return; }
-    const run = t.closest('[data-run]');
-    if (run) openRun(run.dataset.run);
+    const pick = t.closest('[data-pick]');
+    if (pick) { st.picked = pick.dataset.pick; draw(el, st); }
   });
   el.addEventListener('keydown', event => {
-    if (event.key !== 'Enter' || event.target.closest?.('button')) return;
-    const run = event.target.closest?.('[data-run]'), task = event.target.closest?.('[data-task]');
-    if (run) openRun(run.dataset.run);
-    else if (task) st.data?.actions?.openTask?.(task.dataset.task);
+    if (event.key !== 'Enter' || event.target.closest?.('button, input')) return;
+    const pick = event.target.closest?.('[data-pick]');
+    if (pick) { st.picked = pick.dataset.pick; draw(el, st); el.querySelector(`[data-pick="${CSS.escape(st.picked)}"]`)?.focus(); }
+  });
+  el.addEventListener('input', event => {
+    if (!event.target.classList?.contains('hx-search')) return;
+    st.query = event.target.value; st.shown = FEED_STEP;
+    const caret = event.target.selectionStart;
+    draw(el, st);
+    const field = el.querySelector('.hx-search'); field.focus(); field.setSelectionRange(caret, caret);
   });
 }
 
 function draw(el, st) {
-  const d = { ...st.data, activeId: st.activeId };
+  const d = { ...st.data };
+  d.picked = d.rows.find(r => r.id === st.picked) || d.rows.find(r => r.id === d.latest?.row?.id) || d.rows[0] || null;
   el.innerHTML = `<div class="hx ${st.drawn ? '' : 'is-entering'}">
-    <div class="hx-top">${latestCard(d)}${weekCard(d)}${calendarCard(d, st.month)}</div>
-    ${timeline(d, st.shown)}
-    ${taskCards(d)}
+    ${pickedCard(d)}${weekCard(d)}
+    ${runList(d, st)}
+    <aside class="hx-side">${calendarCard(d, st.month)}${mostPlayed(d)}</aside>
   </div>`;
   st.drawn = true;
 }
@@ -218,14 +260,19 @@ function draw(el, st) {
 function render(el, input) {
   if (!el) return;
   let st = states.get(el);
-  if (!st) { st = { shown: FEED_STEP, drawn: false, activeId: '', month: 0 }; states.set(el, st); bind(el, st); ensureStyle(); }
+  if (!st) { st = { shown: FEED_STEP, drawn: false, activeId: '', month: 0, picked: '', filter: 'all', query: '' }; states.set(el, st); bind(el, st); ensureStyle(); }
   const days = input.days ?? [];
   st.data = {
-    ...input, days, rows: days.flatMap(day => day.rows), tiles: input.tiles ?? [],
+    ...input, days, tiles: input.tiles ?? [],
+    // each run knows its day, for the day headers and the picked run's "Today 18:16"
+    rows: days.flatMap(day => day.rows.map(r => ({ ...r, day: day.main + day.sub, dayLabel: `${day.main}${day.sub ? ` · ${day.sub}` : ''}`, when: `${day.main} ${r.time}` }))),
     dayMap: new Map((input.overviewDays ?? []).map(x => [x.day, x])),
   };
   if (!input.drawerOpen) st.activeId = '';
+  const focused = el.contains(document.activeElement) && document.activeElement.classList.contains('hx-search');
   draw(el, st);
+  if (focused) el.querySelector('.hx-search')?.focus();
+  askMaps(() => st.data && draw(el, st));
 }
 
 let styled = false;
