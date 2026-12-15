@@ -4648,3 +4648,9 @@ html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-s
 html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-clear:hover { background: var(--es-red) !important; color: #fff !important; }
 html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-notice { margin: 0 0 14px !important; padding: 10px 14px !important; border: 0 !important; border-left: 3px solid var(--es-red) !important; border-radius: 0 !important; background: rgba(255, 70, 85, .08) !important; font: 400 14px/1.4 var(--es-head) !important; color: #f4f5f7 !important; }
 html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-head { background: none !important; border-radius: 0 !important; padding-left: 0 !important; padding-right: 0 !important; } /* the game gives it a grey rounded box */
+/* Controls: an older rule gives this list a boxed panel (and wins on specificity); same plain background as the other categories */
+html[data-aim-local]:not(#es) body :is(.st-view .st-main.is-wide > .st-list, .hall-dialog .sd[data-tab="controls"] .sd-main.is-wide > .sd-list) { margin: 0 !important; background: none !important; box-shadow: none !important; }
+/* the key help: words keep their spaces, Restore defaults clear of the close button */
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-head p { display: block !important; }
+html[data-aim-local]:not(#es) body :is(.st-view, .hall-dialog.is-settings) .kb-head p > :not(:first-child) { margin-left: .3em; }
+html[data-aim-local]:not(#es) body .hall-dialog.is-settings .kb-head { padding-right: 44px !important; }
