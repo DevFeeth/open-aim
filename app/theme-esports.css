@@ -3317,7 +3317,7 @@ html[data-aim-local]:not(#es) body .hall-dialog .aim-match-crosshair-lab canvas 
 html[data-aim-local]:not(#es) body .hall-dialog .sd[data-tab="crosshair"] .hall-crosshair-code { margin-top: 0 !important; }
 
 /* da-v2-collection (DA v2 board 11, 15 Dec 2026): Collection (collection.js), lobby tab and pause-menu window.
-   Loadout rail | the picked skin big | the weapon's skins as a grid. Plain images only: no blur, no 3D, no animation loop.
+   Loadout rail | the picked skin big | the weapon's skins as a grid. Plain images only: no blur, no 3D; the one loop is the skin's float (transform only).
    Old skin rows in Settings > Visuals are hidden; a note there points to Collection. */
 .es-col {
   position: fixed; left: 0; right: 0; top: var(--es-top); bottom: 48px; z-index: 40;
@@ -3356,6 +3356,10 @@ html[data-aim-local]:not(#es) body :is(.es-col button, .es-col-note-open) { bord
 .es-col-streak { position: absolute; left: -40px; right: -40px; top: 41%; height: 60px; background: linear-gradient(90deg, rgba(255,70,85,0), rgba(255,70,85,.16), rgba(255,70,85,0)); transform: skewY(-3deg); pointer-events: none; }
 .es-col-pic { position: relative; flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 6% 9% 0; }
 .es-col-hero { width: 100%; max-width: 780px; height: 100%; max-height: 380px; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)); }
+/* the skin floats gently, as on the board (transform only: no layout or repaint of the page) */
+@keyframes es-col-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(-1deg); } }
+.es-col-hero { animation: es-col-float 6s ease-in-out infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .es-col-hero { animation: none; } }
 .es-col-info { position: relative; flex: none; display: flex; flex-direction: column; gap: 14px; padding: 20px 56px 40px; }
 .es-col-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .es-col-meta { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border: 1px solid var(--es-tier); font: 700 15px/1 var(--es-head); font-stretch: 75%; letter-spacing: .1em; text-transform: uppercase; color: var(--es-tier); }
