@@ -9,45 +9,75 @@
   const STYLE = `
 .tw-root{position:relative;grid-column:1/-1;min-height:calc(100vh - 140px);width:100%;color:#f4f5f7;font:14px "Segoe UI",sans-serif}
 .tw-root *{box-sizing:border-box}
-.tw-page{padding:26px 32px 30px;display:flex;flex-direction:column;gap:18px;min-height:inherit}
-.tw-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.tw-kicker{font:700 11px var(--es-head,"Bahnschrift");letter-spacing:.14em;text-transform:uppercase;color:#9aa1ae}
-.tw-title{margin:4px 0 0;font:900 38px/1 var(--es-head,"Bahnschrift");letter-spacing:.02em;text-transform:uppercase;color:#fff}
-.tw-chips{display:inline-flex;border:1px solid #343b4a}
-.tw-chips button{all:unset;cursor:pointer;padding:8px 16px;font:700 12px var(--es-head,"Bahnschrift");letter-spacing:.1em;text-transform:uppercase;color:#9aa1ae}
-.tw-chips button:hover{color:#fff}.tw-chips button[aria-pressed="true"]{background:#ff4655;color:#fff}
-.tw-chips button i{font-style:normal;opacity:.6;margin-left:5px}
+.tw-page{display:grid;grid-template-columns:minmax(0,1fr) clamp(460px,35.4%,680px);min-height:inherit;height:calc(100vh - var(--es-top,72px) - 48px)}
+.tw-lbl{font:700 13px/1 var(--es-head,"Bahnschrift");font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;color:#9aa1ae;white-space:nowrap}
+.tw-none{display:flex;align-items:center;padding:0 18px;min-height:64px;border:1px dashed #ffffff2e;font-size:17px;color:#c9ced6}
 .tw-note{display:flex;gap:14px;align-items:center;color:#d6d9df;margin:0}
 .tw-note button,.tw-link{all:unset;cursor:pointer;color:#ff6b77;font-weight:600}
-.tw-grid{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(620px,1fr));grid-auto-rows:minmax(330px,1fr);gap:18px}
-.tw-card{position:relative;display:grid;grid-template-columns:minmax(0,46%) 1fr;background:#10131a;border:1px solid #272d39;cursor:pointer;overflow:hidden;transition:border-color .15s,transform .15s}
-.tw-card:hover{border-color:#4a5263}.tw-card.is-on{border-color:#ff4655;box-shadow:0 0 0 1px #ff4655 inset}
-.tw-pv{position:relative;min-height:220px;background:#0c0f14;overflow:hidden}
-.tw-pv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.tw-pv .tw-tag{position:absolute;left:12px;top:12px}
-.tw-pv .tw-len{position:absolute;right:12px;bottom:12px;font:800 12px var(--es-head,"Bahnschrift");letter-spacing:.06em;background:#000a;color:#fff;padding:3px 8px}
-.tw-pv .tw-custom{position:absolute;left:12px;bottom:12px;font:800 11px var(--es-head,"Bahnschrift");letter-spacing:.1em;text-transform:uppercase;background:#ffd23d;color:#111;padding:3px 8px}
-.tw-tag{display:inline-block;font:700 11px var(--es-head,"Bahnschrift");letter-spacing:.08em;text-transform:uppercase;color:#ff6b77;background:#140a0ccc;border:1px solid #ff465544;padding:3px 8px}
-.tw-body{padding:20px 22px 18px;display:flex;flex-direction:column;min-width:0}
-.tw-name{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.tw-name h2{margin:0;font:900 26px/1.05 var(--es-head,"Bahnschrift");letter-spacing:.02em;text-transform:uppercase;color:#fff}
-.tw-fav{all:unset;cursor:pointer;color:#6b7280;padding:2px}.tw-fav:hover{color:#fff}.tw-fav.is-on{color:#ff4655}
-.tw-fav svg{width:20px;height:20px;display:block}
-.tw-desc{color:#9aa1ae;line-height:1.5;margin:8px 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.tw-stats{display:flex;gap:26px;margin-bottom:6px}
-.tw-stats div{display:flex;flex-direction:column;gap:2px}
-.tw-stats span{font:700 10px var(--es-head,"Bahnschrift");letter-spacing:.14em;text-transform:uppercase;color:#9aa1ae}
-.tw-stats b{font:800 26px/1 var(--es-head,"Bahnschrift");font-variant-numeric:tabular-nums;color:#fff}.tw-stats b.is-none{color:#4b5160}
-.tw-trend{flex:1;min-height:56px;display:flex;align-items:center}
-.tw-trend svg{width:100%;height:64px;overflow:visible}
-.tw-trend p{margin:0;width:100%;text-align:center;color:#6b7280;font-size:12px}
-.tw-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+/* left: the picked task */
+.tw-hero{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:0 56px 32px;background:radial-gradient(ellipse 900px 420px at 50% 22%,#1e2430 0,#0b0d11 75%)}
+.tw-hero::before{content:"";position:absolute;left:-400px;right:-400px;top:300px;height:520px;transform-origin:50% 0;transform:perspective(500px) rotateX(64deg);background-image:linear-gradient(#ffffff17 2px,transparent 2px),linear-gradient(90deg,#ffffff17 2px,transparent 2px);background-size:120px 120px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.tw-hero>*{position:relative}
+.tw-stagebox{flex:1 1 auto;min-height:220px;max-height:370px;width:min(760px,100%);aspect-ratio:760/370;align-self:center;margin-top:36px;background:linear-gradient(180deg,#ffffff0d,#ffffff05);border:1px solid #ffffff1a}
+.tw-stagebox canvas{display:block;width:100%;height:100%}
+.tw-hero-id{display:flex;flex-direction:column;gap:12px;margin-top:-28px;padding-top:28px;background:linear-gradient(0deg,#0b0d11 60%,transparent)}
+.tw-eyebrow{display:flex;align-items:center;gap:12px;min-height:26px}
+.tw-eyebrow span{font:700 16px/1 var(--es-head,"Bahnschrift");font-stretch:75%;letter-spacing:.16em;text-transform:uppercase;color:#ff4655}
+.tw-eyebrow em{font:700 14px/24px var(--es-head,"Bahnschrift");font-stretch:75%;font-style:normal;letter-spacing:.08em;text-transform:uppercase;padding:0 10px;border:1px solid #ffffff80}
+.tw-hero h1{margin:0;font:700 clamp(52px,4.2vw,80px)/.9 var(--es-head,"Bahnschrift");font-stretch:75%;text-transform:uppercase;color:#f4f5f7}
+.tw-hero-id p{margin:0;max-width:720px;font-size:20px;line-height:1.45;color:#d6d9df}
+.tw-hero-low{display:grid;grid-template-columns:minmax(0,1fr) 330px 300px;gap:28px;margin-top:24px;min-height:200px}
+.tw-perf{display:flex;flex-direction:column;gap:14px;min-width:0}
+.tw-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tw-nums>div{padding:12px 14px;background:#ffffff0d;display:flex;flex-direction:column;gap:4px}
+.tw-nums>div.is-best{background:#f5c45114;border-left:3px solid #f5c451}
+.tw-nums b{font:700 36px/1.1 var(--es-head,"Bahnschrift");font-stretch:75%;font-variant-numeric:tabular-nums;color:#f4f5f7}
+.tw-nums .is-best b{color:#f5c451}.tw-nums b.is-none{color:#5b6270}
+.tw-trend{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}
+.tw-bars{flex:1;min-height:60px;display:flex;align-items:flex-end;gap:6px}
+.tw-bars i{flex:1;max-width:48px;background:#ffffff47}
+.tw-bars i.is-last{background:#f4f5f7}.tw-bars i.is-pb{background:#f5c451}
+.tw-set{display:flex;flex-direction:column;gap:6px}
+.tw-set>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid #ffffff14}
+.tw-set>div span{font-size:17px;color:#c9ced6}
+.tw-set>div b{font:700 22px/1 var(--es-head,"Bahnschrift");font-stretch:75%;white-space:nowrap}
+.tw-tunebtn{all:unset;cursor:pointer;margin-top:8px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #ffffff59;background:#ffffff0a;color:#f4f5f7;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);font:700 18px/1 var(--es-head,"Bahnschrift");font-stretch:75%;text-transform:uppercase}
+.tw-tunebtn:hover{background:#ffffff17}.tw-tunebtn[aria-disabled="true"]{opacity:.45;cursor:default}
+.tw-go{display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.tw-favbtn{all:unset;cursor:pointer;align-self:flex-end;font:700 17px/1 var(--es-head,"Bahnschrift");font-stretch:75%;text-transform:uppercase;color:#c9ced6}
+.tw-favbtn:hover{color:#f4f5f7}.tw-favbtn.is-on{color:#ff4655}
+.tw-play{all:unset;cursor:pointer;height:76px;display:flex;align-items:center;justify-content:center;background:#ff4655;color:#f4f5f7;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);font:700 32px/1 var(--es-head,"Bahnschrift");font-stretch:75%;letter-spacing:.06em;text-transform:uppercase}
+.tw-play:hover{background:#ff6b77}.tw-play[aria-disabled="true"]{opacity:.45;cursor:default}
+.tw-go>span{text-align:right;font-size:15px;color:#9aa1ae}
+.tw-hero :is(button,[data-act]):focus-visible,.tw-item:focus-visible,.tw-chips button:focus-visible{outline:2px solid #f4f5f7;outline-offset:2px}
+/* right: every task */
+.tw-aside{min-width:0;min-height:0;display:flex;flex-direction:column;gap:16px;padding:32px 40px 28px;background:#11141a;border-left:1px solid #ffffff14}
+.tw-aside-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.tw-aside-head h2{margin:0;font:700 34px/1 var(--es-head,"Bahnschrift");font-stretch:75%;text-transform:uppercase;color:#f4f5f7;white-space:nowrap}
+.tw-aside-head span{font-size:16px;color:#9aa1ae;white-space:nowrap}
+.tw-chips{display:flex;flex-wrap:wrap;gap:6px}
+.tw-chips button{all:unset;cursor:pointer;height:34px;padding:0 14px;display:inline-flex;align-items:center;gap:5px;background:#ffffff12;color:#c9ced6;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);font:700 16px/1 var(--es-head,"Bahnschrift");font-stretch:75%;text-transform:uppercase}
+.tw-chips button:hover{color:#f4f5f7}.tw-chips button.is-on{background:#f4f5f7;color:#0b0d11}
+.tw-chips button i{font-style:normal;opacity:.6}
+.tw-list{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;display:flex;flex-direction:column;gap:8px;padding-left:12px;margin-left:-12px}
+.tw-item{all:unset;cursor:pointer;position:relative;flex:none;display:flex;gap:16px;align-items:center;padding:10px 14px 10px 12px;border-left:5px solid transparent;background:#ffffff08;color:#f4f5f7;transition:transform .15s}
+.tw-item:hover{background:#ffffff0d}
+.tw-item.is-on{border-left-color:#ff4655;background:#ff46551a;transform:translateX(-12px)}
+.tw-thumb{flex:none;width:168px;height:96px;background:#0b0d11;border:1px solid #ffffff1a}
+.tw-thumb canvas{display:block;width:100%;height:100%}
+.tw-item-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.tw-item-txt b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:700 23px/1.05 var(--es-head,"Bahnschrift");font-stretch:75%;text-transform:uppercase}
+.tw-item-txt small{font-size:15px;color:#9aa1ae}
+.tw-item-txt em{font-style:normal;font-size:16px;color:#c9ced6}.tw-item-txt em.is-best{color:#f5c451}
+.tw-star{font-style:normal;font-size:18px;color:transparent}.tw-star.is-on{color:#ff4655}
+.tw-tip{margin:0;padding:14px 16px;border:1px dashed #ffffff2e;font-size:16px;line-height:1.45;color:#c9ced6}
+.tw-tip b{color:#f4f5f7}
+@media (max-width:1500px){.tw-hero{padding:0 32px 24px}.tw-hero-low{grid-template-columns:minmax(0,1fr) 260px 220px;gap:20px}.tw-thumb{width:128px;height:72px}}
 .tw-root .tw-btn{text-transform:uppercase!important}
 .tw-btn{all:unset;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;font:800 14px var(--es-head,"Bahnschrift");letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#ff4655;padding:11px 30px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:filter .15s}
 .tw-btn:hover{filter:brightness(1.12)}.tw-btn.is-ghost{background:#1e232d;color:#d6d9df;padding:11px 18px}.tw-btn.is-ghost:hover{background:#2a303c;color:#fff}
 .tw-btn:disabled,.tw-btn[aria-disabled="true"]{opacity:.45;cursor:default}
 .tw-btn svg{width:13px;height:13px}
-.tw-empty{grid-column:1/-1;display:grid;place-items:center;color:#9aa1ae;min-height:240px}
 /* Tune screen */
 .tw-tune{position:fixed;left:0;right:0;top:var(--tw-top,64px);bottom:var(--tw-bottom,50px);z-index:900;display:grid;grid-template-columns:minmax(0,1fr) 520px;background:#090b0f}
 .tw-stage{position:relative;display:flex;flex-direction:column;padding:24px 30px 20px;min-width:0;min-height:0;overflow:hidden}
@@ -100,7 +130,7 @@
 .tw-help{color:#6b7280;font-size:12px;line-height:1.5;margin:14px 0 0}
 .tw-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 26px;border-top:1px solid #272d39}
 .tw-foot span{color:#9aa1ae;font-size:13px}.tw-foot div{display:flex;gap:10px}
-@media (max-width:1300px){.tw-grid{grid-template-columns:1fr}.tw-tune{grid-template-columns:1fr 440px}.tw-rows{grid-template-columns:1fr}}
+@media (max-width:1300px){.tw-tune{grid-template-columns:1fr 440px}.tw-rows{grid-template-columns:1fr}}
 `;
 
   const ICON = {
@@ -111,7 +141,7 @@
   };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const num = (n) => (n == null ? "—" : Math.round(n).toLocaleString("en-US"));
-  const FAV = "__fav";
+  const FAV = "__fav", MINE = "__mine";
 
   // In-round Parameters window: same Tune layout, as a centred box over the round.
   const MODAL_STYLE = `
@@ -413,42 +443,84 @@
     return !!t && t.rows.some((r) => t.values[r.key] != null && Math.abs(t.values[r.key] - r.def) > 1e-9);
   }
   function visibleItems() {
-    return state.items.filter((it) => it.match && (filter === "all" || (filter === FAV ? state.favorites.includes(it.shareCode) : it.facts?.skill === filter)));
+    return state.items.filter((it) => it.match && (filter === "all" || (filter === FAV ? state.favorites.includes(it.shareCode) : filter === MINE ? it.doc === "ready" && isCustom(it.shareCode) : it.facts?.skill === filter)));
+  }
+  // da-v2-targets (DA v2 board 10, 15 Dec 2026): the picked task big on the left (its own preview, best, trend,
+  // settings, Play), every task as a row on the right with filters.
+  function bars(scores) {
+    if (!scores.length) return `<div class="tw-none">Not played yet. Your first run sets the record to beat.</div>`;
+    const last = scores.slice(-10), best = Math.max(...scores), lo = Math.min(...last) * .8, hi = Math.max(...last);
+    const pb = last.lastIndexOf(best);
+    return `<span class="tw-lbl">Last ${last.length} run${last.length === 1 ? "" : "s"} · gold = record</span>
+      <div class="tw-bars" aria-label="Scores of the last ${last.length} runs">${last.map((v, i) => `<i class="${i === pb ? "is-pb" : i === last.length - 1 ? "is-last" : ""}" style="height:${Math.round(20 + 80 * (v - lo) / (hi - lo || 1))}%" title="${num(v)}"></i>`).join("")}</div>`;
+  }
+  function settingsOf(code) {
+    const tn = api.tunables(code);
+    if (!tn) return [];
+    return tn.rows.slice(0, 4).map((r) => { const v = tn.values[r.key] ?? r.def; return [api.label(r), api.format(r, v) + (r.unit || "")]; });
+  }
+  function picked(items) {
+    return items.find((it) => it.shareCode === state.selected) || state.items.find((it) => it.shareCode === state.selected) || items[0] || null;
+  }
+  function hero(it) {
+    if (!it) return `<section class="tw-hero is-empty"><div class="tw-none">Pick a task on the right.</div></section>`;
+    const f = it.facts, fav = state.favorites.includes(it.shareCode), custom = it.doc === "ready" && isCustom(it.shareCode);
+    const facts = it.doc === "ready" ? settingsOf(it.shareCode) : [];
+    return `<section class="tw-hero" data-code="${esc(it.shareCode)}" aria-label="Selected task">
+      <div class="tw-stagebox"><canvas data-pv="${esc(it.shareCode)}" data-big></canvas></div>
+      <div class="tw-hero-id">
+        <div class="tw-eyebrow">${f ? `<span>${esc(f.skill)} · ${esc(f.form)} · ${esc(f.length)}</span>` : ""}${custom ? `<em>Your version</em>` : ""}</div>
+        <h1>${esc(it.name)}</h1>
+        <p>${esc(it.description || f?.summary || "")}</p>
+      </div>
+      <div class="tw-hero-low">
+        <div class="tw-perf">
+          <div class="tw-nums"><div class="is-best"><span class="tw-lbl">Best</span><b class="${it.best == null ? "is-none" : ""}">${num(it.best)}</b></div>
+            <div><span class="tw-lbl">Accuracy</span><b>${it.accuracy == null ? "—" : Math.round(it.accuracy) + "%"}</b></div>
+            <div><span class="tw-lbl">Runs</span><b>${it.attempts}</b></div></div>
+          <div class="tw-trend">${bars(it.scores)}</div>
+        </div>
+        <div class="tw-set"><span class="tw-lbl">Settings, as seen on screen</span>
+          ${facts.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}
+          <button type="button" class="tw-tunebtn" data-act="tune" ${it.doc === "ready" ? "" : 'aria-disabled="true"'}>Tune these settings ›</button></div>
+        <div class="tw-go">
+          <button type="button" class="tw-favbtn${fav ? " is-on" : ""}" data-act="fav" aria-pressed="${fav}">${fav ? "★" : "☆"} Favorite</button>
+          <button type="button" class="tw-play" data-act="play" ${state.paused ? 'aria-disabled="true"' : ""}>Play${f?.length ? ` · ${esc(f.length)}` : ""}</button>
+          <span>or press Enter</span>
+        </div>
+      </div>
+    </section>`;
+  }
+  function row(it, on) {
+    const f = it.facts, fav = state.favorites.includes(it.shareCode), custom = it.doc === "ready" && isCustom(it.shareCode);
+    return `<button type="button" role="option" aria-selected="${on}" class="tw-item${on ? " is-on" : ""}" data-code="${esc(it.shareCode)}">
+      <span class="tw-thumb"><canvas data-pv="${esc(it.shareCode)}"></canvas></span>
+      <span class="tw-item-txt"><b>${esc(it.name)}</b><small>${f ? `${esc(f.skill)} · ${esc(f.form)} · ${esc(f.length)}` : ""}${custom ? " · your version" : ""}</small>
+        <em class="${it.best == null ? "" : "is-best"}">${it.best == null ? "New · not played yet" : `Best ${num(it.best)} · ${it.attempts} run${it.attempts === 1 ? "" : "s"}`}</em></span>
+      <i class="tw-star${fav ? " is-on" : ""}" aria-label="${fav ? "Favorite" : ""}">★</i>
+    </button>`;
   }
   function renderList() {
     const skills = [...new Set(state.items.map((it) => it.facts?.skill).filter(Boolean))];
-    if (filter !== "all" && filter !== FAV && !skills.includes(filter)) filter = "all";
-    const chip = (key, label, n) => `<button type="button" data-filter="${esc(key)}" aria-pressed="${filter === key}">${esc(label)}${n != null ? `<i>${n}</i>` : ""}</button>`;
+    if (filter !== "all" && filter !== FAV && filter !== MINE && !skills.includes(filter)) filter = "all";
+    const chip = (key, label, n) => `<button type="button" role="radio" data-filter="${esc(key)}" aria-checked="${filter === key}" class="${filter === key ? "is-on" : ""}">${esc(label)}${n != null ? ` <i>${n}</i>` : ""}</button>`;
     const items = visibleItems(), q = state.query.trim();
-    let body;
-    if (state.status === "loading") body = `<div class="tw-empty">Loading target tasks…</div>`;
-    else if (state.status === "error") body = `<div class="tw-empty"><p class="tw-note">Could not load target tasks. <button type="button" data-act="retry">Try again</button></p></div>`;
-    else if (!items.length) body = `<div class="tw-empty">${q ? "No matching target tasks." : filter === FAV ? "No favorites yet: click the bookmark on a task." : "No target tasks yet."}</div>`;
-    else body = items.map(card).join("");
+    const mine = state.items.filter((it) => it.doc === "ready" && isCustom(it.shareCode)).length;
+    let list;
+    if (state.status === "loading") list = `<div class="tw-none">Loading target tasks…</div>`;
+    else if (state.status === "error") list = `<p class="tw-note">Could not load target tasks. <button type="button" data-act="retry">Try again</button></p>`;
+    else if (!items.length) list = `<div class="tw-none">${q ? "No matching target tasks." : filter === FAV ? "No favorites yet: pick a task and press Favorite." : filter === MINE ? "No tuned task yet." : "No target tasks yet."}</div>`;
+    else { const cur = picked(items); list = items.map((it) => row(it, it === cur)).join(""); }
     root.innerHTML = `<div class="tw-page">
-      <div class="tw-head"><div><div class="tw-kicker">Train the basics · precision, reactions, tracking</div><h1 class="tw-title">Target Workshop</h1></div>
-        <div class="tw-chips" role="group" aria-label="Filter">${chip("all", "All", state.items.length)}${skills.map((s) => chip(s, s, state.items.filter((it) => it.facts?.skill === s).length)).join("")}${chip(FAV, "Favorites", state.favorites.filter((c) => state.items.some((it) => it.shareCode === c)).length)}</div></div>
-      ${q ? `<p class="tw-note">Search "${esc(q)}" · ${items.length} tasks <button type="button" data-act="clear">Clear search</button></p>` : ""}
-      <div class="tw-grid">${body}</div></div>`;
+      ${hero(state.status === "ready" || state.items.length ? picked(items) : null)}
+      <aside class="tw-aside" aria-label="Tasks">
+        <div class="tw-aside-head"><h2>Target workshop</h2><span>Aim basics, no map</span></div>
+        <div class="tw-chips" role="radiogroup" aria-label="Filter">${chip("all", "All", state.items.length)}${skills.map((s) => chip(s, s, state.items.filter((it) => it.facts?.skill === s).length)).join("")}${chip(MINE, "Yours", mine)}${chip(FAV, "Favorites", state.favorites.filter((c) => state.items.some((it) => it.shareCode === c)).length)}</div>
+        ${q ? `<p class="tw-note">Search "${esc(q)}" · ${items.length} tasks <button type="button" data-act="clear">Clear search</button></p>` : ""}
+        <div class="tw-list" role="listbox" aria-label="Tasks">${list}</div>
+        <p class="tw-tip">Make it yours: open <b>Tune</b> on any task, change the size or spacing, then <b>Save &amp; play</b>. Your version shows up here.</p>
+      </aside></div>`;
     queueDraw();
-  }
-  function card(it) {
-    const f = it.facts, fav = state.favorites.includes(it.shareCode);
-    const custom = it.doc === "ready" && isCustom(it.shareCode);
-    return `<article class="tw-card${it.shareCode === state.selected ? " is-on" : ""}" data-code="${esc(it.shareCode)}" tabindex="0" aria-label="${esc(it.name)}">
-      <div class="tw-pv"><canvas data-pv="${esc(it.shareCode)}"></canvas>
-        ${f ? `<span class="tw-tag">${esc(f.skill)} / ${esc(f.form)}</span><span class="tw-len">${esc(f.length)}</span>` : ""}
-        ${custom ? `<span class="tw-custom" title="You changed this drill's settings">Tuned</span>` : ""}</div>
-      <div class="tw-body">
-        <div class="tw-name"><h2>${esc(it.name)}</h2><button type="button" class="tw-fav${fav ? " is-on" : ""}" data-act="fav" title="${fav ? "Remove from favorites" : "Add to favorites"}" aria-pressed="${fav}">${fav ? ICON.markOn : ICON.mark}</button></div>
-        <p class="tw-desc">${esc(it.description || f?.summary || "")}</p>
-        <div class="tw-stats"><div><span>Best</span><b class="${it.best == null ? "is-none" : ""}">${num(it.best)}</b></div>
-          <div><span>Accuracy</span><b class="${it.accuracy == null ? "is-none" : ""}">${it.accuracy == null ? "—" : Math.round(it.accuracy) + "%"}</b></div>
-          <div><span>Runs</span><b>${it.attempts}</b></div></div>
-        <div class="tw-trend">${sparkline(it.scores)}</div>
-        <div class="tw-actions"><button type="button" class="tw-btn is-ghost" data-act="tune" ${it.doc === "ready" ? "" : 'aria-disabled="true"'}>${ICON.tune} Tune</button>
-          <button type="button" class="tw-btn" data-act="play" ${state.paused ? 'aria-disabled="true"' : ""}>${ICON.play} Play</button></div>
-      </div></article>`;
   }
   function queueDraw() {
     if (drawQueued) return;
@@ -510,7 +582,10 @@
   }
   function onKey(e) {
     if (tune || !root?.isConnected) return;
-    if (e.key === "Enter" && e.target.classList?.contains("tw-card") && root.contains(e.target)) api.play(e.target.dataset.code);
+    if (e.key !== "Enter" || e.repeat || state.paused) return;
+    const t = e.target, free = t === document.body || (t.closest?.(".tw-item") && root.contains(t));
+    const code = root.querySelector(".tw-hero[data-code]")?.dataset.code;
+    if (free && code && root.offsetParent !== null) { e.preventDefault(); api.play(code); }
   }
 
   // ---- lifecycle ----------------------------------------------------------------------------
