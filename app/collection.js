@@ -316,7 +316,7 @@
     if (!game || busy || previous === id) return;
     busy = true;
     page.inert = true;
-    const status = page.querySelector(".es-col-head p");
+    const status = page.querySelector(".es-col-say");
     status.textContent = "Loading skin…";
     try {
       equip(w, id);
@@ -324,7 +324,7 @@
       if (!ok) throw new Error("Round changed during skin selection");
       if (dialog === pauseDialog) {
         render();
-        page.querySelector(".es-col-head p").textContent =
+        page.querySelector(".es-col-say").textContent =
           w.skins.find(s => s.id === id).name + " equipped · Resume to play";
       }
     } catch (error) {
@@ -361,89 +361,64 @@
     return out;
   }
 
-  function enableDragScroll(row) {
-    let drag = null;
-    let suppressClick = false;
-
-    row.addEventListener("pointerdown", (event) => {
-      suppressClick = false;
-      if (!event.isPrimary || event.pointerType === "touch" || event.button !== 0 ||
-          row.scrollWidth <= row.clientWidth) return;
-      drag = { pointerId: event.pointerId, startX: event.clientX, scrollLeft: row.scrollLeft };
-    });
-    row.addEventListener("pointermove", (event) => {
-      if (drag?.pointerId !== event.pointerId) return;
-      const distance = event.clientX - drag.startX;
-      if (!suppressClick) {
-        if (Math.abs(distance) < 6) return;
-        suppressClick = true;
-        row.setPointerCapture(event.pointerId);
-        row.classList.add("is-dragging");
-      }
-      row.scrollLeft = drag.scrollLeft - distance;
-    });
-
-    function stopDrag(event) {
-      if (drag?.pointerId !== event.pointerId) return;
-      drag = null;
-      row.classList.remove("is-dragging");
-    }
-    row.addEventListener("pointerup", stopDrag);
-    row.addEventListener("pointercancel", stopDrag);
-    row.addEventListener("lostpointercapture", stopDrag);
-    row.addEventListener("pointerleave", (event) => {
-      if (!suppressClick) stopDrag(event);
-    });
-    row.addEventListener("click", (event) => {
-      if (suppressClick && event.detail > 0) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-    }, true);
-  }
-
+  // da-v2-collection (DA v2 board 11): your loadout on the left, the picked skin big in the middle, the weapon's skins
+  // as a grid on the right. Same picker in the lobby tab and in the pause menu window.
   function render() {
     if (!page) return;
     const w = WEAPONS.find((x) => x.id === state.weapon);
     const previousRow = page.querySelector(".es-col-row");
-    const scrollLeft = previousRow?.dataset.weapon === w.id ? previousRow.scrollLeft : 0;
+    const scrollTop = previousRow?.dataset.weapon === (filtering() ? "*" : w.id) ? previousRow.scrollTop : 0;
     const on = equipped(w);
     const cur = w.skins.find((s) => s.id === state.preview) || w.skins.find((s) => s.id === on);
     state.preview = cur.id;
     const fam = cur.family ? w.skins.filter((s) => s.family === cur.family) : [];
     const levelVariants = cur.level ? fam.filter(s => s.chroma === cur.chroma) : [];
     const swatches = cur.level ? fam.filter(s => s.level === cur.level) : fam;
-    const isOn = cur.id === on;
-    const items = filtering() ? WEAPONS.flatMap(x => tiles(x).filter(g => matches(x, g)).map(group => ({ x, group }))) : tiles(w).map(group => ({ x: w, group }));
-    const tierButtons = info ? Object.entries(info.tiers).map(([key, t]) => `<button type="button" class="es-col-chip${state.tiers.has(key) ? " is-on" : ""}" data-tier="${key}" aria-pressed="${state.tiers.has(key)}" title="${t.name}" style="--es-tier:${t.color}"><img alt="${t.name}" src="${t.icon}"></button>`).join("") : "";
+    const isOn = cur.id === on, onSkin = w.skins.find((s) => s.id === on);
+    const groups = tiles(w);
+    const items = filtering() ? WEAPONS.flatMap(x => tiles(x).filter(g => matches(x, g)).map(group => ({ x, group }))) : groups.map(group => ({ x: w, group }));
+    const tier = tierOf(w, cur.id);
+    const nameOf = (s) => s.name + (s.variant ? ` · ${s.variant}` : "");
+    const tierButtons = info ? Object.entries(info.tiers).map(([key, t]) => {
+      const n = groups.filter((g) => tierOf(w, g[0].id)?.key === key).length;
+      return `<button type="button" class="es-col-chip${state.tiers.has(key) ? " is-on" : ""}" data-tier="${key}" aria-pressed="${state.tiers.has(key)}" style="--es-tier:${t.color}"><img alt="" src="${t.icon}">${t.name}${n ? ` <em>${n}</em>` : ""}</button>`;
+    }).join("") : "";
+    const nVar = fam.length > 1 ? `${swatches.length} variants` : "no variants";
     page.innerHTML = `
-      ${pauseDialog ? '<button type="button" class="es-round-back">Back to pause <kbd>Esc</kbd></button>' : ""}<div class="es-col-head"><span class="es-col-kicker">Collection</span><h1>${w.label}</h1>
-        <p>${w.skins.length} skin${w.skins.length === 1 ? "" : "s"} · ${pauseDialog ? "Equip now without restarting your round" : "applied the next time you start a round"}</p></div>
-      <div class="es-col-stage"><img class="es-col-hero" alt="" src="${pic(w, cur.id)}"${heroWidth(w, cur.id) ? ` style="max-width:min(780px,${heroWidth(w, cur.id)}px)"` : ""} decoding="async"></div>
-      <div class="es-col-info">
-        <b>${cur.name}</b>
-        ${(t => t ? `<span class="es-col-meta" style="--es-tier:${t.color}"><img alt="" src="${t.icon}">${t.name}${t.collection ? ` · ${t.collection} collection` : ""}</span>` : "")(tierOf(w, cur.id))}
-        ${levelVariants.length ? `<div class="es-col-swatches" role="radiogroup" aria-label="Level">${levelVariants.map(s => `<button type="button" role="radio" aria-checked="${s.id === cur.id}" class="es-col-variant-text${s.id === cur.id ? ' is-on' : ''}" data-skin="${s.id}">Level ${s.level}</button>`).join('')}</div>` : ''}
-        ${fam.length ? `<small>Variant · ${cur.variant}</small><div class="es-col-swatches" role="radiogroup" aria-label="Variant">${swatches.map((s) => `<button type="button" role="radio" aria-label="${s.variant}" aria-checked="${s.id === cur.id}" class="${s.id === cur.id ? "is-on " : ""}${s.swatch ? "" : "es-col-variant-text"}" data-skin="${s.id}" title="${s.variant}"${s.swatch ? ` style="--sw:${s.swatch}"` : ""}>${s.swatchImage ? `<img alt="" src="/aim-ui/collection/${s.swatchImage}" width="14" height="14"> ` : ""}${s.swatch ? "" : s.variant}</button>`).join("")}</div>` : `<small>${isOn ? "Equipped" : "Not equipped"}</small>`}
-        <div class="es-col-sounds" data-skin="${w.id}/${cur.id}" hidden></div>
-        <button type="button" class="es-col-equip${isOn ? " is-equipped" : ""}" ${isOn ? "disabled" : ""}>${isOn ? "Equipped" : "Equip"}</button>
-      </div>
-      <div class="es-col-strip">
-        <div class="es-col-bar"><div class="es-col-tabs" role="tablist">${WEAPONS.map((x) => `<button type="button" role="tab" aria-selected="${x.id === w.id && !filtering()}" class="${x.id === w.id && !filtering() ? "is-on" : ""}" data-weapon="${x.id}">${x.label}</button>`).join("")}</div>
-          <div class="es-col-filters"><input type="search" class="es-col-search" placeholder="Search all skins" aria-label="Search all skins" value="${state.query.replace(/"/g, "&quot;")}" spellcheck="false">${tierButtons}<button type="button" class="es-col-chip es-col-chip-eq${state.equippedOnly ? " is-on" : ""}" data-equipped-only aria-pressed="${state.equippedOnly}">Equipped</button>${filtering() ? `<span class="es-col-count">${items.length} result${items.length === 1 ? "" : "s"}</span>` : ""}</div></div>
-        <div class="es-col-row" data-weapon="${filtering() ? "*" : w.id}">${items.length ? "" : `<p class="es-col-empty">No skin matches. <button type="button" data-clear-filters>Clear filters</button></p>`}${items.map(({ x, group }) => {
-          const on = equipped(x), here = x.id === w.id;
-          const show = (here && group.find((s) => s.id === cur.id)) || group.find((s) => s.id === on) || group[0];
-          const sel = here && group.some((s) => s.id === cur.id), eq = group.some((s) => s.id === on);
+      ${pauseDialog ? '<button type="button" class="es-round-back">Back to pause <kbd>Esc</kbd></button>' : ""}
+      <nav class="es-col-loadout" aria-label="Your loadout"><span class="es-col-lbl">Your loadout</span>${WEAPONS.map((x) => {
+        const id = equipped(x), s = x.skins.find((k) => k.id === id), here = x.id === w.id && !filtering();
+        return `<button type="button" class="es-col-slot${here ? " is-on" : ""}" data-weapon="${x.id}" aria-current="${here}"><b>${x.label}</b><img alt="" draggable="false" decoding="async" src="${pic(x, id)}"><span>${nameOf(s)}</span></button>`;
+      }).join("")}</nav>
+      <section class="es-col-stage" aria-label="Selected skin" style="--es-glow:${tier?.color || "#9aa1ae"}">
+        <b class="es-col-ghost" aria-hidden="true">${tier?.collection || w.label}</b>
+        <i class="es-col-streak" aria-hidden="true"></i>
+        <div class="es-col-pic"><img class="es-col-hero" alt="${cur.name}" src="${pic(w, cur.id)}"${heroWidth(w, cur.id) ? ` style="max-width:min(100%,${heroWidth(w, cur.id)}px)"` : ""} decoding="async"></div>
+        <div class="es-col-info">
+          <div class="es-col-top">${tier ? `<span class="es-col-meta" style="--es-tier:${tier.color}"><img alt="" src="${tier.icon}">${tier.name}</span>` : ""}<span class="es-col-lbl">${tier?.collection ? `${tier.collection} collection · ` : ""}${nVar}</span></div>
+          <h1>${cur.name}</h1>
+          ${levelVariants.length ? `<div class="es-col-swatches" role="radiogroup" aria-label="Level">${levelVariants.map(s => `<button type="button" role="radio" aria-checked="${s.id === cur.id}" class="es-col-variant-text${s.id === cur.id ? " is-on" : ""}" data-skin="${s.id}">Level ${s.level}</button>`).join("")}</div>` : ""}
+          ${fam.length ? `<div class="es-col-swatches" role="radiogroup" aria-label="Variant">${swatches.map((s) => `<button type="button" role="radio" aria-checked="${s.id === cur.id}" class="${s.id === cur.id ? "is-on" : ""}" data-skin="${s.id}" title="${s.variant}">${s.swatch || s.swatchImage ? `<i${s.swatch ? ` style="--sw:${s.swatch}"` : ""}>${s.swatchImage ? `<img alt="" src="/aim-ui/collection/${s.swatchImage}" width="18" height="18">` : ""}</i>` : ""}${s.variant}</button>`).join("")}</div>` : ""}
+          <div class="es-col-act"><button type="button" class="es-col-equip${isOn ? " is-equipped" : ""}" ${isOn ? "disabled" : ""}>${isOn ? "✓ Equipped" : "Equip"}</button><div class="es-col-sounds" data-skin="${w.id}/${cur.id}" hidden></div></div>
+          <p class="es-col-say">${isOn ? `This is your ${w.label}. ${pauseDialog ? "It's in your hands: resume to play." : "It shows up the next time a round starts."}` : `Your ${w.label} now: ${nameOf(onSkin)}. ${pauseDialog ? "Equip to switch now, without restarting the round." : "Equip to switch, from the next round."}`}</p>
+        </div>
+      </section>
+      <aside class="es-col-side" aria-label="${w.label} skins">
+        <div class="es-col-side-head"><h2>${filtering() ? "Results" : `${w.label} skins`} <span>${filtering() ? items.length : groups.length}</span></h2><small>${pauseDialog ? "Equip now, no restart" : "Applies next round"}</small></div>
+        <input type="search" class="es-col-search" placeholder="Search all skins, every weapon" aria-label="Search all skins" value="${state.query.replace(/"/g, "&quot;")}" spellcheck="false">
+        <div class="es-col-filters" role="group" aria-label="Rarity">${tierButtons}<button type="button" class="es-col-chip es-col-chip-eq${state.equippedOnly ? " is-on" : ""}" data-equipped-only aria-pressed="${state.equippedOnly}">✓ Equipped</button></div>
+        <div class="es-col-row" role="listbox" aria-label="Skins" data-weapon="${filtering() ? "*" : w.id}">${items.length ? "" : `<p class="es-col-empty">No skin matches. <button type="button" data-clear-filters>Clear filters</button></p>`}${items.map(({ x, group }) => {
+          const eqId = equipped(x), here = x.id === w.id;
+          const show = (here && group.find((s) => s.id === cur.id)) || group.find((s) => s.id === eqId) || group[0];
+          const sel = here && group.some((s) => s.id === cur.id), eq = group.some((s) => s.id === eqId);
           const label = group[0].family ? group[0].name : show.name;
           const variants = show.level ? group.filter(s => s.level === show.level).length : group.length;
-          const tier = tierOf(x, show.id);
-          return `<button type="button" class="es-col-tile${sel ? " is-on" : ""}${eq ? " is-eq" : ""}${tier ? " has-tier" : ""}" data-skin="${show.id}" data-in="${x.id}"${tier ? ` style="--es-tier:${tier.color}" title="${tier.name}"` : ""}><img alt="" draggable="false" loading="lazy" decoding="async" src="${pic(x, show.id)}"><span>${label}</span>${tier ? `<img class="es-col-tier" alt="${tier.name}" draggable="false" src="${tier.icon}">` : ""}${filtering() || variants > 1 ? `<i>${[filtering() ? x.label : "", variants > 1 ? variants + " variants" : ""].filter(Boolean).join(" · ")}</i>` : ""}</button>`;
+          const t = tierOf(x, show.id);
+          const sub = [filtering() ? x.label : "", variants > 1 ? variants + " variants" : t?.name || "Standard"].filter(Boolean).join(" · ");
+          return `<button type="button" role="option" aria-selected="${sel}" class="es-col-tile${sel ? " is-on" : ""}${eq ? " is-eq" : ""}${t ? " has-tier" : ""}" data-skin="${show.id}" data-in="${x.id}"${t ? ` style="--es-tier:${t.color}"` : ""}><img alt="" draggable="false" loading="lazy" decoding="async" src="${pic(x, show.id)}"><span>${label}</span><i>${sub}</i>${t ? `<img class="es-col-tier" alt="${t.name}" draggable="false" src="${t.icon}">` : ""}</button>`;
         }).join("")}</div>
-      </div>`;
-    const row = page.querySelector(".es-col-row");
-    row.scrollLeft = scrollLeft;
-    enableDragScroll(row);
+      </aside>`;
+    page.querySelector(".es-col-row").scrollTop = scrollTop;
     showSounds(w, cur.id);
   }
 
