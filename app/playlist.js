@@ -170,7 +170,7 @@
   const repaint = () => {
     const box = document.querySelector(".es-plx"), top = box ? box.scrollTop : 0, focus = document.activeElement?.closest?.(".es-plx .pick") ? document.activeElement.selectionStart : null;
     L()?.repaint();
-    const nb = document.querySelector(".es-plx"); if (nb) nb.scrollTop = top; requestAnimationFrame(fitMark);
+    const nb = document.querySelector(".es-plx"); if (nb) nb.scrollTop = top;
     if (focus != null) { const i = document.querySelector(".es-plx .pick input"); if (i) { i.focus({ preventScroll: true }); i.setSelectionRange(focus, focus); } }
   };
 
@@ -190,17 +190,6 @@
     return b;
   }
 
-  // stage-bg-v1: dark diagonal stripes + the playlist's name huge in red outline
-  function backdrop(name) { const bg = el("div", "es-pl-bg"), b = el("b", "", name); b.style.setProperty("--n", Math.max(4, name.length)); bg.append(b); return bg; } // layout-v1: --n = letters, so the name always fits on one line
-
-  // layout-v1: the watermark only shows in free space; if the drill list (or the picker) reaches it, it is hidden
-  function fitMark() {
-    const b = document.querySelector(".es-pl-bg b"), list = document.querySelector(".es-plx .list"); if (!b) return;
-    const lb = list ? list.getBoundingClientRect().bottom : 0, sc = document.querySelector(".es-plx");
-    const over = lb > b.getBoundingClientRect().top + b.offsetHeight * .18 || (sc && sc.scrollHeight > sc.clientHeight + 2);
-    b.style.visibility = over ? "hidden" : "";
-  }
-  addEventListener("resize", () => requestAnimationFrame(fitMark));
   // no-edit-v1: renaming ends with Enter, Esc, or any click outside the name box
   function endRename(save) {
     if (!editing) return;
@@ -220,10 +209,10 @@
       go.type = "button"; go.dataset.act = "plnew";
       empty.append(el("h2", "", "No playlists yet"), el("p", "", "Pick the drills you want, set how many rounds each, and play them back to back."), go);
       box.append(empty);
-      plan.replaceChildren(backdrop(""), box); foot.replaceChildren(); return;
+      plan.replaceChildren(box); foot.replaceChildren(); return;
     }
     const run = showRun && runsOf(p.id).find((r) => r.id === showRun);
-    if (run) { results(p, run, box, foot); plan.replaceChildren(backdrop(p.name), box); return; }
+    if (run) { results(p, run, box, foot); plan.replaceChildren(box); return; }
 
     const list = el("div", "list");
     if (p.ro) p.items.forEach((it, i) => list.append(row(p, it, i))); // warmup-v1: fixed list
@@ -237,9 +226,7 @@
     head.append(el("span", "", p.ro ? "Always these five, in this order" : "Drills in this playlist"), el("small", "", p.ro ? "Runs are kept, so each drill shows your last and best" : "Each row keeps its own rank, length and rounds"));
     box.append(head, list);
     if (p.ro) { const f = el("div", "fixed"); f.append(el("b", "", "Fixed"), "Same five drills, same order, one minute each: your scores compare from day to day. Make your own playlist to change anything."); box.append(f); }
-    const back = backdrop(p.name);
-    plan.replaceChildren(back, box);
-    requestAnimationFrame(fitMark);
+    plan.replaceChildren(box); // da-v2 board 22: plain background, no stripes or name watermark (stage-bg-v1 removed)
 
     // bottom row, the same parts as a drill's
     const who = el("div", "es-ml-who"), facts = el("div", "es-ml-facts");
@@ -250,7 +237,6 @@
       name.value = p.name; name.maxLength = 40; name.spellcheck = false;
       // no-edit-v1: Enter or a click elsewhere saves, Esc cancels; the page is redrawn only after the click has landed
       name.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Enter") { e.preventDefault(); endRename(true); } if (e.key === "Escape") endRename(false); });
-      name.addEventListener("input", () => { const v = name.value.trim(); back.firstChild.textContent = v; back.firstChild.style.setProperty("--n", Math.max(4, v.length)); }); // stage-bg-v1
       who.append(name);
     } else { // no-edit-v1: the name itself is the rename button
       const t = el("button", "es-pl-title"); t.type = "button"; t.dataset.act = "pl"; t.dataset.val = "edit"; t.title = "Rename";

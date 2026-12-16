@@ -96,12 +96,6 @@ html[data-aim-local]:not(#es) body .es-ml .es-pl-first::before { content: "+"; b
 /* Loop cover: show the 02 stop and the ring in the thin strip */
 .es-ml-band .pic.is-playlists { background-position: center 15%; }
 
-/* stage-bg-v1: playlist page background = stripes + name watermark */
-.es-ml .es-pl-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: repeating-linear-gradient(-45deg, #0e1117 0 14px, #11141b 14px 28px); }
-.es-ml .es-pl-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, transparent, rgba(7, 9, 12, .7)); }
-html[data-aim-local]:not(#es) body .es-ml .es-pl-bg b { position: absolute; right: -1%; bottom: 4%; margin: 0; font: 700 min(15vw, 300px)/.8 var(--es-head, "Bahnschrift", sans-serif) !important; font-stretch: 75% !important; color: transparent !important; -webkit-text-stroke: 2.5px rgba(255, 70, 85, .34) !important; -webkit-text-fill-color: transparent !important; text-transform: uppercase !important; white-space: nowrap; letter-spacing: 0; }
-/* stage-bg-v2: same stripes on the left list panel while Playlists is the map (not while the map picker is open) */
-.es-ml.is-pl:not(.is-fan) .es-ml-side { background: repeating-linear-gradient(-45deg, #0c0f14 0 14px, #0f1218 14px 28px); }
 
 /* layout-v1: paused controls sit in the bottom row (replace Auto next / Shuffle / Start), nothing floats over it */
 html[data-aim-local]:not(#es) body .es-ml .es-ml-act.es-pl-paused { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -117,9 +111,6 @@ html[data-aim-local]:not(#es) body .es-ml .es-plx .pbar input { min-width: 0; bo
 html[data-aim-local]:not(#es) body .es-ml .es-plx .pick:focus-within { border-color: var(--es-red) !important; }
 /* layout-v1: banner = only the plain grid corner of the Loop cover, so no ring or boxes sit behind the title */
 .es-ml-banner .pic.is-playlists { background-size: 320%; background-position: 0 100%; }
-/* layout-v1: the name watermark fits the page width on one line and never shows through rows, buttons or the picker */
-.es-ml .es-pl-bg { container-type: size; }
-html[data-aim-local]:not(#es) body .es-ml .es-pl-bg b { font-size: min(300px, 32cqh, calc(98cqw / (var(--n, 8) * .5))) !important; right: 1cqw; }
 html[data-aim-local]:not(#es) body .es-ml .es-plx :is(.row, .addrow, .pick, .imp, .none) { background-color: #0e1117 !important; }
 html[data-aim-local]:not(#es) body .es-ml .es-plx .addrow:hover { background-color: #12161d !important; }
 html[data-aim-local]:not(#es) body .es-ml .es-ml-foot .es-ml-act button.es-pl-ghost { padding: 10px 14px !important; border: 1px solid #2b3240 !important; background: #0e1117 !important; color: #d6d9df !important; font-size: 15px !important; }
