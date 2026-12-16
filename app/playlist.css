@@ -239,7 +239,7 @@ html[data-aim-local]:not(#es) body .es-ml .es-pl-imp small { font-size: 12px; co
 html[data-aim-local]:not(#es) body .es-ml .es-pl-imp small:last-child:not(:empty) { color: #ff8a94; }
 /* bottom row: facts on one line, Share code / Delete as text buttons, Auto next and Shuffle as switches */
 html[data-aim-local]:not(#es) body .es-ml .es-ml-foot .es-pl-facts > span:first-child { background: none; border: 0; padding: 0; height: auto; font: 400 15px var(--es-head); text-transform: none; letter-spacing: 0; color: #c9ced6; }
-html[data-aim-local]:not(#es) body .es-ml .es-pl-tools { display: flex; gap: 6px; margin-top: 8px; }
+html[data-aim-local]:not(#es) body .es-ml .es-pl-tools { display: flex; gap: 6px; align-self: center; }
 html[data-aim-local]:not(#es) body .es-ml .es-ml-foot .es-pl-tools button.es-pl-ghost { height: 40px; padding: 0 16px !important; border: 1px solid rgba(255, 255, 255, .25) !important; background: transparent !important; color: #f4f5f7 !important; font: 700 15px/1 var(--es-head) !important; font-stretch: 75% !important; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 html[data-aim-local]:not(#es) body .es-ml .es-ml-foot .es-pl-tools button.es-pl-ghost:hover { border-color: #fff !important; }
 html[data-aim-local]:not(#es) body .es-ml .es-ml-foot .es-pl-tools button.is-del { border-color: rgba(232, 56, 74, .5) !important; color: #ff8a94 !important; }
@@ -262,3 +262,4 @@ html[data-aim-local]:not(#es) body .hall-root .es-ml.is-pl .es-ml-banner { width
 .es-ml.is-pl .es-ml-banner .w::after { inset: -30px -40px auto auto; width: 260px; height: 260px; background: none; border: 26px solid rgba(255, 70, 85, .14); transform: rotate(18deg); }
 html[data-aim-local]:not(#es) body .hall-root .es-ml.is-pl .es-ml-banner b { font-size: 60px; line-height: .9; }
 html[data-aim-local]:not(#es) body .hall-root .es-ml.is-pl .es-ml-banner small { margin-top: 10px; font-size: 15px; color: #c9ced6; }
+.es-ml.is-pl .es-ml-foot > .es-ml-who { flex: 0 1 auto; } /* tools sit right after the name */

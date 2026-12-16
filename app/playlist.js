@@ -247,7 +247,8 @@
     facts.append(el("span", "", [plural(p.items.length, "drill"), plural(rounds, "round"), `about ${minutes(p)} min`, ...(runs.length ? [`last one ${ago(runs[0].at)}`] : [])].join(" · ")));
     if (best) { const b = el("span", "best"); b.append(el("span", "", "Best"), el("b", "", fmt(best))); facts.append(b); }
     who.append(facts);
-    if (!p.ro) { const tools = el("div", "es-pl-tools"); tools.append(lb("es-pl-ghost", "Share code", "share"), lb("es-pl-ghost is-del", "Delete", "del")); who.append(tools); }
+    const tools = el("div", "es-pl-tools"); // da-v2 board 22: right of the name, not under it
+    if (!p.ro) tools.append(lb("es-pl-ghost", "Share code", "share"), lb("es-pl-ghost is-del", "Delete", "del"));
     const act = el("div", "es-ml-act");
     const o = optsOf(p);
     if (live && live.phase === "paused" && live.pid === p.id && !editing) { // layout-v1: paused controls live in the bottom row, nothing floats
@@ -259,7 +260,7 @@
     }
     if (!p.ro) act.append(flag("auto", "Auto next", o.auto, "The next drill starts 5 s after each round"), flag("shuffle", "Shuffle", o.shuffle, "Play the drills in a random order"));
     { const go = el("button", "es-ml-go", p.ro ? "Start warm-up" : "Start playlist"); go.dataset.act = "start"; go.disabled = !p.items.some((it) => drillOf(it.code)); act.append(go); }
-    foot.replaceChildren(who, act);
+    foot.replaceChildren(who, ...(tools.childElementCount ? [tools] : []), act);
   }
 
   // Buttons in the bottom row land here (match-lobby act "pl").
