@@ -633,7 +633,7 @@
 
   // ---- The card over the game's result screen ----
   let card = null, timer = 0;
-  function hideCard() { clearInterval(timer); card?.remove(); card = null; document.removeEventListener("keydown", cardKeys, true); }
+  function hideCard() { clearInterval(timer); card?.remove(); card = null; document.body.classList.remove("es-pl-carded"); document.removeEventListener("keydown", cardKeys, true); }
   const retry = () => { live.r--; cont("again"); };
   const hideOnly = () => { hideCard(); live.phase = "card-off"; saveLive(); }; // the game's own buttons still work
   function cardKeys(e) {
@@ -684,7 +684,7 @@
     go.append(ring, now2);
     R.append(txt, go);
     card.append(lft, R);
-    document.body.append(card);
+    document.body.append(card); document.body.classList.add("es-pl-carded"); // the strip takes the place of Back to training / Play again
     document.addEventListener("keydown", cardKeys, true);
     const span = ring.querySelector("b"), arc = ring.querySelector(".arc");
     if (!live.opts.auto) { span.textContent = "▶"; return; }
