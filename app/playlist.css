@@ -251,3 +251,6 @@ html[data-aim-local]:not(#es) body .es-ml .es-pl-sw[aria-checked="true"] i { bac
 html[data-aim-local]:not(#es) body .es-ml .es-pl-sw[aria-checked="true"] i::after { left: 23px; }
 html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-foot .es-pl-sw b { font: 700 17px/1 var(--es-head) !important; font-stretch: 75% !important; letter-spacing: .06em; text-transform: uppercase; color: #f4f5f7 !important; white-space: nowrap; }
 .es-ml.is-pl .es-ml-foot > .es-ml-act { margin-left: auto; justify-content: flex-end; align-items: center !important; }
+/* the playlist code box sits in the panel's bottom strip, under the scrolling list (da-v2 board 22) */
+.es-ml.is-pl .es-ml-under { display: block; height: auto; padding: 0 0 14px; border-top: 1px solid rgba(255, 255, 255, .06); box-shadow: none; }
+.es-ml.is-pl .es-ml-under .es-ml-sort:empty { display: none; }

@@ -473,10 +473,13 @@
         frag.append(b);
       }
       frag.append(btn("es-ml-plnew", "+ New playlist", "plnew"));
-      const imp = PLX().importBox?.(); if (imp) frag.append(imp);
       root.querySelector(".es-ml-list").replaceChildren(frag);
+      // da-v2 board 22: the playlist code box stays at the bottom of the panel, under the scrolling list
+      const under = root.querySelector(".es-ml-under");
+      if (!under.querySelector(".es-pl-imp")) { const imp = PLX().importBox?.(); if (imp) under.append(imp); }
       return;
     }
+    root.querySelector(".es-ml-under .es-pl-imp")?.remove();
     const list = shown(), box = root.querySelector(".es-ml-list");
     if (!list.some((g) => g.key === S.sel) && list.length) S.sel = list[0].key;
     const frag = document.createDocumentFragment();
