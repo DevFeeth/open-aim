@@ -380,6 +380,7 @@
       const word = S.map === PL ? "playlist" : "drill";
       txt.append(el("b", "", S.map || "All maps"));
       if (st) { const pr = el("span", "pr"); pr.append(bar(st.share), el("small", "", `${st.played} of ${st.list.length} played${st.fresh ? ` · ${st.fresh} new` : ""}`)); txt.append(pr); }
+      else if (S.map === PL) txt.append(el("small", "", n > 1 ? `The warm-up + ${n - 1} playlist${n === 2 ? "" : "s"}` : "The warm-up")); // da-v2 board 22
       else txt.append(el("small", "", n === 1 ? `1 ${word}` : `${n} ${word}s`));
       who.append(mapIcon(id), txt);
       wrap.append(mapPic(id));

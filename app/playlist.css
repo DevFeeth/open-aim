@@ -254,3 +254,11 @@ html[data-aim-local]:not(#es) body .hall-root .es-ml .es-ml-foot .es-pl-sw b { f
 /* the playlist code box sits in the panel's bottom strip, under the scrolling list (da-v2 board 22) */
 .es-ml.is-pl .es-ml-under { display: block; height: auto; padding: 0 0 14px; border-top: 1px solid rgba(255, 255, 255, .06); box-shadow: none; }
 .es-ml.is-pl .es-ml-under .es-ml-sort:empty { display: none; }
+/* da-v2 board 22: the Playlists banner = dark slanted plate with a faint red square, a red line along its slanted bottom */
+html[data-aim-local]:not(#es) body .hall-root .es-ml.is-pl .es-ml-banner { height: 150px; background: var(--es-red) !important; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 22px)) !important; }
+.es-ml.is-pl .es-ml-banner::before { display: none; }
+.es-ml.is-pl .es-ml-banner .w { inset: 0 0 5px; background: linear-gradient(120deg, #1a1f28, #0b0d11); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 22px)); }
+.es-ml.is-pl .es-ml-banner .w .pic { display: none; }
+.es-ml.is-pl .es-ml-banner .w::after { inset: -30px -40px auto auto; width: 260px; height: 260px; background: none; border: 26px solid rgba(255, 70, 85, .14); transform: rotate(18deg); }
+html[data-aim-local]:not(#es) body .hall-root .es-ml.is-pl .es-ml-banner b { font-size: 60px; line-height: .9; }
+html[data-aim-local]:not(#es) body .hall-root .es-ml.is-pl .es-ml-banner small { margin-top: 10px; font-size: 15px; color: #c9ced6; }
