@@ -643,41 +643,53 @@
     else if (k === "KeyR") { e.preventDefault(); e.stopPropagation(); retry(); }
     else if (k === "Escape") { e.preventDefault(); e.stopPropagation(); hideCard(); stop(); }
   }
+  // da-v2 board 23: a full-width panel at the bottom of the game's result screen. Left: the playlist's drills with a pip
+  // per round and their scores, then this round's score; right: the next drill's picture, a 5 s ring and Go now.
+  const rankName = (code) => { const rs = RK()?.ranks, st = RK()?.cards?.get(code); const r = st?.eligible && rs?.find((x) => x.id === st.rank); return r && r.id !== "off" ? r.name : ""; };
+  const clock = (ms) => { const t = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
   function showCard() {
     hideCard();
-    const q = cur(), res = live.results[live.i], what = plan(), v = res.scores[res.scores.length - 1];
-    card = el("div"); card.id = "es-pl-card";
-    const seg = el("div", "seg");
-    live.queue.forEach((x, i) => { const s = el("i"); s.className = i < live.i ? "d" : i === live.i ? "c" : ""; if (i === live.i) s.style.setProperty("--f", `${Math.min(1, live.r / x.rounds)}`); seg.append(s); });
-    const inn = el("div", "in");
-    const left = el("div");
-    left.append(el("small", "", q.rounds > 1 ? `Finished · round ${live.r} of ${q.rounds}` : "Finished"), el("h2", "", q.name), el("div", "sc", fmt(v, q.timed)));
-    const better = v != null && res.prior != null && (q.timed ? v < res.prior : v > res.prior);
-    if (better) left.append(el("span", "pb", `▲ new best ${q.timed ? "−" + (res.prior - v).toFixed(2) + "s" : "+" + fmt(v - res.prior)}`));
-    else if (v != null && res.prior == null) left.append(el("span", "pb", "▲ first score"));
-    const ring = bt("ring", undefined, () => cont());
+    const q = cur(), what = plan(), N = live.queue.length;
+    card = el("section"); card.id = "es-pl-card"; card.setAttribute("aria-label", "Playlist");
+    const lft = el("div", "l"), head = el("div", "hd");
+    head.append(el("span", "k", "Playlist"), el("b", "", live.name), el("span", "pr", what === "again" ? `Drill ${live.i + 1} of ${N} · round ${live.r} of ${q.rounds}` : `Drill ${live.i + 1} of ${N} done`));
+    const ol = el("ol", "q");
+    live.queue.forEach((x, i) => {
+      const r = live.results[i], now = i === live.i, played = r.scores.length;
+      const state = i < live.i ? (r.skipped ? "Skipped" : "Done") : now ? (what === "again" ? `Round ${live.r} of ${x.rounds}` : "Done") : i === live.i + 1 && what === "next" ? "Next" : "Waiting";
+      const li = el("li", now ? "c" : i < live.i ? "d" : i > live.i + 1 ? "w far" : "w"), top = el("span", "t"), pips = el("span", "pp");
+      top.append(el("b", "", x.name), el("span", "st", state));
+      for (let k = 0; k < x.rounds; k++) pips.append(el("i", k < played ? "on" : ""));
+      li.append(top, pips); li.title = played ? r.scores.map((n) => fmt(n, x.timed)).join(" · ") : `${x.rounds} round${x.rounds > 1 ? "s" : ""}${x.secs ? ` · ${x.secs} s` : ""}`;
+      ol.append(li);
+    });
+    // board 23, compact (user: the panel hid the game's result screen): one strip, the game's own score stays visible above
+    head.append(el("span", "tm", `Playlist time ${clock(Date.now() - live.startedAt)}`));
+    const keys = el("span", "keys"), key = (k, t, fn) => { const b = bt("", undefined, fn); b.append(el("kbd", "", k), document.createTextNode(t)); return b; };
+    keys.append(key("R", "retry", retry), key("Esc", "stop playlist", () => { hideCard(); stop(); }), bt("hide", "Hide", hideOnly));
+    head.append(keys);
+    lft.append(head, ol);
+
+    const R = el("div", "nx"), n = what === "again" ? q : what === "next" ? live.queue[live.i + 1] : null;
+    if (n) R.append(pic("art", n.src));
+    const txt = el("div", "tx");
+    if (n) {
+      const rk = rankName(n.lcode);
+      txt.append(el("span", "k", what === "again" ? `Again · round ${live.r + 1} of ${q.rounds}` : `Next · ${live.i + 2} of ${N}`), el("b", "", n.name), el("span", "", [n.sub, n.secs ? `${n.secs} s` : "", rk ? `enemy rank ${rk}` : ""].filter(Boolean).join(" · ")));
+    } else txt.append(el("span", "k", `Finished · ${N} drill${N > 1 ? "s" : ""}`), el("b", "", "Results"), el("span", "", "Your scores open on the Playlists page"));
+    const go = el("div", "go"), ring = bt("ring", undefined, () => cont());
     ring.setAttribute("aria-label", "Go now");
-    ring.innerHTML = `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="none" stroke="#1c2027" stroke-width="4"/><circle class="arc" cx="32" cy="32" r="29" fill="none" stroke="#ff4655" stroke-width="4" stroke-dasharray="182.2" stroke-dashoffset="0"/></svg><span></span>`;
-    const right = el("div", "nx");
-    if (what === "done") right.append(el("small", "", "Next"), el("h2", "", "Results"));
-    else {
-      const n = what === "again" ? q : live.queue[live.i + 1];
-      right.append(el("small", "", what === "again" ? `Again · round ${live.r + 1} of ${q.rounds}` : `Next · ${live.i + 2} of ${live.queue.length}`), el("h2", "", n.name), pic("th", n.src));
-    }
-    inn.append(left, ring, right);
-    const ft = el("div", "ft");
-    const key = (k, t, fn) => { const b = bt("", undefined, fn); b.append(el("kbd", "", k), document.createTextNode(t)); return b; };
-    ft.append(key("Space", "go now", () => cont()), key("R", "retry", retry), key("Esc", "stop playlist", () => { hideCard(); stop(); }));
-    const hide = bt("hide", "✕", hideOnly);
-    hide.setAttribute("aria-label", "Hide");
-    hide.title = "Hide (use the game's buttons)";
-    card.append(seg, inn, ft, hide);
+    ring.innerHTML = `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="rgba(11,13,17,.7)" stroke="rgba(255,255,255,.15)" stroke-width="10"/><circle class="arc" cx="60" cy="60" r="52" fill="none" stroke="#ff4655" stroke-width="10" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><b></b>`;
+    const now2 = bt("gonow", undefined, () => cont()); now2.append("Go now", el("kbd", "", "Space"));
+    go.append(ring, now2);
+    R.append(txt, go);
+    card.append(lft, R);
     document.body.append(card);
     document.addEventListener("keydown", cardKeys, true);
-    const span = ring.querySelector("span"), arc = ring.querySelector(".arc");
+    const span = ring.querySelector("b"), arc = ring.querySelector(".arc");
     if (!live.opts.auto) { span.textContent = "▶"; return; }
     let t = 5; span.textContent = t;
-    requestAnimationFrame(() => requestAnimationFrame(() => { arc.style.transition = "stroke-dashoffset 5s linear"; arc.style.strokeDashoffset = "182.2"; }));
+    requestAnimationFrame(() => requestAnimationFrame(() => { arc.style.transition = "stroke-dashoffset 5s linear"; arc.style.strokeDashoffset = "326.7"; }));
     timer = setInterval(() => { t--; span.textContent = Math.max(0, t); if (t <= 0) { clearInterval(timer); cont(); } }, 1000);
   }
 
