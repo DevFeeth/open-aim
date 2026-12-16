@@ -463,14 +463,17 @@
     if (S.map === PL) { // playlist-v3
       const frag = document.createDocumentFragment(), on = PLX().selected();
       for (const r of PLX().rows(S.type, S.q)) {
-        const b = btn(`es-ml-row${r.id === on ? " on" : ""}`, undefined, "plpick", r.id), who = el("div"), sub = el("p");
+        const b = btn(`es-ml-row es-pl-item${r.id === on ? " on" : ""}`, undefined, "plpick", r.id), who = el("div"), sub = el("p"), h = el("h3", "", r.name);
         for (const t of r.sub) sub.append(el("span", "", t));
-        who.append(el("h3", "", r.name), sub);
+        if (r.pin) h.append(el("i", "pin", "Pinned")); // da-v2 board 22
+        who.append(h, sub);
+        if (r.note) who.append(el("small", `note ${r.tone || ""}`, r.note));
         b.append(who);
         if (r.right) b.append(el("b", "", r.right));
         frag.append(b);
       }
-      frag.append(btn("es-ml-row es-ml-plnew", "+ New playlist", "plnew"));
+      frag.append(btn("es-ml-plnew", "+ New playlist", "plnew"));
+      const imp = PLX().importBox?.(); if (imp) frag.append(imp);
       root.querySelector(".es-ml-list").replaceChildren(frag);
       return;
     }

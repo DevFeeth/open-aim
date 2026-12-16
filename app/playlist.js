@@ -58,21 +58,27 @@
   // each drill row. It is the drill's own rank (the same save as the lobby's stepper), so Start playlist and ▶ Play use it.
   // Drills whose bots don't shoot get an empty cell (keeps the columns lined up).
   const RK = () => window.__aimEnemyRank;
+  // da-v2 board 22: every setting of a row is a cell: small label, − value + box, a line under it
+  function cell(cls, label, value, less, more, note) {
+    const c = el("div", `cell ${cls}`), box = el("span", "box");
+    box.append(less, value, more);
+    c.append(el("span", "lbl", label), box, el("small", "", note || ""));
+    return c;
+  }
   function rankCell(code) {
     const ranks = RK()?.ranks, st = code && RK()?.cards?.get(code);
-    if (!ranks || !st || !st.eligible) return el("span", "es-pl-rk none");
+    if (!ranks || !st || !st.eligible) return el("span", "cell es-pl-rk none");
     const at = Math.max(0, ranks.findIndex((x) => x.id === st.rank)), r = ranks[at];
-    const box = el("div", "es-pl-rk");
     const go = (i) => { const n = ranks[Math.max(0, Math.min(ranks.length - 1, i))]; if (n && n.id !== st.rank) { const p = RK().set(code, n.id); repaint(); Promise.resolve(p).finally(repaint); } };
-    const less = bt("", "‹", () => go(at - 1)), more = bt("", "›", () => go(at + 1));
+    const less = bt("", "−", () => go(at - 1)), more = bt("", "+", () => go(at + 1));
     less.disabled = at <= 0; more.disabled = at >= ranks.length - 1;
     less.setAttribute("aria-label", "Lower enemy rank"); more.setAttribute("aria-label", "Higher enemy rank");
-    const mid = el("div", "es-pl-rkv");
+    const mid = el("b", `v rk-${r.id}`);
     if (r.id !== "off") { const i = el("img"); i.src = `/studio/icons/ranks/${r.id}.png`; i.alt = ""; i.draggable = false; mid.append(i); }
-    const tx = el("span"); tx.append(el("b", "", r.id === "off" ? "Off" : r.name), el("small", "", "Enemy rank")); mid.append(tx);
-    box.title = r.reaction ? `Reacts ${((r.reaction[0] + r.reaction[1]) / 2).toFixed(2)} s · ${r.heads ? "goes for your head" : "aims at your body"}` : "Bots don't shoot back";
-    box.append(less, mid, more);
-    return box;
+    mid.append(r.id === "off" ? "Off" : r.name);
+    const note = r.reaction ? `Reacts ${((r.reaction[0] + r.reaction[1]) / 2).toFixed(2)} s · ${r.heads ? "goes for your head" : "aims at your body"}` : "Bots don't shoot back";
+    const c = cell("es-pl-rk", "Enemy rank", mid, less, more, note); c.title = note;
+    return c;
   }
   // playlist-length-v1 (5 Dec 2026, user: "only add round length"): a Round length stepper on each drill row. Unlike the
   // rank, it belongs to the playlist row (item.secs) and is used only while the playlist plays: the lobby's own pick is put
@@ -85,22 +91,20 @@
       lenInfo.set(code, "loading");
       Promise.resolve(L()?.length?.(code)).then((v) => { lenInfo.set(code, v || null); repaint(); }, () => lenInfo.set(code, null));
     }
-    if (!info || info === "loading") return el("span", "es-pl-len none");
+    if (!info || info === "loading") return el("span", "cell es-pl-len none");
     const it = p.items[i], base = info.lobby || info.def, now = it.secs && info.lengths.includes(it.secs) ? it.secs : base;
     const at = info.lengths.indexOf(now);
-    const box = el("div", `es-pl-len${now !== base ? " is-changed" : ""}`);
     const go = (j) => {
       const n = info.lengths[Math.max(0, Math.min(info.lengths.length - 1, j))];
       edit(p.id, (pp) => { if (n === base) delete pp.items[i].secs; else pp.items[i].secs = n; });
       repaint();
     };
-    const less = bt("", "‹", () => go(at - 1)), more = bt("", "›", () => go(at + 1));
+    const less = bt("", "−", () => go(at - 1)), more = bt("", "+", () => go(at + 1));
     less.disabled = at <= 0; more.disabled = at >= info.lengths.length - 1;
     less.setAttribute("aria-label", "Shorter round"); more.setAttribute("aria-label", "Longer round");
-    const tx = el("span"); tx.append(el("b", "", sayLen(now)), el("small", "", "Round"));
-    box.title = now !== base ? `Only in this playlist · lobby: ${sayLen(base)}` : "Same as the lobby";
-    box.append(less, tx, more);
-    return box;
+    const note = now !== base ? `Only in this playlist · lobby: ${sayLen(base)}` : "Same as the lobby";
+    const c = cell(`es-pl-len${now !== base ? " is-changed" : ""}`, "Round", el("b", "v", sayLen(now)), less, more, note); c.title = note;
+    return c;
   }
   // The lobby's own length while a playlist length is in use: { code, seconds } (0 = drill default). Kept in localStorage so a
   // closed game still puts it back next time.
@@ -139,9 +143,19 @@
     const s = String(query || "").trim().toLowerCase();
     const list = [WARMUP, ...mine()].filter((p) => !s || p.name.toLowerCase().includes(s)); // warmup-v1: pinned first
     return list.map((p) => {
-      const runs = runsOf(p.id), best = runs.length ? Math.max(...runs.map((r) => r.total || 0)) : 0;
-      return { id: p.id, name: p.name, sub: [plural(p.items.length, "drill"), `${minutes(p)} min`], right: best ? fmt(best) : "" };
+      const runs = runsOf(p.id), rounds = p.items.reduce((a, i) => a + i.rounds, 0);
+      return { id: p.id, name: p.name, pin: !!p.ro, sub: [plural(p.items.length, "drill"), plural(rounds, "round"), `about ${minutes(p)} min`], ...noteOf(p, runs) };
     });
+  }
+  // da-v2 board 22: the line under a playlist in the list
+  const ago = (t) => { const d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5); return d <= 0 ? "today" : d === 1 ? "yesterday" : `${d} days ago`; };
+  function noteOf(p, runs) {
+    if (!runs.length) return { note: "Not played yet" };
+    if (p.ro && runs[1]) { // warmup-v1: how many drills went better than the warm-up before
+      const better = runs[0].items.filter((it) => /^\+/.test(lastDelta(runs[1], it, bestScore(it)))).length;
+      return { note: `${better} of ${runs[0].items.length} better than last warm-up`, tone: better * 2 >= runs[0].items.length ? "up" : "dn" };
+    }
+    return { note: `Played ${ago(runs[0].at)}${runs[0].total ? ` · total ${fmt(runs[0].total)}` : ""}` };
   }
   function step(dir, type, query) {
     const list = rows(type, query); if (!list.length) return;
@@ -169,10 +183,10 @@
     return b;
   }
   function flag(val, label, on, title) {
-    const b = lb("es-ml-flag", undefined, val);
+    const b = lb("es-pl-sw", undefined, val); // da-v2 board 22: not the lobby's flag look
     b.setAttribute("role", "switch"); b.setAttribute("aria-checked", String(on)); b.setAttribute("aria-label", label);
     if (title) b.title = title;
-    b.append(el("b", "", on ? "On" : "Off"), el("small", "", label));
+    b.append(el("i"), el("b", "", label));
     return b;
   }
 
@@ -218,9 +232,11 @@
     // add-row-v1: "+ Add drill" under the list always, no need to press Edit first
     if (picking || !p.items.length) list.append(picker(p));
     else list.append(bt("addrow", p.items.length ? "+ Add drill" : "+ Add your first drill", () => { picking = true; pickMap = ""; repaint(); }));
-    if (!p.items.length) list.append(importBox());
     }
-    box.append(list);
+    const head = el("div", "lhead");
+    head.append(el("span", "", p.ro ? "Always these five, in this order" : "Drills in this playlist"), el("small", "", p.ro ? "Runs are kept, so each drill shows your last and best" : "Each row keeps its own rank, length and rounds"));
+    box.append(head, list);
+    if (p.ro) { const f = el("div", "fixed"); f.append(el("b", "", "Fixed"), "Same five drills, same order, one minute each: your scores compare from day to day. Make your own playlist to change anything."); box.append(f); }
     const back = backdrop(p.name);
     plan.replaceChildren(back, box);
     requestAnimationFrame(fitMark);
@@ -241,11 +257,11 @@
       t.append(el("h1", "", p.name)); t.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 24 24" aria-hidden="true">${TOOL.edit}</svg>`);
       who.append(t);
     }
-    facts.append(el("span", "", plural(p.items.length, "drill")), el("span", "", plural(rounds, "round")), el("span", "", `about ${minutes(p)} min`));
+    facts.classList.add("es-pl-facts");
+    facts.append(el("span", "", [plural(p.items.length, "drill"), plural(rounds, "round"), `about ${minutes(p)} min`, ...(runs.length ? [`last one ${ago(runs[0].at)}`] : [])].join(" · ")));
     if (best) { const b = el("span", "best"); b.append(el("span", "", "Best"), el("b", "", fmt(best))); facts.append(b); }
-    const tools = el("span", "es-ml-tools");
-    if (!p.ro) { tools.append(tool("share", "Copy share code")); tools.append(tool("del", "Delete playlist")); facts.append(tools); }
     who.append(facts);
+    if (!p.ro) { const tools = el("div", "es-pl-tools"); tools.append(lb("es-pl-ghost", "Share code", "share"), lb("es-pl-ghost is-del", "Delete", "del")); who.append(tools); }
     const act = el("div", "es-ml-act");
     const o = optsOf(p);
     if (live && live.phase === "paused" && live.pid === p.id && !editing) { // layout-v1: paused controls live in the bottom row, nothing floats
@@ -271,9 +287,9 @@
     if (val === "edit") { editing = true; repaint(); const n = document.querySelector(".es-pl-name"); n?.focus(); n?.select(); return; } // no-edit-v1: "edit" = rename the playlist
     if (val === "done") { document.querySelector(".es-pl-name")?.dispatchEvent(new Event("change")); editing = picking = false; repaint(); return; }
     if (val === "auto" || val === "shuffle") { setOpt(p, val, !optsOf(p)[val]); repaint(); return; }
-    if (val === "share") { shareCode(p, b.querySelector(".tip")); return; } // playlist-share-v1
+    if (val === "share") { shareCode(p, b.querySelector(".tip") || b); return; } // playlist-share-v1
     if (val === "del") {
-      const tip = b.querySelector(".tip");
+      const tip = b.querySelector(".tip") || b;
       if (!b.dataset.sure) { b.dataset.sure = "1"; b.classList.add("is-sure"); say(tip, "Click again to delete", 2500, () => { delete b.dataset.sure; b.classList.remove("is-sure"); }); return; }
       saveMine(mine().filter((x) => x.id !== p.id)); choose(all()[0]?.id || ""); repaint(); return;
     }
@@ -301,17 +317,22 @@
   let dragFrom = -1;
   function row(p, it, i) {
     const d = drillOf(it.code), r = el("div", `row${d ? "" : " gone"}`);
-    const nm = el("div");
+    const nm = el("div", "nm");
     nm.append(el("b", "", d ? d.name : "Missing drill"), el("small", "", d ? [d.map, d.type].filter(Boolean).join(" · ") : it.code));
+    if (p.ro) { // warmup-v1: this drill in your last warm-up and your best one
+      const runs = runsOf(p.id), at = (run) => run.items.find((x) => x.code === it.code), last = runs[0] && at(runs[0]);
+      const vals = runs.map(at).filter(Boolean).map(bestScore).filter((v) => v != null), timed = !!last?.timed;
+      if (last && vals.length) { const l = el("span", "wu"); l.append("Last warm-up ", el("b", "", fmt(bestScore(last), timed)), " · best ", el("b", "best", fmt(timed ? Math.min(...vals) : Math.max(...vals), timed))); nm.append(l); }
+    }
     // no-edit-v1: every row is always editable: drag the grip to move, - / + rounds, Play, remove
     const grip = el("span", "grip", "⋮⋮");
     grip.title = "Drag to move";
     r.append(grip, el("span", "n", String(i + 1)), mapThumb(d), nm);
-    const stepper = el("div", "step");
     const setR = (n) => { edit(p.id, (pp) => { pp.items[i].rounds = Math.max(1, Math.min(9, pp.items[i].rounds + n)); }); repaint(); };
     const less = bt("", "−", () => setR(-1)), more = bt("", "+", () => setR(1));
     less.setAttribute("aria-label", "Fewer rounds"); more.setAttribute("aria-label", "More rounds");
-    stepper.append(less, el("span", "", plural(it.rounds, "round")), more);
+    less.disabled = it.rounds <= 1; more.disabled = it.rounds >= 9;
+    const stepper = cell("step", "Rounds", el("b", "v", plural(it.rounds, "round")), less, more);
     const rm = bt("rm", "✕", () => { edit(p.id, (pp) => pp.items.splice(i, 1)); repaint(); });
     rm.setAttribute("aria-label", "Remove");
     const code = d ? (d.codes.includes(it.code) ? it.code : d.code) : "";
@@ -320,6 +341,7 @@
     const len = lenCell(p, i, d ? d.code : "");
     r.append(rankCell(code), len, stepper, go, rm); // rank-v2, playlist-length-v1
     if (p.ro) { // warmup-v1: shown, not changeable
+      r.classList.add("ro");
       grip.style.visibility = rm.style.visibility = "hidden";
       for (const b of [less, more, ...len.querySelectorAll("button")]) b.disabled = true;
       return r;
@@ -409,12 +431,12 @@
   }
   function importBox() {
     const box = el("div", "imp"), inp = el("input"), msg = el("small");
-    inp.placeholder = "…or paste a playlist code (PL-…) and press Enter"; inp.spellcheck = false;
+    inp.placeholder = "Paste a playlist code and press Enter"; inp.spellcheck = false; inp.setAttribute("aria-label", "Playlist code");
     let busy = false;
     inp.addEventListener("keydown", async (e) => {
       e.stopPropagation();
       if (e.key !== "Enter" || busy) return;
-      const v = inp.value.trim(), p = current(); if (!p) return;
+      const v = inp.value.trim(); if (!v) return;
       let got = null;
       const missing = [];
       if (/^PL-?[2-9A-HJKMNP-Z]{8}$/i.test(v)) {
@@ -439,7 +461,10 @@
         }
       }
       window.dispatchEvent(new CustomEvent("aim-downloads-changed"));
-      edit(p.id, (pp) => { pp.items = got.items; if (/^Playlist \d+$/.test(pp.name)) pp.name = got.name; });
+      let p = current();
+      if (!p || p.ro || p.items.length) { const list = mine(); p = { id: uid(), name: got.name, items: got.items, opts: { auto: true }, made: Date.now() }; list.push(p); saveMine(list); choose(p.id); }
+      else edit(p.id, (pp) => { pp.items = got.items; if (/^Playlist \d+$/.test(pp.name)) pp.name = got.name; });
+      inp.value = "";
       editing = picking = false;
       if (missing.length) console.warn("Playlist: drills not found", missing);
       // The lobby lists the game's own drill cards, which the game only reads when the page loads: after new downloads,
@@ -452,8 +477,9 @@
       }
       repaint();
     });
-    box.append(inp, msg);
-    return box;
+    const lbl = el("label", "es-pl-imp"); lbl.append(el("span", "lbl", "Got a code from a friend?"), inp, el("small", "", "The playlist and its drills are added to My scenarios."), msg);
+    lbl.addEventListener("click", (e) => e.stopPropagation());
+    return lbl;
   }
 
   // "Add to playlist" from a drill's tools row: a small menu by the button (da-v2-lobby board 25: one row per playlist,
@@ -725,6 +751,6 @@
 
   window.__aimPlaylist = {
     open, add, start, stop, get live() { return live; },
-    lobby: { count: () => all().length + 1 /* warmup-v1: the warm-up is in the list too */, tabs: () => [], rows, selected: () => current()?.id || "", select: choose, step, create: () => create(), stage, act, play },
+    lobby: { count: () => all().length + 1 /* warmup-v1: the warm-up is in the list too */, tabs: () => [], rows, importBox, selected: () => current()?.id || "", select: choose, step, create: () => create(), stage, act, play },
   };
 })();
