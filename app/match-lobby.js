@@ -1232,6 +1232,38 @@
     // playlist-v3: open the Playlists map (from Add to playlist, the end of a run, the paused bar).
     showPlaylists() { if (!root) return; S.map = PL; S.type = S.only = S.q = ""; menu = ""; full = false; const i = root.querySelector(".es-ml-search input"); if (i) i.value = ""; save(); paint(false); },
     repaint() { if (root && S.map === PL) paint(); },
+    // playlist-gun-v1 (16 Dec 2026): a drill's start weapons for playlist rows, the same per-drill save as the lobby's Weapon
+    // button. guns(code) -> a Promise while the drill's plan loads, null if the drill has no weapon to pick, else
+    // { first, rest, buy, pic(w), name(w) }. gunMenu(code, done) -> the lobby's weapon panel for that drill; done() after a pick.
+    guns(code) {
+      const p = planOf(code); if (plans.get(code) instanceof Promise) return plans.get(code);
+      if (!p || !p.weapon || p.weapon === "melee") return null;
+      const now = startGuns({ code }, p);
+      return { first: now.first, rest: p.buy ? (now.first === now.side ? now.main : now.side) : null, buy: !!p.buy, pic: gunPic, name: gunName };
+    },
+    gunMenu(code, done) {
+      const p = planOf(code); if (!p || !p.buy) return null;
+      const now = startGuns({ code }, p), pan = el("div", "es-ml-guns");
+      const pick = (w) => { setGun({ code }, p, w); done?.(); };
+      for (const col of GUNS) {
+        const c = el("div");
+        for (const [title, list] of col) {
+          c.append(el("h4", "", title));
+          for (const w of list.split(" ")) {
+            const on = w === now.main || w === now.side, t = el("button", on ? "on" : ""), i = el("i");
+            t.type = "button"; i.style.backgroundImage = gunPic(w); t.setAttribute("aria-pressed", String(on));
+            t.append(el("span", "", gunName(w)), i);
+            if (w === now.own.main || w === now.own.side) t.append(el("em", "", "Default"));
+            t.addEventListener("click", () => pick(w)); c.append(t);
+          }
+        }
+        pan.append(c);
+      }
+      const foot = el("div", "f"), reset = el("button", "", "Back to default");
+      reset.type = "button"; reset.disabled = now.main === now.own.main && now.side === now.own.side; reset.addEventListener("click", () => pick("reset"));
+      foot.append(reset); pan.append(foot);
+      return pan;
+    },
     plan: planSvg, // plan-share-v1: (code, width, height, whole) -> <svg> of the drill's flat map, or null
     isOpen: () => !!(root && S.map === PL),
     // playlist-length-v1 (5 Dec 2026): a drill's round length for playlist rows. length(code) -> { def, lobby, lengths }

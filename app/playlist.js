@@ -302,6 +302,38 @@
   const col = (cls, val, label, code) => { const c = el("div", `col ${cls}`); if (code) c.dataset.code = code; c.append(el("b", "", val), el("span", "", label)); return c; };
 
   let dragFrom = -1;
+  // playlist-gun-v1 (16 Dec 2026, user: pick the loadout that goes with each drill): the drill's own start weapons, the same
+  // save as the lobby's Weapon button, so a change here is also the drill's loadout when played on its own.
+  const gunWait = new Set();
+  let gunPan = null;
+  const closeGuns = () => { gunPan?.remove(); gunPan = null; };
+  function gunCell(code, ro) {
+    const info = code ? L()?.guns?.(code) : null;
+    if (info instanceof Promise) { if (!gunWait.has(code)) { gunWait.add(code); info.finally(() => { gunWait.delete(code); repaint(); }); } return el("span", "cell es-pl-gun none"); }
+    if (!info) return el("span", "cell es-pl-gun none");
+    const c = el("div", "cell es-pl-gun"), i = el("i", "gi"), b = bt("box", undefined, () => openGuns(code, b));
+    i.style.backgroundImage = info.pic(info.first);
+    b.append(i, el("b", "v", info.name(info.first)));
+    b.disabled = ro || !info.buy;
+    if (!b.disabled) { b.append(el("i", "chev", "▾")); b.setAttribute("aria-haspopup", "true"); b.title = "Start weapon"; }
+    c.append(el("span", "lbl", "Weapon"), b, el("small", "", info.rest ? `+ ${info.name(info.rest)}` : info.buy ? "Same as the lobby" : "Set by the drill"));
+    return c;
+  }
+  function openGuns(code, anchor) {
+    const was = gunPan?.dataset.code === code; closeGuns(); if (was) return;
+    const root = L()?.root(), pan = root && L().gunMenu(code, () => { closeGuns(); repaint(); });
+    if (!pan) return;
+    pan.dataset.code = code; pan.classList.add("es-pl-guns"); gunPan = pan; root.append(pan);
+    const rr = root.getBoundingClientRect(), ar = anchor.getBoundingClientRect(), w = pan.offsetWidth, h = pan.offsetHeight;
+    pan.style.left = `${Math.max(8, Math.min(ar.left - rr.left, rr.width - w - 8))}px`;
+    pan.style.top = `${ar.bottom - rr.top + h + 6 <= rr.height ? ar.bottom - rr.top + 6 : Math.max(8, ar.top - rr.top - h - 6)}px`;
+    const off = (e) => {
+      if (e.type === "keydown" ? e.key !== "Escape" : gunPan?.contains(e.target) || anchor.contains(e.target)) return;
+      closeGuns(); document.removeEventListener("pointerdown", off, true); document.removeEventListener("keydown", off, true);
+    };
+    setTimeout(() => { document.addEventListener("pointerdown", off, true); document.addEventListener("keydown", off, true); }, 0);
+  }
+
   function row(p, it, i) {
     const d = drillOf(it.code), r = el("div", `row${d ? "" : " gone"}`);
     const nm = el("div", "nm");
@@ -326,7 +358,7 @@
     const go = d ? bt("play1", "▶ Play", () => playOne(d.code, it.secs)) : el("span"); // play-one-v1
     if (d) { go.title = "Play only this drill"; go.setAttribute("aria-label", `Play only ${d.name}`); }
     const len = lenCell(p, i, d ? d.code : "");
-    r.append(rankCell(code), len, stepper, go, rm); // rank-v2, playlist-length-v1
+    r.append(rankCell(code), gunCell(code, p.ro), len, stepper, go, rm); // rank-v2, playlist-gun-v1, playlist-length-v1
     if (p.ro) { // warmup-v1: shown, not changeable
       r.classList.add("ro");
       grip.style.visibility = rm.style.visibility = "hidden";
